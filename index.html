@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>34 文字魔法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4ff; --panel:#ffffff; --ink:#1d2740; --muted:#68738f; --line:#dbe4f5;
+  --accent:#6c4cf1; --accent2:#ff7a45; --chip:#f1f4fd; --chip-on:#6c4cf1;
+  --sky1:#aee3ff; --sky2:#e8f7ff; --ground:#7ed491; --ground2:#57b96e;
+  --shadow:0 10px 30px rgba(40,60,120,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#12172a; --panel:#1c2340; --ink:#eef1ff; --muted:#a5aed0; --line:#313c63;
+    --chip:#262f52; --sky1:#2b3f74; --sky2:#46609c; --ground:#3f7d55; --ground2:#2f6243;
+    --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button,input{font-size:16px}
+.layout{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:1400px;margin:0 auto}
+@media(min-width:960px){
+  .layout{flex-direction:row;align-items:flex-start;padding:16px}
+  .stage-wrap{flex:1;position:sticky;top:16px}
+  .panel{width:400px;flex:none}
+}
+/* ---------- scene ---------- */
+.stage-wrap{display:flex;flex-direction:column;gap:8px}
+#scene{position:relative;height:52dvh;min-height:340px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky1),var(--sky2) 68%,var(--ground) 68.2%,var(--ground2));
+  box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
+@media(min-width:960px){#scene{height:calc(100dvh - 170px);min-height:480px}}
+#scene.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-5px,-2px)}80%{transform:translate(4px,3px)}}
+.cloud{position:absolute;font-size:44px;opacity:.85;pointer-events:none;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(calc(100vw))}}
+.sun{position:absolute;top:12px;right:16px;font-size:46px;pointer-events:none;filter:drop-shadow(0 0 14px #ffd93b)}
+#rainbowArc{position:absolute;left:50%;top:6%;width:78%;aspect-ratio:2/1;transform:translateX(-50%);
+  border-radius:999px 999px 0 0;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(ellipse at 50% 100%,transparent 52%,#8b5cf6 53%,#3b82f6 59%,#22c55e 65%,#eab308 71%,#f97316 77%,#ef4444 83%,transparent 84%)}
+#rainbowArc.on{opacity:.75}
+.obj{position:absolute;left:0;top:0;width:72px;margin-left:-36px;margin-top:-36px;text-align:center;
+  cursor:grab;touch-action:none;will-change:transform;z-index:2}
+.obj .icon{display:block;font-size:46px;line-height:1.15;filter:drop-shadow(0 4px 4px rgba(0,0,0,.22));
+  transition:filter .3s,opacity .3s}
+.obj .label{display:inline-block;margin-top:1px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.82);color:#24304f;box-shadow:0 1px 4px rgba(0,0,0,.15);white-space:nowrap}
+.obj .fx{position:absolute;inset:-6px 0 auto 0;font-size:30px;pointer-events:none;line-height:1}
+.obj.sel .icon{filter:drop-shadow(0 0 10px #ffd93b) drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.obj.sel .label{background:#ffd93b}
+.obj.sel::after{content:"";position:absolute;inset:-8px -4px;border:2.5px dashed #ffb020;border-radius:16px;pointer-events:none;animation:spinSlow 9s linear infinite}
+.obj.invis .icon{opacity:.14}
+.obj.invis .label{opacity:.45}
+.obj.gold .icon{filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.12) drop-shadow(0 0 9px gold)}
+.obj.glow .icon{filter:drop-shadow(0 0 16px #ffe45e) drop-shadow(0 0 5px #fff)}
+.obj.frozen .icon{filter:hue-rotate(160deg) saturate(.55) brightness(1.18) drop-shadow(0 0 8px #9fdcff)}
+.obj.hot .icon{filter:sepia(.7) saturate(2.6) hue-rotate(-18deg) drop-shadow(0 0 12px #ff6a00)}
+.obj.wet .icon{filter:saturate(1.25) brightness(.92) drop-shadow(0 3px 3px rgba(0,60,120,.4))}
+.obj.ash .icon{filter:grayscale(1) brightness(.75)}
+.particle{position:absolute;pointer-events:none;z-index:5;line-height:1;will-change:transform,opacity}
+.obj .aura{position:absolute;left:50%;top:26px;width:104px;height:104px;margin:-52px 0 0 -52px;
+  border-radius:50%;border:2px dashed rgba(255,140,40,.55);pointer-events:none;
+  animation:auraPulse 1.8s ease-in-out infinite}
+.obj .aura.wind{border-color:rgba(46,166,201,.6)}
+.obj .aura.water{border-color:rgba(36,112,224,.55)}
+.obj .aura.electric{border-color:rgba(232,168,18,.7)}
+.obj .aura.cold{border-color:rgba(56,182,217,.65)}
+.obj .aura.sun{border-color:rgba(255,190,40,.7)}
+.obj .aura.magnet{border-color:rgba(192,57,43,.55)}
+@keyframes auraPulse{0%,100%{transform:scale(.88);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+.react-text{position:absolute;z-index:8;pointer-events:none;transform:translate(-50%,-100%);
+  background:rgba(20,26,48,.88);color:#fff;font-weight:900;font-size:14px;line-height:1.35;
+  padding:5px 12px;border-radius:16px;width:max-content;max-width:86%;text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);animation:reactFloat 1.9s ease-out forwards}
+@keyframes reactFloat{0%{opacity:0;transform:translate(-50%,-60%) scale(.8)}
+  14%{opacity:1;transform:translate(-50%,-100%) scale(1.06)}
+  26%{transform:translate(-50%,-108%) scale(1)}
+  78%{opacity:1}100%{opacity:0;transform:translate(-50%,-175%) scale(.98)}}
+.element-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.element-row .elabel{font-size:13px;font-weight:900;color:var(--muted)}
+.el-btn{min-height:40px;padding:4px 12px;border-radius:999px;background:var(--chip);
+  font-weight:900;font-size:14px;border:1.5px solid var(--line)}
+.el-btn:active{transform:scale(.94);border-color:var(--accent2)}
+.bullet{position:absolute;width:12px;height:5px;border-radius:3px;background:#333;z-index:4;pointer-events:none;
+  box-shadow:0 0 6px rgba(255,180,0,.9)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(255,240,190,.95),rgba(255,140,40,.55) 34%,transparent 68%);
+  opacity:0;pointer-events:none;z-index:6}
+#flash.go{transition:none;opacity:1}
+#flash.fade{transition:opacity .5s;opacity:0}
+#msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:88%;z-index:7;
+  background:rgba(20,26,48,.82);color:#fff;font-weight:700;font-size:14px;line-height:1.4;
+  padding:6px 14px;border-radius:999px;text-align:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#msg.pop{animation:pop .3s}
+@keyframes pop{0%{transform:translateX(-50%) scale(.9)}60%{transform:translateX(-50%) scale(1.05)}100%{transform:translateX(-50%) scale(1)}}
+.scene-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool-btn{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--panel);font-weight:700;
+  box-shadow:var(--shadow);border:1px solid var(--line);font-size:14px}
+.tool-btn:active{transform:scale(.96)}
+#selInfo{flex:1;min-width:160px;font-size:13px;color:var(--muted);line-height:1.5}
+#selInfo b{color:var(--ink);font-size:15px}
+.attr{display:inline-block;background:var(--chip);border-radius:999px;padding:0 8px;margin:1px 2px;font-size:12px;font-weight:700;color:var(--ink)}
+/* ---------- panel ---------- */
+.panel{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px}
+.summon-row{display:flex;gap:8px}
+#wordInput{flex:1;min-width:0;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--chip);
+  color:var(--ink);padding:0 14px;font-weight:700;outline:none}
+#wordInput:focus{border-color:var(--accent)}
+#summonBtn{height:52px;padding:0 20px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#9b5cf6);
+  color:#fff;font-weight:900;font-size:17px;box-shadow:0 6px 16px rgba(108,76,241,.4)}
+#summonBtn:active{transform:scale(.96)}
+#suggest{display:none;flex-wrap:wrap;gap:6px}
+#suggest.on{display:flex}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0}
+.tabs{display:flex;background:var(--chip);border-radius:14px;padding:4px;gap:4px}
+.tab{flex:1;min-height:42px;border-radius:11px;font-weight:900;font-size:15px;color:var(--muted)}
+.tab.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tab .badge{display:inline-block;min-width:20px;padding:0 5px;border-radius:999px;background:var(--accent2);color:#fff;font-size:12px;margin-left:3px}
+.pane{display:none;flex-direction:column;gap:9px}
+.pane.on{display:flex}
+#searchInput{height:44px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);padding:0 12px;outline:none;width:100%}
+#searchInput:focus{border-color:var(--accent)}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cat{min-height:36px;padding:4px 12px;border-radius:999px;background:var(--chip);font-weight:700;font-size:13.5px}
+.cat.on{background:var(--chip-on);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:7px;overflow-y:auto;
+  max-height:38dvh;padding:2px;scrollbar-width:thin}
+@media(min-width:960px){.grid{max-height:calc(100dvh - 430px);min-height:180px}}
+.cell{min-height:64px;border-radius:14px;background:var(--chip);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;padding:5px 2px;border:1px solid transparent}
+.cell:active{transform:scale(.94);border-color:var(--accent)}
+.cell .ci{font-size:27px;line-height:1.15}
+.cell .cn{font-size:12.5px;font-weight:700;line-height:1.2;text-align:center}
+.spell-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:7px}
+.spell{min-height:66px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;padding:5px 2px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none}
+.spell .ci{font-size:26px;line-height:1.15}
+.spell .cn{font-size:13px}
+.spell:active{transform:scale(.94)}
+#dragGhost{position:fixed;z-index:99;pointer-events:none;font-size:40px;transform:translate(-50%,-60%);
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));display:none}
+.task{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border-radius:14px;padding:10px 12px}
+.task .box{flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--muted);display:grid;place-items:center;
+  font-weight:900;color:#fff;font-size:16px;margin-top:1px}
+.task.done .box{background:#22b573;border-color:#22b573}
+.task.done .tt{color:var(--muted);text-decoration:line-through}
+.task .tt{font-weight:900;font-size:15px}
+.task .td{font-size:12.5px;color:var(--muted);line-height:1.5}
+.count-note{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cloud,#scene.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="stage-wrap">
+    <div id="scene" aria-label="魔法場景">
+      <div class="sun">☀️</div>
+      <div id="rainbowArc"></div>
+      <div id="flash"></div>
+      <div id="msg">把物件拖到一起碰一碰，就會自動產生複合效果！</div>
+    </div>
+    <div class="scene-bar">
+      <div id="selInfo">把兩個物件拖到靠在一起就會自動互動：火點燃衣服、風吹飛紙、狗吃骨頭…動物和元素也會自己移動去碰別的東西。</div>
+      <button class="tool-btn" id="randomBtn">🎲 隨機召喚</button>
+      <button class="tool-btn" id="clearBtn">🧹 清空</button>
+      <button class="tool-btn" id="soundBtn">🔊 音效</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <form class="summon-row" id="summonForm">
+      <input id="wordInput" type="text" placeholder="輸入中文詞彙…例如：衣服、恐龍、火" autocomplete="off" enterkeyhint="go">
+      <button id="summonBtn" type="submit">召喚 ✨</button>
+    </form>
+    <div id="suggest"></div>
+    <p class="hint">小秘訣：打「火」會召喚一團火在場景裡，把它拖到衣服旁邊就會點燃；打「衣服＋火」「狗＋骨頭」會直接把兩個物件召喚在一起。詞庫裡沒有的詞也能召喚，會自動猜屬性。</p>
+    <div class="tabs">
+      <button class="tab on" data-pane="objects">📦 物件</button>
+      <button class="tab" data-pane="spells">🪄 魔法</button>
+      <button class="tab" data-pane="tasks">🎯 任務<span class="badge" id="taskBadge">0/10</span></button>
+    </div>
+
+    <div class="pane on" id="pane-objects">
+      <div class="element-row" id="elementRow"><span class="elabel">元素物件：</span></div>
+      <input id="searchInput" type="search" placeholder="🔎 搜尋詞庫（例如：車、龍、蛋糕）">
+      <div class="cats" id="cats"></div>
+      <div class="grid" id="objGrid"></div>
+      <div class="count-note" id="vocabCount"></div>
+    </div>
+
+    <div class="pane" id="pane-spells">
+      <div class="spell-grid" id="spellGrid"></div>
+      <p class="hint">魔法是輔助玩法：點魔法施放在選取的物件（沒選就全場），也可以拖到物件上。主要玩法是把物件和元素拖到一起碰一碰，效果會自動發生！</p>
+    </div>
+
+    <div class="pane" id="pane-tasks">
+      <div id="taskList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+</div>
+<div id="dragGhost"></div>
+
+<script>
+"use strict";
+/* ================= 詞庫：分類 + 預設屬性 =================
+   格式："名稱:圖示 名稱:圖示 …"；屬性代碼見 ATTR_NAME。
+   同類共用屬性，效果依屬性判定，不逐一寫死。 */
+var ATTR_NAME={flam:"可燃",light:"易飛",heavy:"沉重",metal:"金屬",liquid:"液體",living:"活物",
+  electronic:"電子",fragile:"易碎",food:"食物",weapon:"武器",vehicle:"可騎乘",plant:"植物",
+  fire:"火焰",ice:"冰冷",water:"含水",wood:"木質",cloth:"布料",paper:"紙類",explosive:"易爆",
+  magic:"魔法",stone:"石質",glass:"玻璃",flyer:"會飛",swimmer:"會游泳",
+  wind:"風",electric:"帶電",oil:"油",seed:"種子",bone:"骨頭",sun:"陽光",rain:"雨水",
+  snow:"雪",storm:"風暴",magnet:"磁力",match:"火柴",sweet:"甜食",meat:"肉類"};
+var CATS=[
+["🐶 動物","living","狗:🐶 貓:🐱 兔子:🐰 老鼠:🐭 倉鼠:🐹 狐狸:🦊 熊:🐻 熊貓:🐼 老虎:🐯 獅子:🦁 豬:🐷 牛:🐮 馬:🐴 羊:🐑 猴子:🐵 雞:🐔 鴨子:🦆 鵝:🪿 小鳥:🐦 企鵝:🐧 貓頭鷹:🦉 蝙蝠:🦇 青蛙:🐸 烏龜:🐢 蛇:🐍 魚:🐟 鯊魚:🦈 章魚:🐙 蝴蝶:🦋 蜜蜂:🐝 螞蟻:🐜 蜘蛛:🕷️ 大象:🐘 長頸鹿:🦒 鹿:🦌 狼:🐺 斑馬:🦓 河馬:🦛 犀牛:🦏 駱駝:🐫 袋鼠:🦘 樹懶:🦥 水獺:🦦 海豚:🐬 鯨魚:🐳 螃蟹:🦀 龍蝦:🦞 蝸牛:🐌 毛毛蟲:🐛 瓢蟲:🐞 蒼蠅:🪰 蚊子:🦟 蟲:🐛"],
+["🌳 植物","plant flam","樹:🌳 松樹:🌲 櫻花:🌸 玫瑰:🌹 向日葵:🌻 鬱金香:🌷 仙人掌:🌵 竹子:🎋 葉子:🍃 花:🌼 草:🌿 蘑菇:🍄 南瓜:🎃 玉米:🌽 胡蘿蔔:🥕 馬鈴薯:🥔 番茄:🍅 辣椒:🌶️ 大蒜:🧄 洋蔥:🧅 茄子:🍆 小黃瓜:🥒 葡萄:🍇 西瓜:🍉 草莓:🍓 檸檬:🍋 香蕉:🍌 鳳梨:🍍 椰子:🥥 蘋果:🍎 橘子:🍊 桃子:🍑 櫻桃:🍒 芒果:🥭 梨子:🍐 酪梨:🥑 花椰菜:🥦 高麗菜:🥬 地瓜:🍠 花生:🥜 栗子:🌰 種子:🌱 幼苗:🌱"],
+["🍕 食物","food","披薩:🍕 漢堡:🍔 薯條:🍟 熱狗:🌭 壽司:🍣 拉麵:🍜 飯糰:🍙 麵包:🍞 蛋糕:🍰 餅乾:🍪 巧克力:🍫 糖果:🍬 冰淇淋:🍦 布丁:🍮 雞蛋:🥚 起司:🧀 牛奶:🥛 咖啡:☕ 茶:🍵 啤酒:🍺 紅酒:🍷 汽水:🥤 珍珠奶茶:🧋 牛肉:🥩 雞腿:🍗 爆米花:🍿 甜甜圈:🍩 三明治:🥪 餃子:🥟 湯:🍲 沙拉:🥗 咖哩飯:🍛 便當:🍱 關東煮:🍢 章魚燒:🐙 刨冰:🍧 棉花糖:🍭 棒棒糖:🍭 蜂蜜:🍯 果醬:🫙 骨頭:🦴"],
+["🚗 交通工具","vehicle metal heavy","車:🚗 計程車:🚕 公車:🚌 卡車:🚚 警車:🚓 救護車:🚑 消防車:🚒 腳踏車:🚲 機車:🏍️ 火車:🚆 高鐵:🚄 飛機:✈️ 直升機:🚁 火箭:🚀 船:🚢 帆船:⛵ 快艇:🚤 熱氣球:🎈 滑板車:🛴 滑板:🛹 輪椅:🦽 拖拉機:🚜 雪橇:🛷 纜車:🚠 飛碟:🛸 救生圈:🛟 錨:⚓ 方向盤:🛞 輪胎:🛞"],
+["🗡️ 武器工具","weapon metal","槍:🔫 劍:🗡️ 刀:🔪 斧頭:🪓 弓箭:🏹 炸彈:💣 盾牌:🛡️ 魔法杖:🪄 錘子:🔨 扳手:🔧 螺絲起子:🪛 鋸子:🪚 剪刀:✂️ 鏈子:⛓️ 磁鐵:🧲 梯子:🪜 繩子:🪢 釣竿:🎣 陷阱:🪤 鑰匙:🔑 鎖:🔒 手電筒:🔦 電池:🔋 鏟子:🪏 掃把:🧹 滅火器:🧯 望遠鏡:🔭 顯微鏡:🔬 溫度計:🌡️"],
+["🛋️ 家具用品","wood flam","椅子:🪑 沙發:🛋️ 床:🛏️ 門:🚪 窗戶:🪟 鏡子:🪞 浴缸:🛁 蓮蓬頭:🚿 馬桶:🚽 籃子:🧺 箱子:📦 水桶:🪣 海綿:🧽 肥皂:🧼 牙刷:🪥 洗髮精:🧴 衛生紙:🧻 蠟燭:🕯️ 燈泡:💡 油燈:🪔 畫框:🖼️ 鬧鐘:⏰ 泰迪熊:🧸 俄羅斯娃娃:🪆 氣球:🎈 禮物:🎁 蝴蝶結:🎀 傘:☂️ 背包:🎒 皮包:👜 眼鏡:👓 扇子:🪭 枕頭:🛏️ 棉被:🛌 地毯:🧶"],
+["👕 衣物","cloth flam light","衣服:👕 襯衫:👔 洋裝:👗 褲子:👖 短褲:🩳 外套:🧥 帽子:🧢 禮帽:🎩 皇冠:👑 鞋子:👟 高跟鞋:👠 靴子:👢 拖鞋:🩴 手套:🧤 圍巾:🧣 襪子:🧦 泳衣:🩱 比基尼:👙 和服:👘 面具:🎭 墨鏡:🕶️ 手錶:⌚ 戒指:💍 項鍊:📿 書包:🎒 領結:🎀 頭巾:🧕 安全帽:⛑️"],
+["📱 電器","electronic metal fragile","手機:📱 電腦:💻 電視:📺 相機:📷 攝影機:📹 耳機:🎧 喇叭:🔊 麥克風:🎤 遊戲機:🎮 搖桿:🕹️ 印表機:🖨️ 電話:☎️ 機器人:🤖 衛星:🛰️ 插頭:🔌 磁片:💾 光碟:💿 錄影帶:📼 收音機:📻 鍵盤:⌨️ 滑鼠:🖱️ 螢幕:🖥️ 傳真機:📠 呼叫器:📟 燈:💡 檯燈:🛋️ 電風扇:🪭 冰箱:🧊"],
+["☀️ 自然元素","", "太陽:☀️ 月亮:🌙 星星:⭐ 雲:☁️ 雨:🌧️ 雪:❄️ 閃電:⚡ 火:🔥 風:💨 水:💧 電:⚡ 雷:🌩️ 冰:🧊 油:🛢️ 海浪:🌊 山:⛰️ 火山:🌋 島:🏝️ 沙漠:🏜️ 石頭:🪨 木頭:🪵 樹枝:🌿 落葉:🍂 彩虹:🌈 龍捲風:🌪️ 雪人:☃️ 霧:🌫️ 地球:🌍 土星:🪐 彗星:☄️ 油桶:🛢️ 硬幣:🪙 鑽石:💎 水晶球:🔮 紙:📄 磚頭:🧱 瓶子:🍾 杯子:🥛 碗:🥣 盤子:🍽️ 叉子:🍴 湯匙:🥄 筷子:🥢 平底鍋:🍳 茶壺:🫖"],
+["🏠 建築場所","heavy stone","房子:🏠 城堡:🏰 學校:🏫 醫院:🏥 商店:🏪 銀行:🏦 飯店:🏨 教堂:⛪ 寺廟:🛕 塔:🗼 橋:🌉 帳篷:⛺ 摩天輪:🎡 雲霄飛車:🎢 旋轉木馬:🎠 噴水池:⛲ 自由女神:🗽 工廠:🏭 郵局:🏣 博物館:🏛️ 車站:🚉 港口:⚓ 燈塔:🗼 農場:🏡 超市:🛒 郵筒:📮"],
+["🧑 人物職業","living","人:🧍 男人:👨 女人:👩 小孩:🧒 寶寶:👶 老人:👴 醫生:🧑‍⚕️ 老師:🧑‍🏫 學生:🧑‍🎓 警察:👮 消防員:🧑‍🚒 廚師:🧑‍🍳 農夫:🧑‍🌾 科學家:🧑‍🔬 太空人:🧑‍🚀 歌手:🧑‍🎤 畫家:🧑‍🎨 工程師:🧑‍💻 飛行員:🧑‍✈️ 法官:🧑‍⚖️ 國王:🤴 公主:👸 忍者:🥷 超人:🦸 巫師:🧙 女巫:🧙‍♀️ 精靈:🧝 吸血鬼:🧛 殭屍:🧟 小丑:🤡 聖誕老人:🎅 海盜:🏴‍☠️ 騎士:♞"],
+["🐉 怪物幻想","living magic","龍:🐉 恐龍:🦖 獨角獸:🦄 美人魚:🧜 食人魔:🧌 惡魔:😈 天使:👼 幽靈:👻 骷髏:💀 南瓜怪:🎃 史萊姆:🟢 海怪:🦑 魔法書:📖 藥水:🧪 傳送門:🌀 寶箱:🧰 飛毯:🧞 神燈:🪔 魔法陣:✨ 巨人:🧌 哥布林:👺 雪怪:⛄ 木乃伊:🧟‍♂️ 狼人:🐺 鳳凰:🐦‍🔥"],
+["⚽ 運動樂器","", "足球:⚽ 籃球:🏀 棒球:⚾ 網球:🎾 排球:🏐 橄欖球:🏈 羽毛球:🏸 乒乓球:🏓 高爾夫:⛳ 拳擊手套:🥊 滑雪板:🎿 衝浪板:🏄 獎盃:🏆 金牌:🥇 吉他:🎸 鋼琴:🎹 小提琴:🎻 鼓:🥁 小號:🎺 薩克斯風:🎷 長笛:🪈 手風琴:🪗 音符:🎵 鈴鐺:🔔 啞鈴:🏋️ 瑜珈墊:🧘 釣魚竿:🎣 溜溜球:🪀 風箏:🪁 骰子:🎲 撲克牌:🃏 拼圖:🧩 標靶:🎯"],
+["📚 日常學習","paper flam light","書:📚 鉛筆:✏️ 原子筆:🖊️ 蠟筆:🖍️ 尺:📏 三角尺:📐 筆記本:📓 報紙:📰 信封:✉️ 包裹:📦 錢袋:💰 鈔票:💵 信用卡:💳 線:🧵 針:🪡 毛線:🧶 調色盤:🎨 畫筆:🖌️ 試管:🧪 藥丸:💊 OK繃:🩹 聽診器:🩺 護照:🛂 地圖:🗺️ 日曆:📅 剪貼簿:📒 便利貼:🗒️ 火柴:🧨"]
+];
+/* 名稱關鍵字 → 額外屬性（詞庫與新詞共用推測規則） */
+var KEY_RULES=[
+ [/槍|砲|炮|彈|劍|刀|斧|弓|矛/,["weapon","metal"]],
+ [/炸彈|火藥|汽油|瓦斯/,["explosive"]],
+ [/油|酒|牛奶|咖啡|茶|汽水|奶茶|湯|汁|水(?!果|晶)/,["liquid","water"]],
+ [/冰|雪|刨冰|冰淇淋/,["ice"]],
+ [/火(?!車|柴|箭)|焰/,["fire"]],
+ [/木|竹|樹|枝|藤/,["wood","flam"]],
+ [/紙|書|報|信|卡片|地圖|日曆/,["paper","flam","light"]],
+ [/衣|褲|裙|帽|襪|布|巾|被|枕|毯|傘|包/,["cloth","flam","light"]],
+ [/鐵|鋼|金(?!魚)|銀|銅|鋁|鑰匙|鎖|鏈|釘|螺絲|鍋|叉|匙/,["metal"]],
+ [/石|磚|山|岩|鑽石|水晶/,["stone","heavy"]],
+ [/玻璃|鏡|瓶|杯|碗|盤|燈泡|螢幕/,["glass","fragile"]],
+ [/車|船|機(?!器人)|艇|橇|輪/,["vehicle"]],
+ [/手機|電腦|電視|相機|耳機|喇叭|麥克風|遊戲機|印表機|電話|機器人|衛星|鍵盤|滑鼠|收音機|冰箱|電風扇|檯燈|電池|插頭|手電筒/,["electronic"]],
+ [/鳥|蝴蝶|蜜蜂|蝙蝠|飛機|直升機|火箭|熱氣球|飛碟|氣球|風箏|雲|霧|風|羽毛|落葉|葉子|雪花|星星|月亮|太陽|彩虹|彗星|土星|地球|衛星|龍|天使|幽靈|精靈|女巫|巫師|超人|鳳凰/,["flyer","light"]],
+ [/魚|鯊|章魚|海豚|鯨|螃蟹|龍蝦|鴨|鵝|企鵝|青蛙|烏龜|水獺|海怪|美人魚|船|艇/,["swimmer"]],
+ [/蛋糕|麵包|餅|糖|巧克力|披薩|漢堡|壽司|拉麵|飯|餃|肉|雞腿|蛋|起司|沙拉|咖哩|便當|薯條|熱狗|三明治|布丁|果醬|蜂蜜/,["food"]],
+ [/人|師|員|生|家|王|主|士|者|夫|警|廚|農|盜|丑|寶寶|小孩|男人|女人|老人/,["living"]],
+ [/魔法|藥水|傳送|神燈|水晶球|獨角獸|龍|精靈|巫|天使|惡魔|幽靈|骷髏|史萊姆|鳳凰|飛毯/,["magic"]],
+ [/象|鯨|山|城堡|房子|橋|塔|工廠|學校|醫院|銀行|飯店|教堂|寺廟|博物館|車站|摩天輪|雲霄飛車|鋼琴|冰箱|浴缸|沙發|床/,["heavy"]],
+ [/氣球|羽毛|葉|紙|棉花|泡泡|雲|霧|雪|風箏|蝴蝶|蜜蜂/,["light"]],
+ [/^風$/,["wind","flyer","light"]],
+ [/龍捲風/,["wind","storm","flyer","light"]],
+ [/^(電|雷|閃電)$/,["electric","flyer","light"]],
+ [/^雨$/,["rain","water","liquid","flyer","light"]],
+ [/^雪$/,["snow","ice","flyer","light"]],
+ [/^太陽$/,["sun","flyer","light"]],
+ [/^月亮$|^星星$|^雲$|^霧$|^彩虹$/,["flyer","light"]],
+ [/^油$|油桶|汽油/,["oil","liquid","explosive"]],
+ [/種子/,["seed","plant","flam","light"]],
+ [/骨頭/,["bone","food"]],
+ [/火柴/,["match","wood","flam","light"]],
+ [/磁鐵/,["magnet","metal"]],
+ [/蜂蜜|糖果|棒棒糖|棉花糖|蛋糕|餅乾|巧克力|甜甜圈|布丁|果醬/,["sweet","food"]],
+ [/牛肉|雞腿|魚|蝦|蟹|肉/,["meat","food"]],
+ [/蠟燭|油燈/,["flam"]],
+ [/滅火器/,["metal"]]
+];
+var ALIASES={"汽車":"車","轎車":"車","自行車":"腳踏車","單車":"腳踏車","摩托車":"機車","手槍":"槍","步槍":"槍",
+ "小狗":"狗","小貓":"貓","貓咪":"貓","狗狗":"狗","上衣":"衣服","T恤":"衣服","褲":"褲子","鞋":"鞋子",
+ "冰塊":"冰","火焰":"火","水桶":"水桶","木材":"木頭","樹木":"樹","花朵":"花","蘋果樹":"樹",
+ "電視機":"電視","行動電話":"手機","筆記型電腦":"電腦","飛機場":"車站","屋子":"房子","房屋":"房子",
+ "小朋友":"小孩","嬰兒":"寶寶","爺爺":"老人","奶奶":"老人","警察叔叔":"警察","蛋糕店":"商店",
+ "足球員":"人","籃球員":"人","吉他手":"歌手","鋼琴家":"歌手","廚房":"房子","浴室":"浴缸"};
+var VOCAB={}, VOCAB_LIST=[];
+CATS.forEach(function(cat,ci){
+  var base=cat[1]?cat[1].split(" "):[];
+  cat[2].split(" ").forEach(function(tok){
+    var p=tok.split(":"); if(p.length<2||VOCAB[p[0]])return;
+    var attrs={}; base.forEach(function(a){attrs[a]=1});
+    KEY_RULES.forEach(function(r){ if(r[0].test(p[0])) r[1].forEach(function(a){attrs[a]=1}); });
+    var item={name:p[0],icon:p[1],cat:ci,attrs:Object.keys(attrs)};
+    VOCAB[p[0]]=item; VOCAB_LIST.push(item);
+  });
+});
+function inferAttrs(name){
+  var attrs={};
+  KEY_RULES.forEach(function(r){ if(r[0].test(name)) r[1].forEach(function(a){attrs[a]=1}); });
+  if(!Object.keys(attrs).length) attrs={flam:1};
+  return Object.keys(attrs);
+}
+function lookupWord(w){
+  w=(w||"").trim(); if(!w)return null;
+  if(VOCAB[w])return VOCAB[w];
+  if(ALIASES[w]&&VOCAB[ALIASES[w]])return VOCAB[ALIASES[w]];
+  /* 包含詞庫詞彙時借用其圖示與屬性，例如「大恐龍」「紅色跑車」 */
+  var best=null;
+  for(var i=0;i<VOCAB_LIST.length;i++){
+    var n=VOCAB_LIST[i].name;
+    if(n.length>=2&&w.indexOf(n)>=0&&(!best||n.length>best.name.length))best=VOCAB_LIST[i];
+  }
+  if(best)return {name:w,icon:best.icon,cat:best.cat,attrs:best.attrs.slice(),guessed:true};
+  return {name:w,icon:w.charAt(0),cat:-1,attrs:inferAttrs(w),guessed:true,letter:true};
+}
+
+/* ================= 魔法 ================= */
+var SPELLS=[
+ ["火","🔥","#e63b1e"],["風","💨","#2ea6c9"],["水","💧","#2470e0"],["電","⚡","#e8a812"],
+ ["雷","🌩️","#5b4bc4"],["冰","🧊","#38b6d9"],["雪","❄️","#7fb8d9"],["雨","🌧️","#3d6fb8"],
+ ["爆炸","💥","#d63a2f"],["放大","🔍","#7c4dff"],["縮小","🤏","#9c6ade"],["飛","🪽","#29a8a0"],
+ ["隱形","👻","#8a93a8"],["變金","✨","#c99700"],["融化","🫠","#e07b39"],["結凍","🥶","#4aa3c7"],
+ ["發光","💡","#d9a400"],["加速","⏩","#e05260"],["治療","❤️","#e04a7a"],["複製","👯","#6a5acd"],
+ ["消失","🫥","#6b7280"],["彈跳","🏀","#e07b39"],["旋轉","🌀","#4a90d9"],["睡眠","💤","#5b6abf"],
+ ["彩虹","🌈","#c94f9e"],["地震","🫨","#8a6d3b"],["龍捲風","🌪️","#5f7f8f"],["磁力","🧲","#c0392b"],
+ ["變色","🎨","#a04fc9"]
+];
+var SPELL_SET={}; SPELLS.forEach(function(s){SPELL_SET[s[0]]=1});
+
+/* ================= 任務 ================= */
+var TASKS=[
+ ["flyCloth","風吹衣服飛","召喚「衣服」和「風」，把風拖到衣服旁邊"],
+ ["shoot","火碰槍發射","召喚「槍」和「火」，把火拖到槍旁邊"],
+ ["burn","燒掉一樣東西","把「火」拖到紙、衣服或木頭旁邊，等它燒成灰"],
+ ["extinguish","水把火澆熄","召喚「火」和「水」，把水拖到火旁邊"],
+ ["freeze","冰把水結凍","召喚「水」和「冰」，把冰拖到水旁邊"],
+ ["shock","電讓金屬導電","召喚「電」和鑰匙（或其他金屬），拖到一起"],
+ ["explode","油碰火大爆炸","召喚「油」或「炸彈」，把「火」拖過去…小心！"],
+ ["magnet","磁鐵吸住金屬","召喚「磁鐵」和鑰匙，把磁鐵拖靠近鑰匙"],
+ ["feed","餵動物吃東西","例如「狗＋骨頭」「貓＋魚」，拖到動物旁邊"],
+ ["sprout","種子發芽","召喚「種子」，把「雨」或「水」拖到它旁邊"]
+];
+var taskDone={};
+
+/* ================= 場景與物理 ================= */
+var scene=document.getElementById("scene"), msgEl=document.getElementById("msg"),
+    selInfo=document.getElementById("selInfo");
+var objects=[], bullets=[], selected=null, nextId=1, soundOn=true, audioCtx=null;
+var GRAV=1500;
+function sceneSize(){return {w:scene.clientWidth,h:scene.clientHeight};}
+function groundY(){return sceneSize().h*0.86;}
+function say(text){
+  msgEl.textContent=text;
+  msgEl.classList.remove("pop"); void msgEl.offsetWidth; msgEl.classList.add("pop");
+}
+function tone(freq,dur,type,vol,slideTo){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+    g.gain.setValueAtTime(vol||0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+function noiseBurst(dur,vol){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var len=audioCtx.sampleRate*dur,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),
+        d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=audioCtx.createBufferSource(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+    f.type="lowpass"; f.frequency.value=900; src.buffer=buf; g.gain.value=vol||0.25;
+    src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
+  }catch(e){}
+}
+function has(o,a){return o.attrs.indexOf(a)>=0;}
+function auraClass(attrs,name){
+  function h(a){return attrs.indexOf(a)>=0;}
+  if(h("fire"))return "fire";
+  if(h("wind"))return "wind";
+  if(h("rain"))return "water";
+  if(h("electric"))return "electric";
+  if(h("ice")||h("snow"))return "cold";
+  if(h("sun"))return "sun";
+  if(h("magnet"))return "magnet";
+  return null;
+}
+var HOVER_NAMES={"火":1,"風":1,"雨":1,"雪":1,"雲":1,"太陽":1,"月亮":1,"星星":1,"彩虹":1,
+  "龍捲風":1,"電":1,"雷":1,"閃電":1,"霧":1};
+function isHover(o){return !!HOVER_NAMES[o.name]||has(o,"wind")||has(o,"rain")||
+  has(o,"snow")||has(o,"sun")||has(o,"electric")||has(o,"fire");}
+var ANIMAL_NAMES={};
+CATS[0][2].split(" ").forEach(function(tok){ANIMAL_NAMES[tok.split(":")[0]]=1;});
+function isAnimal(o){return !!ANIMAL_NAMES[o.name];}
+function spawnParticles(x,y,chars,n,spread,up){
+  for(var i=0;i<n;i++){
+    var el=document.createElement("div"); el.className="particle";
+    el.textContent=chars[Math.floor(Math.random()*chars.length)];
+    el.style.fontSize=(11+Math.random()*13)+"px";
+    scene.appendChild(el);
+    var p={el:el,x:x,y:y,vx:(Math.random()-0.5)*(spread||260),
+      vy:-(Math.random()*(up||240)+40),life:0,max:0.7+Math.random()*0.8,rot:Math.random()*360};
+    particles.push(p);
+  }
+  if(particles.length>160){var old=particles.splice(0,particles.length-160);
+    old.forEach(function(p){p.el.remove();});}
+}
+var particles=[];
+function summon(item,x,y,quiet){
+  var s=sceneSize();
+  var el=document.createElement("div"); el.className="obj"; el.setAttribute("role","button");
+  el.setAttribute("aria-label",item.name);
+  el.innerHTML='<span class="aura" style="display:none"></span><span class="fx"></span><span class="icon"></span><span class="label"></span>';
+  var auraEl=el.querySelector(".aura"), auraCls=auraClass(item.attrs,item.name);
+  if(auraCls){auraEl.className="aura "+auraCls;auraEl.style.display="block";}
+  var iconEl=el.querySelector(".icon"), labelEl=el.querySelector(".label");
+  iconEl.textContent=item.icon; labelEl.textContent=item.name;
+  if(item.letter){iconEl.style.fontWeight="900";iconEl.style.color="#6c4cf1";
+    iconEl.style.textShadow="0 2px 0 #fff,0 0 14px rgba(155,92,246,.55)";}
+  scene.appendChild(el);
+  var o={id:nextId++,name:item.name,icon:item.icon,attrs:item.attrs.slice(),el:el,
+    iconEl:iconEl,labelEl:labelEl,fxEl:el.querySelector(".fx"),auraEl:auraEl,cat:item.cat,
+    x:(x!=null?x:s.w*(0.18+Math.random()*0.64)), y:(y!=null?y:s.h*0.24),
+    vx:(Math.random()-0.5)*60, vy:0, angle:0, va:0, scale:1,
+    burn:0,burnMax:0,frozen:0,wet:0,fly:0,sleep:0,glow:0,gold:false,invis:false,
+    bouncy:false,cooked:false,ash:false,dead:false,dragging:false,hue:0,fxT:0,
+    fullUntil:0,wanderT:1.5+Math.random()*3,dir:Math.random()<0.5?-1:1,flag:{}};
+  if(has(o,"fire")){o.scale=1.05;}
+  if(has(o,"heavy"))o.scale=1.25;
+  if(o.name==="太陽"||o.name==="月亮"||o.name==="星星"||o.name==="雲"||o.name==="彩虹")o.y=s.h*0.16;
+  objects.push(o);
+  attachDrag(o);
+  if(!quiet)spawnParticles(o.x,o.y,["✨","⭐","💫"],7,200,160);
+  tone(620,0.16,"sine",0.1,990);
+  if(!quiet)say("✨ 召喚出「"+o.name+"」！"+(item.guessed?"（詞庫外新詞，屬性是猜的）":""));
+  if(objects.length>40){var first=objects.find(function(q){return q!==o&&!q.dragging;});
+    if(first)removeObj(first,true);}
+  return o;
+}
+function removeObj(o,silent){
+  o.dead=true; o.el.remove();
+  objects=objects.filter(function(q){return q!==o;});
+  if(selected===o)select(null);
+  if(!silent)spawnParticles(o.x,o.y,["💨","✨"],6,160,120);
+}
+function select(o){
+  if(selected)selected.el.classList.remove("sel");
+  selected=o;
+  if(o){
+    o.el.classList.add("sel");
+    var tags=o.attrs.map(function(a){return '<span class="attr">'+(ATTR_NAME[a]||a)+'</span>';}).join("");
+    selInfo.innerHTML="已選取 <b>"+o.icon+" "+o.name+"</b> "+tags+
+      ' <button class="tool-btn" id="delBtn" style="min-height:32px;padding:2px 10px">移除</button>';
+    document.getElementById("delBtn").onclick=function(){say("「"+o.name+"」消失了。");removeObj(o);};
+  }else{
+    selInfo.textContent="把兩個物件拖到靠在一起就會自動互動：火點燃衣服、風吹飛紙、狗吃骨頭…動物和元素也會自己移動去碰別的東西。";
+  }
+}
+function completeTask(id){
+  if(taskDone[id])return;
+  taskDone[id]=true; renderTasks();
+  var t=TASKS.find(function(x){return x[0]===id;}); if(!t)return;
+  setTimeout(function(){say("🎯 任務完成：「"+t[1]+"」！");tone(784,0.18,"sine",0.12);
+    setTimeout(function(){tone(1047,0.28,"sine",0.12);},140);},350);
+  if(Object.keys(taskDone).length===TASKS.length){
+    var s=sceneSize(); spawnParticles(s.w/2,s.h*0.4,["🎉","🎊","⭐","✨"],40,520,420);
+  }
+}
+function setFx(o,chars,dur){o.fxEl.textContent=chars;o.fxT=dur||1.2;}
+
+/* ================= 效果判定（依屬性） ================= */
+function ignite(o,big){
+  if(o.ash||o.burn>0)return;
+  if(o.wet>0&&!big){say("「"+o.name+"」濕濕的，火點不起來，只冒了一點煙。💨");
+    spawnParticles(o.x,o.y-20,["💨"],5,90,120);return;}
+  o.burnMax=o.burn=has(o,"paper")||has(o,"cloth")?3.2:has(o,"wood")?7:5;
+  o.frozen=0; o.el.classList.remove("frozen");
+  spawnParticles(o.x,o.y,["🔥","✨"],big?16:9,220,260);
+  tone(180,0.4,"sawtooth",0.05,90);
+}
+function explodeAt(x,y,radius,sourceName){
+  var s=sceneSize(), flash=document.getElementById("flash");
+  flash.style.setProperty("--fx",(x/s.w*100)+"%");
+  flash.style.setProperty("--fy",(y/s.h*100)+"%");
+  flash.classList.remove("fade"); flash.classList.add("go");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    flash.classList.remove("go"); flash.classList.add("fade");});});
+  scene.classList.remove("shake"); void scene.offsetWidth; scene.classList.add("shake");
+  spawnParticles(x,y,["💥","🔥","✨","💨"],26,560,420);
+  noiseBurst(0.5,0.32); tone(70,0.5,"sine",0.28,38);
+  objects.slice().forEach(function(o){
+    var dx=o.x-x, dy=o.y-y, d=Math.max(30,Math.hypot(dx,dy));
+    if(d<radius){
+      var f=(1-d/radius)*950/(has(o,"heavy")?2.4:1);
+      o.vx+=dx/d*f; o.vy+=dy/d*f-260; o.va+=(Math.random()-0.5)*720; o.sleep=0;
+      if((has(o,"explosive")||has(o,"oil"))&&d>40){
+        (function(q){setTimeout(function(){if(!q.dead){explodeAt(q.x,q.y,320,q.name);
+          removeObj(q,true);}},260);})(o);
+      }
+      else if(has(o,"flam")&&Math.random()<0.55)ignite(o);
+      if(has(o,"fragile")&&d<radius*0.55&&Math.random()<0.7)breakObj(o);
+    }
+  });
+  completeTask("explode");
+  say("💥 轟隆！"+(sourceName?"「"+sourceName+"」爆炸了，":"大爆炸！")+"附近的東西全被炸飛了！");
+}
+function breakObj(o){
+  spawnParticles(o.x,o.y,["💥","✨","🔹"],12,300,260);
+  say("「"+o.name+"」碎掉了！💔"); noiseBurst(0.18,0.16);
+  removeObj(o,true);
+}
+function shoot(o){
+  var dir=o.x<sceneSize().w/2?1:-1;
+  o.vx-=dir*160; o.angle=-dir*8;
+  spawnParticles(o.x+dir*36,o.y-8,["💥","✨"],6,160,120);
+  var b=document.createElement("div"); b.className="bullet"; scene.appendChild(b);
+  bullets.push({el:b,x:o.x+dir*40,y:o.y-8,vx:dir*980,from:o});
+  noiseBurst(0.16,0.3); tone(1400,0.1,"square",0.06,300);
+  say("🔫 砰！「"+o.name+"」開火了，子彈飛出去！");
+  completeTask("shoot");
+}
+function shock(o,chain){
+  setFx(o,"⚡⚡",1.1);
+  spawnParticles(o.x,o.y,["⚡","✨"],o.wet>0?16:9,240,220);
+  tone(1200,0.14,"square",0.07,2400);
+  if(has(o,"living")){o.vy=-430;o.vx+=(Math.random()-0.5)*300;o.sleep=0;
+    say("⚡「"+o.name+"」被電得跳起來，頭髮都豎起來了！");}
+  else if(has(o,"electronic")){o.glow=4;o.el.classList.add("glow");o.vy=-180;
+    say("⚡「"+o.name+"」通電了，螢幕亮起來嗶嗶叫！");}
+  else if(has(o,"metal")){o.glow=3;o.el.classList.add("glow");
+    say("⚡ 電流竄過「"+o.name+"」，金屬導電發出藍光！");completeTask("shock");}
+  else if(has(o,"liquid")||has(o,"water")||o.wet>0){
+    say("⚡ 水會導電！「"+o.name+"」周圍劈哩啪啦火花四射！");}
+  else say("⚡「"+o.name+"」被電了一下，冒出小火花。");
+  if(!chain){
+    objects.forEach(function(q){
+      if(q!==o&&Math.hypot(q.x-o.x,q.y-o.y)<190&&
+        (has(q,"metal")||has(q,"electronic")||q.wet>0)){
+        setTimeout(function(){if(!q.dead)shock(q,true);},160);
+      }
+    });
+  }
+}
+function extinguish(o,byWater){
+  if(o.burn>0){o.burn=0;spawnParticles(o.x,o.y-16,["💨","💨","💧"],10,140,180);
+    say("💨「"+o.name+"」上的火被撲滅了，冒出一陣白煙。");completeTask("extinguish");return true;}
+  if(has(o,"fire")){
+    spawnParticles(o.x,o.y,["💨","💨","💧"],14,170,200);
+    say("💨 滋——火被澆熄了，只剩一縷白煙。");completeTask("extinguish");
+    removeObj(o,true);return true;}
+  return false;
+}
+function applySpell(spell,target){
+  var targets=target?[target]:objects.slice();
+  if(!targets.length&&["雨","雪","地震","彩虹","龍捲風","爆炸"].indexOf(spell)<0){
+    say("場景裡還沒有物件，先召喚一個吧！");return;}
+  var s=sceneSize();
+  switch(spell){
+  case "爆炸":
+    explodeAt(target?target.x:s.w/2,target?target.y:s.h*0.55,300,target?target.name:null);
+    if(target&&(has(target,"explosive")||target.name==="炸彈"))removeObj(target,true);
+    return;
+  case "雨": case "雪": {
+    var ch=spell==="雨"?"💧":"❄️";
+    for(var i=0;i<46;i++)spawnParticles(Math.random()*s.w,-10,[ch],1,30,-60);
+    tone(500,0.5,"sine",0.05,300);
+    if(spell==="雨"){
+      var put=0;
+      objects.slice().forEach(function(o){o.wet=8;o.el.classList.add("wet");
+        if(has(o,"fire")||o.burn>0){extinguish(o,true);put++;}
+        if(has(o,"plant"))o.scale=Math.min(2.2,o.scale*1.14);});
+      say(put?"🌧️ 下起大雨，火被澆熄了，植物開心地長大！":"🌧️ 下起大雨，大家都淋濕了，植物長大了一點。");
+    }else{
+      objects.forEach(function(o){if(!has(o,"fire")){o.frozen=Math.max(o.frozen,4);
+        o.el.classList.add("frozen");setFx(o,"❄️",2);}});
+      say("❄️ 下雪了！場景變成銀白世界，大家冷得發抖。");
+    }
+    return;}
+  case "地震":
+    scene.classList.remove("shake");void scene.offsetWidth;scene.classList.add("shake");
+    noiseBurst(0.7,0.22);
+    objects.forEach(function(o){o.vy-=260+Math.random()*340;o.vx+=(Math.random()-0.5)*360;
+      o.va+=(Math.random()-0.5)*420;});
+    say("🫨 地震！地面劇烈搖晃，東西全跳起來了！");return;
+  case "彩虹": {
+    var arc=document.getElementById("rainbowArc");arc.classList.add("on");
+    setTimeout(function(){arc.classList.remove("on");},6000);
+    objects.forEach(function(o){o.hue=(o.hue+70)%360;applyHue(o);});
+    say("🌈 天空出現彩虹，大家都變得五顏六色！");tone(880,0.4,"sine",0.09,1320);return;}
+  case "龍捲風": {
+    var cx=target?target.x:s.w/2;
+    spawnParticles(cx,s.h*0.5,["🌪️","💨","🍃"],22,300,380);
+    objects.forEach(function(o){
+      var dx=cx-o.x; o.vx+=dx*2.2; o.vy-=has(o,"heavy")?180:560;
+      o.va+=(Math.random()<0.5?-1:1)*640; o.fly=Math.max(o.fly,1.6);});
+    noiseBurst(0.6,0.18);
+    say("🌪️ 龍捲風來了！所有東西被捲上天轉圈圈！");return;}
+  }
+  /* 逐物件效果 */
+  var msgs=[];
+  targets.forEach(function(o){
+    if(o.dead)return;
+    switch(spell){
+    case "火":
+      if(o.name==="槍"||(has(o,"weapon")&&/槍|砲|炮/.test(o.name)))shoot(o);
+      else if(has(o,"explosive")||o.name==="炸彈"||o.name==="油桶"){
+        explodeAt(o.x,o.y,320,o.name);removeObj(o,true);}
+      else if(has(o,"fire")){o.scale=Math.min(2.6,o.scale*1.45);
+        spawnParticles(o.x,o.y,["🔥","🔥","✨"],14,240,300);
+        msgs.push("🔥 火上加火，火焰變得更大更旺！");}
+      else if(has(o,"ice")){meltObj(o);msgs.push("🔥「"+o.name+"」被火烤得融化成一灘水。");}
+      else if(has(o,"food")&&!o.cooked){o.cooked=true;o.el.classList.add("hot");
+        setFx(o,"🔥",1.4);spawnParticles(o.x,o.y,["🔥","✨","💨"],8,150,180);
+        msgs.push("🍳「"+o.name+"」烤熟了，香噴噴的！");
+        setTimeout(function(){o.el.classList.remove("hot");},2600);}
+      else if(has(o,"living")){o.vy=-480;o.vx+=(Math.random()<0.5?-1:1)*380;o.sleep=0;
+        setFx(o,"😱",1.4);msgs.push("🔥「"+o.name+"」被火嚇得跳起來逃跑！");}
+      else if(has(o,"flam")||has(o,"paper")||has(o,"cloth")||has(o,"wood")||has(o,"plant")){
+        ignite(o);msgs.push("🔥「"+o.name+"」燒起來了！");}
+      else if(has(o,"electronic")){shock(o,true);ignite(o,true);
+        msgs.push("🔥「"+o.name+"」過熱冒煙，電路燒起來了！");}
+      else if(has(o,"metal")||has(o,"stone")){o.el.classList.add("hot");o.glow=3;
+        spawnParticles(o.x,o.y,["🔥","✨"],7,150,180);
+        msgs.push("🔥「"+o.name+"」被燒得通紅發燙，但沒有燒起來。");
+        setTimeout(function(){o.el.classList.remove("hot");},3000);}
+      else if(has(o,"liquid")){spawnParticles(o.x,o.y,["💨","♨️"],9,130,200);
+        msgs.push("♨️「"+o.name+"」被加熱，冒出陣陣蒸氣。");}
+      else{ignite(o);msgs.push("🔥「"+o.name+"」被點著了！");}
+      break;
+    case "風":
+      if(has(o,"fire")){o.scale=Math.min(2.6,o.scale*1.5);o.vx+=120;
+        spawnParticles(o.x,o.y,["🔥","💨"],12,260,260);
+        msgs.push("💨 風助火勢！火焰被吹得更大了！");}
+      else if(has(o,"light")||has(o,"cloth")||has(o,"paper")||has(o,"flyer")){
+        o.fly=Math.max(o.fly,2.6);o.vy=-520;o.vx+=340+Math.random()*220;o.va+=260;o.sleep=0;
+        spawnParticles(o.x,o.y,["💨","🍃"],8,240,180);
+        msgs.push("💨 呼——「"+o.name+"」被風吹得飛起來了！");
+        if(has(o,"cloth")||has(o,"paper")||o.name==="衣服")completeTask("flyCloth");}
+      else if(has(o,"plant")){o.va+=120;spawnParticles(o.x,o.y-20,["🍃","🍃"],7,200,140);
+        msgs.push("💨 風吹過「"+o.name+"」，葉子沙沙作響。");}
+      else if(has(o,"heavy")){o.vx+=40;msgs.push("💨 風吹不動沉重的「"+o.name+"」，它紋風不動。");}
+      else{o.vx+=260;o.vy-=160;o.va+=140;
+        msgs.push("💨「"+o.name+"」被風吹得滑出去一段。");}
+      tone(300,0.35,"sine",0.06,620);
+      break;
+    case "水":
+      if(extinguish(o,true))break;
+      o.wet=8;o.el.classList.add("wet");o.frozen=0;o.el.classList.remove("frozen");
+      spawnParticles(o.x,o.y-14,["💧","💦"],10,200,160);
+      if(has(o,"electronic")){shock(o,true);
+        msgs.push("💧「"+o.name+"」進水短路，劈哩啪啦冒火花！");}
+      else if(has(o,"plant")){o.scale=Math.min(2.2,o.scale*1.18);
+        msgs.push("💧「"+o.name+"」喝飽水，長大了一截！");}
+      else if(has(o,"living")){o.vy=-260;o.va+=200;setFx(o,"💦",1.2);
+        msgs.push("💧「"+o.name+"」被潑了一身水，用力甩乾！");}
+      else if(has(o,"food"))msgs.push("💧「"+o.name+"」被淋濕了，變得軟趴趴。");
+      else if(has(o,"paper")||has(o,"cloth"))msgs.push("💧「"+o.name+"」濕透了，沉甸甸地貼在地上。");
+      else msgs.push("💧「"+o.name+"」被淋濕了，滴著水珠。");
+      tone(700,0.25,"sine",0.07,350);
+      break;
+    case "電": case "雷":
+      if(spell==="雷")spawnParticles(o.x,10,["⚡"],3,60,-200);
+      shock(o,false);
+      break;
+    case "冰": case "結凍":
+      if(has(o,"fire")){o.scale*=0.55;spawnParticles(o.x,o.y,["❄️","💨"],10,170,180);
+        if(o.scale<0.45){extinguish(o); }else msgs.push("🧊 冰碰到火，火焰縮小了一圈，滋滋作響。");}
+      else if(has(o,"liquid")||has(o,"water")||o.name==="水"){
+        transformObj(o,"冰塊","🧊",["ice","fragile","heavy"]);
+        o.frozen=0;o.el.classList.remove("frozen","wet");o.wet=0;
+        spawnParticles(o.x,o.y,["❄️","✨"],10,180,180);
+        msgs.push("🧊「水」結冰了，變成一塊晶瑩的冰塊！");completeTask("freeze");
+        if(selected===o)select(o);}
+      else{o.frozen=6;o.el.classList.add("frozen");setFx(o,"❄️",2);o.burn=0;
+        spawnParticles(o.x,o.y,["❄️","✨"],8,170,160);
+        msgs.push(has(o,"living")?"🥶「"+o.name+"」凍得直發抖，動不了了！"
+          :"🧊「"+o.name+"」被凍住了，表面結了一層霜。");}
+      tone(1400,0.3,"sine",0.06,2100);
+      break;
+    case "放大":
+      o.scale=Math.min(3,o.scale*1.45);o.vy=-140;
+      spawnParticles(o.x,o.y,["✨","🔍"],7,180,180);
+      msgs.push("🔍「"+o.name+"」變大了！");
+      tone(400,0.3,"sine",0.09,900);
+      break;
+    case "縮小":
+      o.scale=Math.max(0.32,o.scale*0.68);
+      spawnParticles(o.x,o.y,["✨"],6,140,140);
+      msgs.push("🤏「"+o.name+"」縮小了，變得好迷你！");
+      tone(900,0.3,"sine",0.09,420);
+      break;
+    case "飛":
+      o.fly=Math.max(o.fly,3.2);o.vy=-560;o.sleep=0;o.frozen=0;o.el.classList.remove("frozen");
+      setFx(o,"🪽",1.6);spawnParticles(o.x,o.y+16,["💨","✨"],7,160,90);
+      msgs.push(has(o,"heavy")?"🪽 連沉重的「"+o.name+"」都飛起來了，魔法真厲害！"
+        :"🪽「"+o.name+"」長出翅膀，飛上天空！");
+      if(has(o,"cloth")||o.name==="衣服")completeTask("flyCloth");
+      tone(520,0.4,"sine",0.08,1040);
+      break;
+    case "隱形":
+      o.invis=!o.invis;o.el.classList.toggle("invis",o.invis);
+      spawnParticles(o.x,o.y,["✨","👻"],7,160,160);
+      msgs.push(o.invis?"👻「"+o.name+"」隱形了，只剩淡淡的影子…"
+        :"✨「"+o.name+"」現形了！");
+      break;
+    case "變金":
+      o.gold=true;o.el.classList.add("gold");o.attrs.push("metal");
+      spawnParticles(o.x,o.y,["✨","⭐","🪙"],12,220,220);
+      msgs.push("✨「"+o.name+"」變成金光閃閃的金子了！");
+      tone(1320,0.35,"sine",0.09,1760);
+      break;
+    case "融化":
+      meltObj(o);
+      msgs.push(has(o,"ice")?"🫠「"+o.name+"」融化成一灘水了。"
+        :"🫠「"+o.name+"」被熱得軟趴趴，慢慢融化中…");
+      break;
+    case "發光":
+      o.glow=6;o.el.classList.add("glow");setFx(o,"💡",1.6);
+      spawnParticles(o.x,o.y,["✨","⭐"],8,190,190);
+      msgs.push("💡「"+o.name+"」亮了起來，像一盞小燈！");
+      break;
+    case "加速":
+      var dir=o.x<s.w/2?1:-1;
+      o.vx=dir*(has(o,"vehicle")?760:560);o.sleep=0;
+      spawnParticles(o.x,o.y,["💨","✨"],9,220,120);
+      msgs.push(has(o,"vehicle")?"⏩「"+o.name+"」油門全開，咻——衝出去了！"
+        :has(o,"living")?"⏩「"+o.name+"」加速狂奔起來！"
+        :"⏩「"+o.name+"」咻地一下飛射出去！");
+      tone(300,0.35,"sawtooth",0.05,1200);
+      break;
+    case "治療":
+      var wasHurt=o.burn>0||o.frozen>0||o.wet>0;
+      o.burn=0;o.frozen=0;o.wet=0;o.sleep=0;
+      o.el.classList.remove("frozen","wet","hot");
+      spawnParticles(o.x,o.y-10,["❤️","💚","✨"],10,170,210);
+      msgs.push(wasHurt?"❤️「"+o.name+"」被治好了，恢復精神！"
+        :has(o,"living")?"❤️「"+o.name+"」覺得全身暖洋洋，心情大好！"
+        :"❤️「"+o.name+"」被修復得煥然一新！");
+      tone(660,0.35,"sine",0.09,990);
+      break;
+    case "複製": {
+      if(objects.length<40){
+        var item=lookupWord(o.name);
+        var c=summon({name:o.name,icon:o.icon,attrs:o.attrs.slice()},
+          o.x+54,o.y-30,true);
+        c.scale=o.scale;c.vx=160;c.vy=-260;
+        msgs.push("👯 變出兩個「"+o.name+"」了！");
+      }else msgs.push("場景太擠了，複製不了。");
+      break;}
+    case "消失":
+      spawnParticles(o.x,o.y,["💨","✨"],10,180,180);
+      msgs.push("🫥「"+o.name+"」噗地一聲消失了。");
+      removeObj(o,true);
+      break;
+    case "彈跳":
+      o.bouncy=true;o.vy=-720;o.sleep=0;
+      msgs.push("🏀「"+o.name+"」變得超有彈性，蹦蹦跳跳！");
+      tone(300,0.25,"sine",0.1,700);
+      break;
+    case "旋轉":
+      o.va+=(Math.random()<0.5?-1:1)*780;o.vy-=200;
+      msgs.push("🌀「"+o.name+"」轉得像陀螺一樣！");
+      break;
+    case "睡眠":
+      o.sleep=6;o.vx=0;setFx(o,"💤",3);
+      msgs.push(has(o,"living")?"💤「"+o.name+"」睡著了，呼嚕呼嚕…"
+        :"💤「"+o.name+"」安靜下來，像睡著了一樣。");
+      break;
+    case "磁力": {
+      var pulled=0;
+      objects.forEach(function(q){
+        if(q!==o&&has(q,"metal")){
+          q.vx+=(o.x-q.x)*3.2;q.vy+=(o.y-q.y)*3.2-160;pulled++;}});
+      spawnParticles(o.x,o.y,["🧲","✨"],8,200,180);
+      msgs.push(pulled?"🧲 磁力把附近的金屬都吸過來了！"
+        :"🧲「"+o.name+"」發出磁力，但附近沒有金屬。");
+      break;}
+    case "變色":
+      o.hue=(o.hue+60+Math.random()*180)%360;applyHue(o);
+      spawnParticles(o.x,o.y,["🎨","✨"],8,180,180);
+      msgs.push("🎨「"+o.name+"」換了一個顏色！");
+      break;
+    }
+  });
+  if(msgs.length)say(msgs[msgs.length-1]);
+  else if(spell!=="電"&&spell!=="雷"&&targets.length)say("🪄 對「"+targets[0].name+"」施放了「"+spell+"」。");
+}
+function applyHue(o){
+  if(o.gold)return;
+  o.iconEl.style.filter="hue-rotate("+o.hue+"deg) drop-shadow(0 4px 4px rgba(0,0,0,.22))";
+}
+function meltObj(o){
+  if(has(o,"ice")||o.name==="冰"||o.name==="冰塊"||o.name==="雪人"){
+    transformObj(o,"水","💧",["liquid","water"]);
+    o.frozen=0;o.el.classList.remove("frozen");
+    o.scale=Math.max(0.7,o.scale*0.85);
+    spawnParticles(o.x,o.y,["💧","💦"],9,170,130);
+    if(selected===o)select(o);
+  }else{
+    o.scale=Math.max(0.4,o.scale*0.8);o.va+=90;
+    spawnParticles(o.x,o.y+14,["💧","🫠"],7,150,80);
+  }
+}
+
+/* ================= 複合效果：物件靠在一起就自動互動 =================
+   依屬性標籤判定通用規則，特定組合再給專屬訊息。
+   同一對物件同一種效果有冷卻，不會洗版。 */
+var pairCool={};
+function gate(a,b,rule,sec){
+  var key=Math.min(a.id,b.id)+"_"+Math.max(a.id,b.id)+"_"+rule, now=performance.now();
+  if(pairCool[key]&&now<pairCool[key])return false;
+  pairCool[key]=now+(sec||5)*1000; return true;
+}
+function floatText(x,y,text){
+  var olds=scene.querySelectorAll(".react-text");
+  if(olds.length>5)olds[0].remove();
+  var el=document.createElement("div"); el.className="react-text"; el.textContent=text;
+  var sw=sceneSize().w;
+  el.style.left=Math.max(sw*0.3,Math.min(sw*0.7,x))+"px";
+  el.style.top=Math.max(44,y-34)+"px";
+  scene.appendChild(el);
+  setTimeout(function(){el.remove();},1950);
+}
+function reactSay(a,b,text){
+  floatText((a.x+b.x)/2,Math.min(a.y,b.y),text); say(text);
+}
+function pick(a,b,condA,condB){
+  if(condA(a)&&condB(b))return [a,b];
+  if(condA(b)&&condB(a))return [b,a];
+  return null;
+}
+function transformObj(o,name,icon,attrs){
+  o.name=name; o.icon=icon; o.iconEl.textContent=icon; o.labelEl.textContent=name;
+  o.attrs=attrs.slice();
+  var cls=auraClass(o.attrs,o.name);
+  if(cls!==null){o.auraEl.className="aura "+cls;o.auraEl.style.display="block";}
+  else o.auraEl.style.display="none";
+  if(selected===o)select(o);
+}
+function hearts(o,n){spawnParticles(o.x,o.y-18,["❤️","💛","✨"],n||7,150,190);}
+function flee(o,from,speed){
+  var dir=o.x<from.x?-1:1;
+  o.vx=dir*(speed||420); o.vy=-380; o.sleep=0; setFx(o,"😱",1.3);
+}
+function eatFood(animal,food,msg){
+  var now=performance.now();
+  if(now<animal.fullUntil){
+    if(gate(animal,food,"full",6))reactSay(animal,food,"😋「"+animal.name+"」吃飽了，摸摸肚子休息一下。");
+    return;
+  }
+  animal.fullUntil=now+5000;
+  spawnParticles(food.x,food.y,["✨","💛"],8,160,170);
+  hearts(animal,6); animal.vy=-260;
+  animal.scale=Math.min(1.7,animal.scale*1.07);
+  reactSay(animal,food,msg||("😋「"+animal.name+"」把「"+food.name+"」吃掉了，好滿足！"));
+  tone(520,0.2,"sine",0.09,780);
+  removeObj(food,true);
+  completeTask("feed");
+}
+var HERBIVORE={"兔子":1,"羊":1,"牛":1,"馬":1,"鹿":1,"長頸鹿":1,"大象":1,"熊貓":1,"斑馬":1,"河馬":1,"犀牛":1,"駱駝":1,"袋鼠":1,"樹懶":1,"蝸牛":1,"毛毛蟲":1};
+var EDIBLE_PLANT={"草":1,"葉子":1,"胡蘿蔔":1,"蘋果":1,"香蕉":1,"葡萄":1,"西瓜":1,"草莓":1,"橘子":1,"梨子":1,"桃子":1,"芒果":1,"玉米":1,"地瓜":1,"高麗菜":1,"花椰菜":1,"小黃瓜":1,"番茄":1};
+var SPECIFIC_EAT={
+  "狗":["骨頭","牛肉","雞腿"],"貓":["魚","牛奶"],"兔子":["胡蘿蔔","草","葉子"],
+  "猴子":["香蕉","蘋果","桃子"],"熊":["蜂蜜","魚"],"螞蟻":["糖果","蛋糕","餅乾","棒棒糖"],
+  "小鳥":["種子","蟲","毛毛蟲"],"雞":["種子","蟲","玉米"],"鴨子":["種子","蟲"],
+  "青蛙":["蒼蠅","蚊子","蟲"],"鯊魚":["魚"],"松鼠":["栗子","花生"],
+  "熊貓":["竹子"],"羊":["草","葉子"],"牛":["草"],"馬":["胡蘿蔔","蘋果","草"],
+  "鹿":["葉子","草"],"大象":["香蕉","西瓜","花生"],"企鵝":["魚"],"海豚":["魚"],
+  "水獺":["魚","螃蟹"],"章魚":["螃蟹","龍蝦"],"蜘蛛":["蒼蠅","蚊子"],"蜜蜂":["蜂蜜"]
+};
+var PREDATOR=[["貓","老鼠"],["貓","小鳥"],["狗","貓"],["獅子","羊"],["獅子","斑馬"],
+  ["老虎","鹿"],["老虎","兔子"],["狼","羊"],["狼","兔子"],["蛇","老鼠"],["蛇","青蛙"],
+  ["鯊魚","海豚"],["狐狸","雞"],["貓頭鷹","老鼠"],["龍","騎士"],["龍","公主"],["龍","羊"]];
+/* 人物職業 × 目標：[人物, 目標名稱陣列, 訊息, 動作] */
+var PROFESSION=[
+ [["醫生"],["藥丸","OK繃","聽診器","人","小孩"],"🩺 醫生細心檢查，病人安心多了！","hearts"],
+ [["廚師"],["披薩","雞蛋","牛肉","雞腿","魚","平底鍋","湯"],"👨‍🍳 廚師大顯身手，料理香噴噴！","cook"],
+ [["農夫"],["種子","幼苗","樹","花","南瓜","玉米"],"🧑‍🌾 農夫細心照顧，作物長得更好了！","grow"],
+ [["歌手"],["麥克風","吉他","鋼琴"],"🎤 歌手開唱，音符滿天飛！","music"],
+ [["畫家"],["調色盤","畫框","蠟筆","畫筆"],"🎨 畫家揮毫作畫，色彩繽紛！","sparkle"],
+ [["科學家"],["試管","顯微鏡","望遠鏡","機器人"],"🔬 科學家做實驗，發現了新東西！","sparkle"],
+ [["太空人"],["火箭","月亮","星星","地球","土星"],"🚀 太空人望向宇宙，夢想起飛！","sparkle"],
+ [["飛行員"],["飛機","直升機"],"✈️ 飛行員準備起飛，衝上雲霄！","fly"],
+ [["老師"],["書","學生","鉛筆"],"📚 老師耐心教導，學生學會了！","hearts"],
+ [["學生"],["書","鉛筆","筆記本","書包"],"✏️ 學生認真學習，進步神速！","sparkle"],
+ [["警察"],["槍","警車"],"👮 警察巡邏中，守護大家的安全！","hearts"],
+ [["忍者"],["劍","飛鏢"],"🥷 忍者身手矯健，咻地閃過！","fly"],
+ [["巫師","女巫"],["魔法杖","藥水","魔法書","水晶球"],"🪄 魔法師施展法術，星光閃閃！","sparkle"],
+ [["國王","公主"],["皇冠","城堡","寶箱"],"👑 王室風範，閃閃發亮！","sparkle"],
+ [["聖誕老人"],["禮物","雪","雪人","馴鹿"],"🎅 聖誕老人送禮物來囉！","hearts"],
+ [["海盜"],["寶箱","船","帆船","地圖"],"🏴‍☠️ 海盜找到寶藏啦！","sparkle"],
+ [["騎士"],["劍","盾牌","馬","龍"],"⚔️ 騎士英勇出擊！","sparkle"],
+ [["消防員"],["消防車","水","滅火器"],"🧑‍🚒 消防員隨時待命！","hearts"]
+];
+function react(a,b,dist){
+  if(a.dead||b.dead||a.ash||b.ash)return;
+  var touch=36*a.scale+36*b.scale+16, near=dist<=touch, p;
+  var isFire=function(o){return has(o,"fire");};
+  var isBurning=function(o){return o.burn>0;};
+  var isWater=function(o){return (has(o,"water")||has(o,"liquid"))&&!has(o,"oil");};
+  var isIce=function(o){return has(o,"ice")||has(o,"snow")||o.name==="雪人";};
+  var isWind=function(o){return has(o,"wind");};
+  var isRain=function(o){return has(o,"rain");};
+  var isSun=function(o){return has(o,"sun");};
+  var isElec=function(o){return has(o,"electric");};
+  var isFlam=function(o){return has(o,"flam")||has(o,"paper")||has(o,"cloth")||has(o,"wood")||has(o,"plant");};
+
+  /* 易爆物／油 + 火 = 爆炸 */
+  p=pick(a,b,function(o){return has(o,"explosive")||has(o,"oil");},
+    function(o){return isFire(o)||isBurning(o);});
+  if(p&&dist<=115){
+    if(gate(a,b,"boom",2)){explodeAt(p[0].x,p[0].y,330,p[0].name);
+      floatText(p[0].x,p[0].y,"💥 大爆炸！");removeObj(p[0],true);}
+    return;
+  }
+  /* 滅火器／消防員 + 火 */
+  p=pick(a,b,function(o){return o.name==="滅火器"||o.name==="消防員";},
+    function(o){return isFire(o)||isBurning(o);});
+  if(p&&near){
+    if(gate(a,b,"ext",3)){spawnParticles(p[1].x,p[1].y,["💨","🤍","💧"],14,200,180);
+      extinguish(p[1]);floatText(p[1].x,p[1].y,"🧯 火滅了！");}
+    return;
+  }
+  /* 水／雨 + 火 = 澆熄冒煙 */
+  p=pick(a,b,isWater,function(o){return isFire(o)||isBurning(o);});
+  if(p&&(near||isRain(p[0]))){
+    if(gate(a,b,"dowse",2)){
+      spawnParticles(p[1].x,p[1].y-10,["💨","💨","💧"],13,170,210);
+      if(isRain(p[0]))reactSay(a,b,"🌧️ 雨把火澆熄了，冒出一陣白煙！");
+      extinguish(p[1],true);
+      floatText(p[1].x,p[1].y,"💨 滋——澆熄了！");
+      if(p[0].name==="水")p[0].scale=Math.max(0.55,p[0].scale*0.85);
+    }
+    return;
+  }
+  /* 冰／雪 + 火 = 融化，火變小 */
+  p=pick(a,b,isIce,isFire);
+  if(p&&dist<=115){
+    if(gate(a,b,"meltfire",3)){
+      reactSay(a,b,"🧊「"+p[0].name+"」被火烤得融化成水，火焰也縮小了。");
+      meltObj(p[0]);p[1].scale*=0.68;
+      if(p[1].scale<0.45)extinguish(p[1]);
+    }
+    return;
+  }
+  /* 冰淇淋／刨冰 + 火／太陽 = 融化 */
+  p=pick(a,b,function(o){return o.name==="冰淇淋"||o.name==="刨冰";},
+    function(o){return isFire(o)||isSun(o);});
+  if(p&&dist<=150){
+    if(gate(a,b,"icecream",4)){
+      reactSay(a,b,"🍦「"+p[0].name+"」融化了，變成甜甜的一灘！");
+      transformObj(p[0],"融化的"+p[0].name,"🥛",["liquid","water","food","sweet"]);
+    }
+    return;
+  }
+  /* 風：助火勢／吹飛輕物／龍捲風捲起 */
+  if(isWind(a)||isWind(b)){
+    var w=isWind(a)?a:b, t=w===a?b:a, storm=has(w,"storm");
+    if(dist<=(storm?220:180)){
+      if(isFire(t)){
+        if(gate(a,b,"windfire",3.5)){
+          t.scale=Math.min(2.6,t.scale*1.4);t.vx+=w.dir*90;
+          spawnParticles(t.x,t.y,["🔥","💨"],12,260,280);
+          reactSay(a,b,"💨🔥 風助火勢！火焰被吹得更大更旺了！");
+          tone(220,0.4,"sawtooth",0.05,110);
+        }
+      }else if(storm){
+        if(gate(a,b,"tornado",5)){
+          reactSay(a,b,"🌪️ 龍捲風把「"+t.name+"」捲上天了！");
+          t.fly=Math.max(t.fly,2);t.vy-=has(t,"heavy")?200:560;t.va+=640;
+        }
+      }else if(has(t,"light")||has(t,"cloth")||has(t,"paper")||has(t,"flyer")){
+        if(!has(t,"heavy")&&gate(a,b,"blow",4)){
+          var dir=t.x<w.x?-1:1;
+          t.fly=Math.max(t.fly,2.8);t.vy=-540;t.vx=dir*(400+Math.random()*180);
+          t.va+=300;t.sleep=0;
+          spawnParticles(t.x,t.y,["💨","🍃"],9,250,190);
+          reactSay(a,b,"💨 風把「"+t.name+"」吹飛了！");
+          tone(300,0.4,"sine",0.07,660);
+          if(has(t,"cloth")||has(t,"paper")||t.name==="衣服")completeTask("flyCloth");
+        }
+      }else if(has(t,"plant")){
+        if(gate(a,b,"windplant",7)){
+          t.va+=130;spawnParticles(t.x,t.y-22,["🍃","🍃"],8,210,150);
+          reactSay(a,b,"💨 風吹過「"+t.name+"」，葉子沙沙作響。");
+        }
+      }else if(has(t,"living")){
+        if(gate(a,b,"windliving",8)){
+          hearts(t,4);t.vy=-200;
+          reactSay(a,b,"💨「"+t.name+"」迎著風，好舒服的涼風！");
+        }
+      }else if(has(t,"vehicle")&&t.name==="飛機"){
+        if(gate(a,b,"windplane",6)){t.fly=3;t.vy=-480;t.vx=520;
+          reactSay(a,b,"✈️ 風送飛機上青天！");}
+      }
+    }
+    return;
+  }
+  /* 電／雷：導電、觸電、點燃紙類 */
+  if(isElec(a)||isElec(b)){
+    var e=isElec(a)?a:b, u=e===a?b:a;
+    if(dist<=135){
+      if(has(u,"metal")||has(u,"electronic")||has(u,"living")||isWater(u)){
+        if(gate(a,b,"shock",3.5)){shock(u,false);
+          floatText(u.x,u.y,"⚡ 導電了！");}
+      }else if(isFlam(u)&&dist<=105){
+        if(gate(a,b,"spark",4)){ignite(u);
+          reactSay(a,b,"⚡ 電火花點燃了「"+u.name+"」！");}
+      }else if(u.name==="燈泡"||u.name==="燈"||u.name==="檯燈"){
+        if(gate(a,b,"lightup",5)){u.glow=6;u.el.classList.add("glow");
+          reactSay(a,b,"💡「"+u.name+"」通電亮起來了！");}
+      }
+    }
+    return;
+  }
+  /* 磁鐵：吸金屬 */
+  p=pick(a,b,function(o){return has(o,"magnet");},
+    function(o){return has(o,"metal")&&!has(o,"magnet");});
+  if(p){
+    if(near){
+      if(gate(a,b,"magnetstick",5)){
+        reactSay(a,b,"🧲 磁鐵吸住了「"+p[1].name+"」！");
+        spawnParticles(p[1].x,p[1].y,["✨","🧲"],7,150,150);
+        tone(900,0.18,"sine",0.08,1400);completeTask("magnet");
+      }
+      p[1].vx+=(p[0].x-p[1].x)*6;p[1].vy+=(p[0].y-p[1].y)*6;
+    }else if(dist<=245&&gate(a,b,"magnetpull",8)){
+      reactSay(a,b,"🧲 磁鐵把「"+p[1].name+"」吸過來了！");
+    }
+    return;
+  }
+  p=pick(a,b,function(o){return has(o,"magnet");},function(o){return has(o,"electronic");});
+  if(p&&near){
+    if(gate(a,b,"magnetelec",7)){setFx(p[1],"📺",1.4);shock(p[1],true);
+      reactSay(a,b,"🧲 磁鐵靠近「"+p[1].name+"」，畫面滋滋亂跳！");}
+    return;
+  }
+  /* 太陽：融冰、曬乾、助長、暖身 */
+  if(isSun(a)||isSun(b)){
+    var s=isSun(a)?a:b, v=s===a?b:a;
+    if(dist<=180){
+      if(isIce(v)){
+        if(gate(a,b,"sunmelt",3)){
+          reactSay(a,b,"☀️ 太陽把「"+v.name+"」曬融化了！");meltObj(v);}
+      }else if(has(v,"seed")){
+        if(gate(a,b,"sunsprout",3)){sprout(v);}
+      }else if(v.name==="幼苗"){
+        if(gate(a,b,"sunflower",4)){bloom(v);}
+      }else if(has(v,"plant")){
+        if(gate(a,b,"sungrow",8)&&v.scale<2.1){v.scale*=1.13;hearts(v,4);
+          reactSay(a,b,"☀️「"+v.name+"」曬著太陽，長大了一點！");}
+      }else if(v.wet>0){
+        if(gate(a,b,"sundry",5)){v.wet=0;v.el.classList.remove("wet");
+          spawnParticles(v.x,v.y-14,["♨️","✨"],7,130,170);
+          reactSay(a,b,"☀️ 太陽把「"+v.name+"」曬乾了，暖烘烘的！");}
+      }else if(v.name==="墨鏡"||v.name==="眼鏡"){
+        if(gate(a,b,"sunglass",9)){setFx(v,"😎",1.6);
+          reactSay(a,b,"😎 戴上「"+v.name+"」，陽光再強也不怕！");}
+      }else if(has(v,"living")){
+        if(gate(a,b,"sunwarm",10)){hearts(v,5);
+          reactSay(a,b,"☀️「"+v.name+"」曬著暖暖的太陽，心情大好！");}
+      }else if(has(v,"cloth")){
+        if(gate(a,b,"suncloth",9)){
+          reactSay(a,b,"☀️「"+v.name+"」曬著太陽，散發陽光的味道！");}
+      }
+    }
+    return;
+  }
+  /* 雨：發芽、澆灌、淋濕、遮雨 */
+  if(isRain(a)||isRain(b)){
+    var r=isRain(a)?a:b, q=r===a?b:a;
+    if(dist<=175){
+      if(has(q,"seed")){
+        if(gate(a,b,"rainsprout",3))sprout(q);
+      }else if(q.name==="幼苗"){
+        if(gate(a,b,"rainbloom",5))bloom(q);
+      }else if(q.name==="傘"){
+        if(gate(a,b,"umbrella",8)){
+          spawnParticles(q.x,q.y-24,["💧","💧"],8,190,80);
+          reactSay(a,b,"☂️ 傘擋住了雨，底下乾爽舒適！");}
+      }else if(has(q,"plant")){
+        if(gate(a,b,"raingrow",7)&&q.scale<2.2){q.scale*=1.15;hearts(q,4);
+          reactSay(a,b,"🌧️ 雨水滋潤「"+q.name+"」，它長大了一截！");}
+      }else if(has(q,"electronic")){
+        if(gate(a,b,"rainshock",6)){q.wet=6;q.el.classList.add("wet");shock(q,true);
+          reactSay(a,b,"🌧️「"+q.name+"」淋雨短路，劈哩啪啦！");}
+      }else if(has(q,"living")){
+        if(gate(a,b,"rainliving",8)){q.wet=6;q.el.classList.add("wet");q.vy=-240;
+          setFx(q,"💦",1.3);
+          reactSay(a,b,"🌧️「"+q.name+"」淋了一身雨，用力甩乾！");}
+      }else if(!isRain(q)&&!has(q,"fire")){
+        if(gate(a,b,"rainwet",9)){q.wet=7;q.el.classList.add("wet");
+          spawnParticles(q.x,q.y-14,["💧","💦"],8,180,120);
+          reactSay(a,b,"🌧️「"+q.name+"」被雨淋濕了，滴著水珠。");}
+      }
+    }
+    return;
+  }
+  if(!near)return;
+  /* 鑰匙開門／開鎖／開寶箱 */
+  p=pick(a,b,function(o){return o.name==="鑰匙";},
+    function(o){return o.name==="門"||o.name==="鎖"||o.name==="寶箱";});
+  if(p){
+    if(gate(a,b,"unlock",6)){
+      spawnParticles(p[1].x,p[1].y,["✨","⭐","🔓"],12,200,210);
+      tone(1047,0.3,"sine",0.1,1568);
+      if(p[1].name==="門"){p[1].va+=260;p[1].labelEl.textContent="開著的門";
+        reactSay(a,b,"🔑 鑰匙打開了門，門緩緩敞開！");}
+      else if(p[1].name==="鎖"){reactSay(a,b,"🔓 喀嚓！鎖被鑰匙打開了！");
+        removeObj(p[1],true);}
+      else if(!p[1].flag.opened){p[1].flag.opened=1;p[1].labelEl.textContent="打開的寶箱";
+        reactSay(a,b,"🧰 寶箱打開了，裡面全是寶藏！");
+        if(objects.length<38){var c1=summon(VOCAB["硬幣"],p[1].x-46,p[1].y-44,true);
+          c1.vy=-260;var c2=summon(VOCAB["鑽石"],p[1].x+46,p[1].y-44,true);c2.vy=-300;}}
+      else reactSay(a,b,"🧰 寶箱已經打開了。");
+    }
+    return;
+  }
+  /* 蜜蜂／蝴蝶 + 花 */
+  p=pick(a,b,function(o){return o.name==="蜜蜂"||o.name==="蝴蝶";},
+    function(o){return o.name==="花"||o.name==="玫瑰"||o.name==="向日葵"||o.name==="櫻花"||o.name==="鬱金香";});
+  if(p){
+    if(gate(a,b,"pollinate",7)){
+      hearts(p[1],8);p[0].vy=-220;
+      if(p[0].name==="蜜蜂"&&!p[1].flag.honey){p[1].flag.honey=1;
+        reactSay(a,b,"🐝 蜜蜂採了花蜜，釀出一罐蜂蜜！");
+        if(objects.length<39){var h=summon(VOCAB["蜂蜜"],p[1].x+52,p[1].y-30,true);h.vy=-200;}}
+      else reactSay(a,b,"🦋「"+p[0].name+"」在「"+p[1].name+"」旁翩翩起舞！");
+    }
+    return;
+  }
+  /* 貓 + 毛線 */
+  p=pick(a,b,function(o){return o.name==="貓";},function(o){return o.name==="毛線";});
+  if(p){
+    if(gate(a,b,"catyarn",5)){p[1].vx=(Math.random()<0.5?-1:1)*380;p[1].vy=-300;
+      p[0].vy=-300;hearts(p[0],5);
+      reactSay(a,b,"🐱 貓咪追著毛線球玩得不亦樂乎！");}
+    return;
+  }
+  /* 吸血鬼怕大蒜、狼人遇月亮、幽靈嚇人 */
+  p=pick(a,b,function(o){return o.name==="吸血鬼";},function(o){return o.name==="大蒜";});
+  if(p){if(gate(a,b,"garlic",6)){flee(p[0],p[1],520);
+    reactSay(a,b,"🧄 吸血鬼聞到大蒜味，嚇得逃跑了！");}return;}
+  p=pick(a,b,function(o){return o.name==="狼人";},function(o){return o.name==="月亮";});
+  if(p){if(gate(a,b,"wolfmoon",9)){p[0].scale=Math.min(1.9,p[0].scale*1.25);
+    setFx(p[0],"🌕",2);spawnParticles(p[0].x,p[0].y-20,["✨","🌙"],9,170,200);
+    reactSay(a,b,"🐺 狼人對著月亮長嚎，變得更強壯了！");tone(392,0.6,"sine",0.09,784);}return;}
+  p=pick(a,b,function(o){return o.name==="幽靈";},function(o){return has(o,"living");});
+  if(p){if(gate(a,b,"ghost",7)){flee(p[1],p[0],460);
+    reactSay(a,b,"👻 幽靈出現，「"+p[1].name+"」嚇得跳起來逃跑！");}return;}
+  /* 掠食者追逐 */
+  for(var pi=0;pi<PREDATOR.length;pi++){
+    p=pick(a,b,function(o){return o.name===PREDATOR[pi][0];},
+      function(o){return o.name===PREDATOR[pi][1];});
+    if(p){if(gate(a,b,"chase",6)){flee(p[1],p[0],500);
+      reactSay(a,b,"💨「"+p[0].name+"」追過來，「"+p[1].name+"」拔腿就跑！");}return;}
+  }
+  /* 特定動物吃特定食物 */
+  var eater=null,food=null;
+  [ [a,b],[b,a] ].forEach(function(pr){
+    if(!eater&&SPECIFIC_EAT[pr[0].name]&&
+      SPECIFIC_EAT[pr[0].name].indexOf(pr[1].name)>=0){eater=pr[0];food=pr[1];}
+  });
+  if(eater){
+    if(gate(a,b,"eatspec",2))eatFood(eater,food,
+      "😋「"+eater.name+"」開心地吃掉了「"+food.name+"」！");
+    return;
+  }
+  /* 通用：活物吃食物／可食植物 */
+  p=pick(a,b,function(o){return has(o,"living")&&o.sleep<=0;},
+    function(o){return (has(o,"food")||EDIBLE_PLANT[o.name])&&!o.ash;});
+  if(p&&p[0]!==p[1]){
+    var canEat=true;
+    if(has(p[1],"living")&&!isAnimal(p[0]))canEat=false;
+    if(HERBIVORE[p[0].name]&&has(p[1],"meat"))canEat=false;
+    if(p[0].name==="魚"||p[0].name==="鯊魚")canEat=has(p[1],"food");
+    if(canEat){
+      if(gate(a,b,"eat",2))eatFood(p[0],p[1]);
+      return;
+    }
+  }
+  /* 種子 + 水發芽；幼苗 + 水開花；植物 + 水長大 */
+  p=pick(a,b,function(o){return has(o,"seed");},isWater);
+  if(p){if(gate(a,b,"sprout",3))sprout(p[0]);return;}
+  p=pick(a,b,function(o){return o.name==="幼苗";},isWater);
+  if(p){if(gate(a,b,"bloom",5))bloom(p[0]);return;}
+  p=pick(a,b,function(o){return has(o,"plant");},isWater);
+  if(p){
+    if(gate(a,b,"watergrow",7)&&p[0].scale<2.2){p[0].scale*=1.15;hearts(p[0],4);
+      reactSay(a,b,"💧「"+p[0].name+"」喝飽水，長大了一截！");}
+    return;
+  }
+  /* 冰 + 水結冰；冰凍活物／食物 */
+  p=pick(a,b,isIce,function(o){return o.name==="水"||(has(o,"liquid")&&has(o,"water"));});
+  if(p){
+    if(gate(a,b,"freeze",3)){
+      reactSay(a,b,"🧊「"+p[1].name+"」被冰凍住了，結成冰塊！");
+      transformObj(p[1],"冰塊","🧊",["ice","fragile","heavy"]);
+      p[1].wet=0;p[1].el.classList.remove("wet");
+      spawnParticles(p[1].x,p[1].y,["❄️","✨"],10,180,180);
+      tone(1400,0.3,"sine",0.06,2100);completeTask("freeze");
+    }
+    return;
+  }
+  p=pick(a,b,isIce,function(o){return has(o,"living")||has(o,"food");});
+  if(p){
+    if(gate(a,b,"cold",7)){p[1].frozen=Math.max(p[1].frozen,3);
+      p[1].el.classList.add("frozen");setFx(p[1],"🥶",1.8);
+      reactSay(a,b,has(p[1],"living")?"🥶「"+p[1].name+"」碰到冰，凍得直發抖！"
+        :"🧊「"+p[1].name+"」被冰鎮了，透心涼！");}
+    return;
+  }
+  /* 水的各種互動 */
+  p=pick(a,b,isWater,function(o){return has(o,"electronic");});
+  if(p){if(gate(a,b,"watershock",6)){p[1].wet=7;p[1].el.classList.add("wet");
+    shock(p[1],true);reactSay(a,b,"💧⚡「"+p[1].name+"」進水短路，火花四射！");}return;}
+  p=pick(a,b,function(o){return o.name==="海綿";},isWater);
+  if(p){if(gate(a,b,"sponge",4)){p[0].scale=Math.min(2,p[0].scale*1.3);
+    reactSay(a,b,"🧽 海綿把水吸得乾乾淨淨，變胖了！");
+    if(p[1].name==="水")removeObj(p[1],true);}return;}
+  p=pick(a,b,function(o){return o.name==="肥皂"||o.name==="洗髮精";},isWater);
+  if(p){if(gate(a,b,"bubbles",6)){
+    spawnParticles(p[0].x,p[0].y-16,["🫧","🫧","✨"],14,220,240);
+    reactSay(a,b,"🫧「"+p[0].name+"」碰到水，冒出好多泡泡！");}return;}
+  p=pick(a,b,isWater,function(o){return has(o,"swimmer")&&has(o,"living");});
+  if(p){if(gate(a,b,"swim",7)){hearts(p[1],6);p[1].vx=(Math.random()<0.5?-1:1)*260;
+    reactSay(a,b,"💧「"+p[1].name+"」回到水裡，開心地游來游去！");}return;}
+  p=pick(a,b,isWater,function(o){return o.name==="船"||o.name==="帆船"||o.name==="快艇";});
+  if(p){if(gate(a,b,"sail",8)){p[1].vx=300;p[1].va+=40;
+    reactSay(a,b,"⛵「"+p[1].name+"」在水上揚帆啟航！");}return;}
+  p=pick(a,b,isWater,function(o){return has(o,"oil");});
+  if(p){if(gate(a,b,"oilwater",8)){
+    reactSay(a,b,"🛢️ 油浮在水面上，怎麼攪都分開！");}return;}
+  p=pick(a,b,isWater,function(o){return has(o,"paper")||has(o,"cloth")||has(o,"living")||has(o,"food");});
+  if(p){
+    if(gate(a,b,"wet",8)){p[1].wet=8;p[1].el.classList.add("wet");
+      spawnParticles(p[1].x,p[1].y-14,["💧","💦"],9,190,150);
+      if(has(p[1],"living")){p[1].vy=-260;setFx(p[1],"💦",1.2);
+        reactSay(a,b,"💧「"+p[1].name+"」被潑了一身水，用力甩乾！");}
+      else reactSay(a,b,"💧「"+p[1].name+"」濕透了，沉甸甸的。");}
+    return;
+  }
+  /* 火的各種互動 */
+  if(isFire(a)||isFire(b)){
+    var f=isFire(a)?a:b, g=f===a?b:a;
+    if(dist<=112){
+      if(g.name==="槍"||(has(g,"weapon")&&/槍|砲|炮/.test(g.name))){
+        if(gate(a,b,"shoot",2.4))shoot(g);
+      }else if(g.name==="火箭"){
+        if(gate(a,b,"launch",5)){g.fly=3.4;g.vy=-900;g.va=0;
+          spawnParticles(g.x,g.y+30,["🔥","💨","✨"],18,240,160);
+          reactSay(a,b,"🚀 火箭點火，咻——升空了！");noiseBurst(0.5,0.2);}
+      }else if(g.name==="熱氣球"){
+        if(gate(a,b,"balloonup",6)){g.fly=3;g.vy=-420;
+          reactSay(a,b,"🎈 熱氣球被熱氣托著，緩緩升空！");}
+      }else if(g.name==="火柴"||g.name==="蠟燭"||g.name==="油燈"){
+        if(gate(a,b,"lightmatch",4)){ignite(g);
+          g.burn=g.burnMax=(g.name==="火柴"?4:18);
+          reactSay(a,b,"🕯️「"+g.name+"」被點亮了，火光搖曳！");}
+      }else if(g.name==="茶壺"){
+        if(gate(a,b,"kettle",7)){
+          spawnParticles(g.x,g.y-26,["♨️","💨"],10,130,220);
+          reactSay(a,b,"🫖 茶壺燒開了，嗶——冒出蒸氣！");tone(1568,0.5,"sine",0.07);}
+      }else if(has(g,"food")&&!g.cooked){
+        if(gate(a,b,"cook",4)){g.cooked=true;g.el.classList.add("hot");
+          setFx(g,"🔥",1.5);spawnParticles(g.x,g.y,["🔥","✨","💨"],9,160,190);
+          reactSay(a,b,"🍳「"+g.name+"」烤熟了，香噴噴的！");
+          setTimeout(function(){g.el.classList.remove("hot");},2800);}
+      }else if(has(g,"living")){
+        if(gate(a,b,"fireflee",5)){flee(g,f,460);
+          reactSay(a,b,"🔥「"+g.name+"」被火嚇得跳起來逃跑！");}
+      }else if(has(g,"vehicle")){
+        if(gate(a,b,"carfire",4)){ignite(g);g.burn=g.burnMax=8;
+          reactSay(a,b,"🔥「"+g.name+"」著火了，快滅火！");}
+      }else if(has(g,"electronic")){
+        if(gate(a,b,"elecfire",4)){shock(g,true);ignite(g,true);
+          reactSay(a,b,"🔥「"+g.name+"」過熱冒煙，電路燒起來了！");}
+      }else if(isFlam(g)){
+        if(gate(a,b,"ignite",3)){
+          if(g.wet>0){spawnParticles(g.x,g.y-14,["💨","♨️"],8,130,190);
+            reactSay(a,b,"💨「"+g.name+"」濕濕的，火只讓它冒煙，點不起來。");}
+          else{ignite(g);reactSay(a,b,"🔥「"+g.name+"」被火點燃了！");}}
+      }else if(has(g,"metal")||has(g,"stone")){
+        if(gate(a,b,"heat",8)){g.el.classList.add("hot");g.glow=3;
+          spawnParticles(g.x,g.y,["🔥","✨"],8,160,190);
+          reactSay(a,b,"🔥「"+g.name+"」被燒得通紅發燙！");
+          setTimeout(function(){g.el.classList.remove("hot");},3200);}
+      }else if(has(g,"liquid")){
+        if(gate(a,b,"steam",7)){
+          spawnParticles(g.x,g.y-16,["♨️","💨"],9,140,210);
+          reactSay(a,b,"♨️「"+g.name+"」被加熱，冒出陣陣蒸氣。");}
+      }
+    }
+    return;
+  }
+  /* 燃燒中的物件：蔓延、烤食物、嚇跑活物、融冰 */
+  p=pick(a,b,isBurning,function(o){return !isBurning(o);});
+  if(p){
+    var burn=p[0],o2=p[1];
+    if(isFlam(o2)&&!has(o2,"food")){
+      if(gate(a,b,"spread",3)){ignite(o2);
+        reactSay(a,b,"🔥 火勢蔓延到「"+o2.name+"」了！");}
+    }else if(has(o2,"food")&&!o2.cooked){
+      if(gate(a,b,"campcook",5)){o2.cooked=true;setFx(o2,"🔥",1.5);
+        reactSay(a,b,"🍳 用「"+burn.name+"」的火烤「"+o2.name+"」，香噴噴！");}
+    }else if(has(o2,"living")){
+      if(gate(a,b,"burnflee",6)){flee(o2,burn,430);
+        reactSay(a,b,"🔥「"+o2.name+"」躲開燃燒的「"+burn.name+"」！");}
+    }else if(isIce(o2)){
+      if(gate(a,b,"burnmelt",4)){reactSay(a,b,"🧊「"+o2.name+"」被熱氣融化了。");
+        meltObj(o2);}
+    }
+    return;
+  }
+  /* 工具互動 */
+  p=pick(a,b,function(o){return o.name==="氣球";},
+    function(o){return o.name==="針"||o.name==="剪刀";});
+  if(p){if(gate(a,b,"pop",3)){spawnParticles(p[0].x,p[0].y,["💥","🎈"],12,280,240);
+    reactSay(a,b,"🎈 砰！氣球被戳破了！");noiseBurst(0.2,0.25);removeObj(p[0],true);}return;}
+  p=pick(a,b,function(o){return o.name==="剪刀";},
+    function(o){return has(o,"paper")||has(o,"cloth")||o.name==="繩子"||o.name==="毛線"||o.name==="葉子";});
+  if(p){if(gate(a,b,"cut",5)){p[1].scale=Math.max(0.4,p[1].scale*0.72);
+    spawnParticles(p[1].x,p[1].y,["✂️","✨"],8,180,170);
+    reactSay(a,b,"✂️ 剪刀把「"+p[1].name+"」剪成小塊了！");}return;}
+  p=pick(a,b,function(o){return o.name==="斧頭"||o.name==="鋸子";},
+    function(o){return o.name==="樹"||o.name==="松樹"||o.name==="木頭";});
+  if(p){if(gate(a,b,"chop",5)){
+    spawnParticles(p[1].x,p[1].y,["🪵","✨"],9,200,190);
+    reactSay(a,b,"🪓「"+p[0].name+"」砍下了一塊木頭！");
+    if(objects.length<39){var wd=summon(VOCAB["木頭"],p[1].x+54,p[1].y-26,true);wd.vy=-220;}
+    if(p[1].name!=="木頭")p[1].scale=Math.max(0.55,p[1].scale*0.85);}return;}
+  p=pick(a,b,function(o){return o.name==="錘子";},
+    function(o){return o.name==="石頭"||o.name==="磚頭";});
+  if(p){if(gate(a,b,"hammer",5)){reactSay(a,b,"🔨 錘子敲碎了「"+p[1].name+"」！");
+    breakObj(p[1]);}return;}
+  p=pick(a,b,function(o){return o.name==="刀";},
+    function(o){return has(o,"food");});
+  if(p){if(gate(a,b,"slice",6)){p[1].scale=Math.max(0.45,p[1].scale*0.78);
+    reactSay(a,b,"🔪「"+p[1].name+"」被切成小塊，更好入口了！");}return;}
+  p=pick(a,b,function(o){return o.name==="釣竿"||o.name==="釣魚竿";},
+    function(o){return o.name==="魚";});
+  if(p){if(gate(a,b,"fishing",6)){p[1].vy=-520;p[1].vx=200;setFx(p[1],"🎣",1.5);
+    reactSay(a,b,"🎣 釣到魚了！魚兒躍出水面！");}return;}
+  p=pick(a,b,function(o){return o.name==="電池"||o.name==="插頭";},
+    function(o){return has(o,"electronic")||o.name==="手電筒"||o.name==="燈泡";});
+  if(p){if(gate(a,b,"power",6)){p[1].glow=6;p[1].el.classList.add("glow");
+    setFx(p[1],"💡",1.6);spawnParticles(p[1].x,p[1].y,["⚡","✨"],9,180,190);
+    reactSay(a,b,"🔋「"+p[1].name+"」接上電源，亮起來了！");}return;}
+  p=pick(a,b,function(o){return has(o,"oil");},function(o){return has(o,"vehicle");});
+  if(p){if(gate(a,b,"refuel",7)){p[1].vx=(p[1].x<sceneSize().w/2?1:-1)*620;
+    spawnParticles(p[1].x,p[1].y,["💨","✨"],10,230,140);
+    reactSay(a,b,"⛽「"+p[1].name+"」加滿油，咻——衝出去了！");
+    removeObj(p[0],true);}return;}
+  /* 食物組合 */
+  var COMBOS=[["麵包","起司","🥪 麵包夾起司，變成美味三明治！"],
+    ["牛奶","咖啡","☕ 牛奶加咖啡，變成香濃拿鐵！"],
+    ["茶","牛奶","🧋 茶加牛奶，變成珍珠奶茶的味道！"],
+    ["雞蛋","平底鍋","🍳 雞蛋在平底鍋裡滋滋作響，荷包蛋好了！"],
+    ["冰淇淋","餅乾","🍦 冰淇淋夾餅乾，雙重美味！"],
+    ["蜂蜜","茶","🍵 蜂蜜茶，甜甜暖暖的！"]];
+  for(var ci=0;ci<COMBOS.length;ci++){
+    p=pick(a,b,function(o){return o.name===COMBOS[ci][0];},
+      function(o){return o.name===COMBOS[ci][1];});
+    if(p){if(gate(a,b,"combo"+ci,9)){hearts(p[0],7);hearts(p[1],5);
+      reactSay(a,b,COMBOS[ci][2]);}return;}
+  }
+  p=pick(a,b,function(o){return o.name==="平底鍋";},function(o){return has(o,"food")&&!o.cooked;});
+  if(p){if(gate(a,b,"panfry",6)){p[1].cooked=true;setFx(p[1],"🍳",1.6);
+    spawnParticles(p[1].x,p[1].y,["♨️","✨"],8,160,190);
+    reactSay(a,b,"🍳「"+p[1].name+"」在平底鍋裡煎得香噴噴！");}return;}
+  p=pick(a,b,function(o){return o.name==="杯子"||o.name==="碗";},
+    function(o){return has(o,"liquid");});
+  if(p){if(gate(a,b,"pour",8)){hearts(p[0],4);
+    reactSay(a,b,"🥛「"+p[1].name+"」倒進「"+p[0].name+"」裡，剛剛好！");}return;}
+  /* 人物職業 */
+  for(var qi=0;qi<PROFESSION.length;qi++){
+    var prof=PROFESSION[qi];
+    p=pick(a,b,function(o){return prof[0].indexOf(o.name)>=0;},
+      function(o){return prof[1].indexOf(o.name)>=0;});
+    if(p){
+      if(gate(a,b,"prof"+qi,9)){
+        reactSay(a,b,prof[2]);
+        if(prof[3]==="hearts")hearts(p[1],7);
+        else if(prof[3]==="music")spawnParticles(p[0].x,p[0].y-20,["🎵","🎶","✨"],11,210,230);
+        else if(prof[3]==="sparkle")spawnParticles(p[1].x,p[1].y,["✨","⭐","💫"],11,220,220);
+        else if(prof[3]==="grow"){p[1].scale=Math.min(2.2,p[1].scale*1.16);hearts(p[1],5);}
+        else if(prof[3]==="cook"){p[1].cooked=true;setFx(p[1],"🍳",1.6);}
+        else if(prof[3]==="fly"){p[0].fly=2.4;p[0].vy=-460;}
+        tone(784,0.22,"sine",0.08,1047);
+      }
+      return;
+    }
+  }
+  /* 通用兜底：讓大量組合都有反應 */
+  if(has(a,"living")&&has(b,"living")){
+    if(gate(a,b,"greet",13)){hearts(a,4);hearts(b,4);
+      a.vy=-190;b.vy=-190;
+      reactSay(a,b,"💛「"+a.name+"」和「"+b.name+"」開心地打招呼！");}
+    return;
+  }
+  if(has(a,"glass")&&has(b,"heavy")||has(b,"glass")&&has(a,"heavy")){
+    var gl=has(a,"glass")?a:b;
+    if(gate(a,b,"glassbreak",6)){reactSay(a,b,"💥「"+gl.name+"」被撞碎了！");
+      breakObj(gl);}
+    return;
+  }
+  if(has(a,"metal")&&has(b,"metal")){
+    if(gate(a,b,"clink",8)){spawnParticles((a.x+b.x)/2,(a.y+b.y)/2,["✨"],6,170,170);
+      reactSay(a,b,"🔔 鏘！「"+a.name+"」和「"+b.name+"」金屬相碰，火花閃閃！");
+      tone(1568,0.16,"sine",0.07,2093);}
+    return;
+  }
+  if(has(a,"vehicle")&&has(b,"vehicle")){
+    if(gate(a,b,"honk",9)){setFx(a,"📣",1.3);setFx(b,"📣",1.3);
+      reactSay(a,b,"🚗 叭叭！「"+a.name+"」和「"+b.name+"」互相按喇叭打招呼！");
+      tone(440,0.22,"square",0.06);}
+    return;
+  }
+  if(has(a,"magic")&&has(b,"magic")){
+    if(gate(a,b,"magicx",9)){
+      spawnParticles((a.x+b.x)/2,(a.y+b.y)/2,["✨","⭐","🪄"],14,250,250);
+      reactSay(a,b,"🪄 魔法相遇，星光四射！");tone(1175,0.35,"sine",0.08,1760);}
+    return;
+  }
+  if(has(a,"plant")&&has(b,"plant")){
+    if(gate(a,b,"plants",11)){hearts(a,3);hearts(b,3);
+      reactSay(a,b,"🌿「"+a.name+"」和「"+b.name+"」一起曬太陽長大。");}
+    return;
+  }
+  if(has(a,"food")&&has(b,"food")){
+    if(gate(a,b,"foods",11)){hearts(a,4);
+      reactSay(a,b,"🍽️「"+a.name+"」配「"+b.name+"」，看起來更美味了！");}
+    return;
+  }
+  if(has(a,"electronic")&&has(b,"electronic")){
+    if(gate(a,b,"beep",10)){setFx(a,"📶",1.4);setFx(b,"📶",1.4);
+      reactSay(a,b,"📶「"+a.name+"」和「"+b.name+"」連上線，嗶嗶交換訊號！");
+      tone(1320,0.14,"sine",0.06,1760);}
+    return;
+  }
+}
+function sprout(o){
+  transformObj(o,"幼苗","🌱",["plant","flam","light"]);
+  o.scale=Math.max(0.7,o.scale);
+  spawnParticles(o.x,o.y-14,["🌱","✨","💚"],11,180,210);
+  floatText(o.x,o.y,"🌱 種子發芽了！");
+  say("🌱 種子吸收水分，冒出嫩綠的幼苗！");
+  tone(660,0.3,"sine",0.09,990);
+  completeTask("sprout");
+}
+function bloom(o){
+  transformObj(o,"花","🌸",["plant","flam","light"]);
+  o.scale=Math.min(1.8,o.scale*1.25);
+  spawnParticles(o.x,o.y-14,["🌸","✨","💛"],12,200,220);
+  floatText(o.x,o.y,"🌸 幼苗開花了！");
+  say("🌸 幼苗長大了，開出一朵漂亮的花！");
+  tone(880,0.35,"sine",0.09,1318);
+}
+var lastProxCheck=0;
+function checkProximity(now){
+  if(now-lastProxCheck<90)return;
+  lastProxCheck=now;
+  var list=objects.slice();
+  for(var i=0;i<list.length;i++){
+    for(var j=i+1;j<list.length;j++){
+      var a=list[i],b=list[j];
+      if(a.dead||b.dead)continue;
+      var dist=Math.hypot(a.x-b.x,a.y-b.y);
+      var touch=36*a.scale+36*b.scale+16, maxD=touch;
+      if(has(a,"storm")||has(b,"storm"))maxD=Math.max(maxD,220);
+      if(has(a,"magnet")||has(b,"magnet"))maxD=Math.max(maxD,245);
+      if(has(a,"wind")||has(b,"wind"))maxD=Math.max(maxD,180);
+      if(has(a,"rain")||has(b,"rain"))maxD=Math.max(maxD,175);
+      if(has(a,"sun")||has(b,"sun"))maxD=Math.max(maxD,180);
+      if(has(a,"electric")||has(b,"electric"))maxD=Math.max(maxD,135);
+      if(has(a,"fire")||has(b,"fire"))maxD=Math.max(maxD,112);
+      if(dist<=maxD)react(a,b,dist);
+    }
+  }
+}
+
+/* ================= 物理迴圈 ================= */
+var lastT=performance.now();
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000); lastT=now;
+  var s=sceneSize(), gy=groundY();
+  objects.slice().forEach(function(o){
+    if(o.dead)return;
+    if(!o.dragging){
+      var floating=has(o,"flyer")&&!o.ash&&o.frozen<=0&&o.sleep<=0;
+      var hover=isHover(o)&&!o.ash;
+      if(o.fly>0){o.fly-=dt;o.vy-=GRAV*dt*1.55;o.vy*=0.94;
+        o.vx+=Math.sin(now/280+o.id)*26*dt*8;}
+      else if(hover){
+        /* 元素物件懸浮在場景中，緩緩移動，碰到別的東西就觸發效果 */
+        o.vy*=Math.pow(0.25,dt); o.vx*=Math.pow(0.4,dt);
+        o.vy+=Math.sin(now/620+o.id*1.7)*46*dt;
+        if(has(o,"storm")){o.vx=o.dir*98;o.vy+=Math.sin(now/300+o.id)*60*dt;}
+        else if(has(o,"wind"))o.vx+=Math.sin(now/950+o.id)*150*dt;
+        else if(has(o,"rain")||has(o,"snow"))o.vx+=Math.sin(now/1300+o.id)*55*dt;
+        else if(has(o,"fire"))o.vx+=Math.sin(now/480+o.id)*36*dt;
+      }
+      else if(floating){
+        var targetY=s.h*(0.3+0.32*Math.sin(now/1800+o.id*2.1));
+        o.vy+=(targetY-o.y)*2.4*dt; o.vy*=Math.pow(0.35,dt);
+        o.vx+=Math.sin(now/1100+o.id*1.3)*120*dt; o.vx*=Math.pow(0.5,dt);
+      }
+      else o.vy+=GRAV*dt*(has(o,"light")?0.55:1);
+      /* 動物與人物自己走動，碰到食物／同伴會自動互動 */
+      if(has(o,"living")&&!o.ash&&o.sleep<=0&&o.frozen<=0&&o.burn<=0){
+        o.wanderT-=dt;
+        var onGround=o.y>=gy-30*o.scale*0.4-6;
+        if(o.wanderT<=0){
+          o.wanderT=2+Math.random()*3.2;
+          if(Math.random()<0.72)o.dir=Math.random()<0.5?-1:1;
+          if(has(o,"swimmer")&&!has(o,"flyer")&&onGround){
+            o.vy=-300-Math.random()*140;o.vx=o.dir*(130+Math.random()*120);
+          }else if(onGround&&Math.random()<0.22){
+            o.vy=-300-Math.random()*160;
+          }
+        }
+        if(onGround&&!has(o,"flyer")&&!has(o,"swimmer")){
+          var speed=isAnimal(o)?52:34;
+          o.vx+=(o.dir*speed-o.vx)*Math.min(1,dt*2.2);
+          if(o.x<56)o.dir=1; if(o.x>s.w-56)o.dir=-1;
+        }
+      }
+      if(o.sleep>0){o.sleep-=dt;o.vx*=0.9;if(Math.random()<dt*0.7)setFx(o,"💤",1.4);}
+      o.x+=o.vx*dt; o.y+=o.vy*dt; o.angle+=o.va*dt;
+      o.va*=Math.pow(0.4,dt);
+      var r=30*o.scale;
+      if(o.y>gy-r*0.4){
+        o.y=gy-r*0.4;
+        if(o.bouncy&&Math.abs(o.vy)>160){o.vy=-Math.abs(o.vy)*0.72;tone(240,0.12,"sine",0.06,420);}
+        else if(Math.abs(o.vy)>420&&has(o,"fragile")&&Math.random()<0.5){breakObj(o);return;}
+        else o.vy=0;
+        o.vx*=Math.pow(has(o,"living")?0.55:0.12,dt);
+        if(Math.abs(o.vx)<4&&!has(o,"living"))o.vx=0;
+        o.angle*=Math.pow(0.05,dt);
+      }
+      if(o.y<r){o.y=r;o.vy=Math.abs(o.vy)*0.4;}
+      if(o.x<r*0.7){o.x=r*0.7;o.vx=Math.abs(o.vx)*0.72;if(has(o,"storm"))o.dir=1;}
+      if(o.x>s.w-r*0.7){o.x=s.w-r*0.7;o.vx=-Math.abs(o.vx)*0.72;if(has(o,"storm"))o.dir=-1;}
+    }
+    /* 燃燒 */
+    if(o.burn>0){
+      o.burn-=dt;
+      if(Math.random()<dt*14)spawnParticles(o.x+(Math.random()-0.5)*34,o.y-14,["🔥","✨"],1,60,190);
+      setFx(o,"🔥",0.4);
+      if(o.burn<=0&&!o.dead){
+        o.ash=true;o.icon="🌫️";o.iconEl.textContent="🌫️";
+        o.labelEl.textContent=o.name+"的灰燼";o.attrs=["stone"];
+        if(o.auraEl)o.auraEl.style.display="none";
+        o.el.classList.add("ash");o.scale=Math.max(0.45,o.scale*0.6);o.fxEl.textContent="";
+        spawnParticles(o.x,o.y,["💨","💨"],8,130,150);
+        say("🌫️「"+o.name+"」燒完了，只剩一小堆灰燼。");
+        completeTask("burn");
+        if(selected===o)select(o);
+      }
+    }
+    if(o.frozen>0){o.frozen-=dt;if(o.frozen<=0)o.el.classList.remove("frozen");}
+    if(o.wet>0){o.wet-=dt;if(o.wet<=0)o.el.classList.remove("wet");}
+    if(o.glow>0){o.glow-=dt;if(o.glow<=0)o.el.classList.remove("glow");}
+    if(o.fxT>0){o.fxT-=dt;if(o.fxT<=0)o.fxEl.textContent="";}
+    var flick=o.burn>0?1+Math.sin(now/55+o.id)*0.06:1;
+    o.el.style.transform="translate("+o.x+"px,"+o.y+"px) rotate("+o.angle+"deg) scale("+(o.scale*flick)+")";
+    o.el.style.zIndex=o.dragging?9:2+Math.round(o.y/60);
+  });
+  /* 持續影響：磁鐵吸金屬、龍捲風捲吸、風推輕物、雨滴落下 */
+  objects.forEach(function(o){
+    if(o.dead||o.ash)return;
+    if(has(o,"magnet")){
+      objects.forEach(function(q){
+        if(q===o||q.dead||q.dragging||!has(q,"metal")||has(q,"magnet"))return;
+        var dx=o.x-q.x,dy=o.y-q.y,d=Math.hypot(dx,dy);
+        if(d>36&&d<245){var f=(220+(1-d/245)*2100)*dt/(has(q,"heavy")?2.2:1);
+          q.vx+=dx/d*f;q.vy+=dy/d*f;}
+      });
+    }
+    if(has(o,"storm")){
+      objects.forEach(function(q){
+        if(q===o||q.dead||q.dragging||has(q,"storm"))return;
+        var dx=o.x-q.x,dy=o.y-q.y,d=Math.hypot(dx,dy);
+        if(d>30&&d<220){var f=(1-d/220)*(has(q,"heavy")?500:1250)*dt;
+          q.vx+=dx/d*f;q.vy+=dy/d*f-320*dt;q.va+=260*dt;}
+      });
+      if(Math.random()<dt*9)spawnParticles(o.x+(Math.random()-0.5)*70,o.y+26,["💨","🍃"],1,150,190);
+    }
+    if(has(o,"wind")&&!has(o,"storm")){
+      objects.forEach(function(q){
+        if(q===o||q.dead||q.dragging||has(q,"wind"))return;
+        var d=Math.hypot(q.x-o.x,q.y-o.y);
+        if(d<175&&(has(q,"light")||has(q,"cloth")||has(q,"paper"))&&!has(q,"heavy")){
+          q.vx+=(q.x<o.x?-1:1)*300*dt;q.vy-=150*dt;
+        }
+      });
+      if(Math.random()<dt*5)spawnParticles(o.x,o.y,["💨"],1,230,60);
+    }
+    if(has(o,"rain")&&Math.random()<dt*16){
+      spawnParticles(o.x+(Math.random()-0.5)*110,o.y+18,["💧"],1,26,-40);
+    }
+    if(has(o,"snow")&&Math.random()<dt*10){
+      spawnParticles(o.x+(Math.random()-0.5)*100,o.y+16,["❄️"],1,40,-26);
+    }
+    if(has(o,"fire")&&Math.random()<dt*7){
+      spawnParticles(o.x+(Math.random()-0.5)*30,o.y-16,["🔥","✨"],1,55,170);
+    }
+    if(has(o,"electric")&&Math.random()<dt*5){
+      spawnParticles(o.x,o.y,["⚡"],1,120,120);
+    }
+  });
+  /* 物件靠在一起 → 自動複合效果（拖曳中也即時判定） */
+  checkProximity(now);
+  /* 子彈 */
+  bullets=bullets.filter(function(b){
+    b.x+=b.vx*dt;
+    b.el.style.transform="translate("+b.x+"px,"+b.y+"px)";
+    var hit=objects.find(function(o){return o!==b.from&&!o.dead&&
+      Math.hypot(o.x-b.x,o.y-b.y)<34*o.scale+8;});
+    if(hit){
+      spawnParticles(hit.x,hit.y,["💥","✨"],9,240,200);
+      hit.vx+=Math.sign(b.vx)*420;hit.vy-=240;hit.va+=300;hit.sleep=0;
+      if(has(hit,"fragile"))breakObj(hit);
+      else say("🎯 子彈打中「"+hit.name+"」，它被震飛了！");
+      b.el.remove();return false;
+    }
+    if(b.x<-20||b.x>s.w+20){b.el.remove();return false;}
+    return true;
+  });
+  /* 粒子 */
+  particles=particles.filter(function(p){
+    p.life+=dt;
+    if(p.life>=p.max){p.el.remove();return false;}
+    p.vy+=620*dt*(p.vy<0?0.55:1);
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=160*dt;
+    p.el.style.transform="translate("+p.x+"px,"+p.y+"px) rotate("+p.rot+"deg)";
+    p.el.style.opacity=String(1-p.life/p.max);
+    return true;
+  });
+  requestAnimationFrame(loop);
+}
+
+/* ================= 拖曳物件 ================= */
+function attachDrag(o){
+  o.el.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    o.el.setPointerCapture(e.pointerId);
+    var rect=scene.getBoundingClientRect();
+    var startX=e.clientX,startY=e.clientY,moved=false;
+    o.dragging=true;o.vx=0;o.vy=0;
+    var lastX=e.clientX,lastY=e.clientY,lastMoveT=performance.now();
+    function move(ev){
+      if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>7)moved=true;
+      if(!moved)return;
+      var now=performance.now(),dtt=Math.max(1,now-lastMoveT)/1000;
+      o.vx=(ev.clientX-lastX)/dtt;o.vy=(ev.clientY-lastY)/dtt;
+      lastX=ev.clientX;lastY=ev.clientY;lastMoveT=now;
+      o.x=ev.clientX-rect.left;o.y=ev.clientY-rect.top;
+    }
+    function up(ev){
+      o.el.removeEventListener("pointermove",move);
+      o.el.removeEventListener("pointerup",up);
+      o.el.removeEventListener("pointercancel",up);
+      o.dragging=false;
+      if(!moved){select(selected===o?null:o);o.vx=0;o.vy=0;}
+      else{
+        o.vx=Math.max(-900,Math.min(900,o.vx));
+        o.vy=Math.max(-900,Math.min(700,o.vy));
+        select(o);
+      }
+    }
+    o.el.addEventListener("pointermove",move);
+    o.el.addEventListener("pointerup",up);
+    o.el.addEventListener("pointercancel",up);
+  });
+}
+scene.addEventListener("pointerdown",function(e){
+  if(e.target===scene)select(null);
+});
+
+/* ================= UI：詞庫 ================= */
+var NAT_IDX=CATS.findIndex(function(c){return c[0].indexOf("自然元素")>=0;});
+var activeCat=NAT_IDX, searchQ="";
+var catsEl=document.getElementById("cats"), gridEl=document.getElementById("objGrid");
+var catOrder=[NAT_IDX].concat(CATS.map(function(_,i){return i;})
+  .filter(function(i){return i!==NAT_IDX;}));
+catOrder.forEach(function(i){
+  var b=document.createElement("button");b.className="cat"+(i===activeCat?" on":"");
+  b.textContent=CATS[i][0]; b.dataset.cat=i;
+  b.onclick=function(){activeCat=i;searchQ="";document.getElementById("searchInput").value="";
+    catsEl.querySelectorAll(".cat").forEach(function(c){
+      c.classList.toggle("on",Number(c.dataset.cat)===i);});
+    renderGrid();};
+  catsEl.appendChild(b);
+});
+/* 元素物件快速召喚：召喚後拖去碰別的東西就自動觸發 */
+var ELEMENT_WORDS=["火","風","水","電","雷","冰","雪","雨","龍捲風","太陽","磁鐵","油"];
+(function(){
+  var row=document.getElementById("elementRow");
+  ELEMENT_WORDS.forEach(function(name){
+    var v=VOCAB[name]; if(!v)return;
+    var b=document.createElement("button");b.className="el-btn";b.type="button";
+    b.textContent=v.icon+" "+name;
+    b.onclick=function(){var o=summon(v);select(o);};
+    row.appendChild(b);
+  });
+})();
+function renderGrid(){
+  var items;
+  if(searchQ){
+    items=VOCAB_LIST.filter(function(v){return v.name.indexOf(searchQ)>=0;}).slice(0,90);
+  }else{
+    items=VOCAB_LIST.filter(function(v){return v.cat===activeCat;});
+  }
+  gridEl.innerHTML="";
+  if(!items.length){
+    gridEl.innerHTML='<div class="count-note" style="grid-column:1/-1;padding:12px">詞庫裡沒有「'+
+      searchQ+'」，直接在上方輸入框打字召喚它吧！</div>';
+  }
+  items.forEach(function(v){
+    var b=document.createElement("button");b.className="cell";
+    b.innerHTML='<span class="ci">'+v.icon+'</span><span class="cn">'+v.name+'</span>';
+    b.onclick=function(){var o=summon(v);select(o);};
+    gridEl.appendChild(b);
+  });
+  document.getElementById("vocabCount").textContent=
+    "詞庫共 "+VOCAB_LIST.length+" 個物件，任兩個拖到一起都可能產生複合效果"+
+    (searchQ?"，搜尋到 "+items.length+" 個":"，目前分類 "+items.length+" 個");
+}
+document.getElementById("searchInput").addEventListener("input",function(e){
+  searchQ=e.target.value.trim();renderGrid();
+});
+renderGrid();
+
+/* ================= UI：魔法（點選 / 拖曳施放） ================= */
+var spellGrid=document.getElementById("spellGrid"), ghost=document.getElementById("dragGhost");
+SPELLS.forEach(function(sp){
+  var b=document.createElement("button");b.className="spell";
+  b.style.background="linear-gradient(150deg,"+sp[2]+","+sp[2]+"cc)";
+  b.innerHTML='<span class="ci">'+sp[1]+'</span><span class="cn">'+sp[0]+'</span>';
+  b.addEventListener("pointerdown",function(e){
+    var startX=e.clientX,startY=e.clientY,dragging=false;
+    function move(ev){
+      if(!dragging&&Math.hypot(ev.clientX-startX,ev.clientY-startY)>12){
+        dragging=true;ghost.textContent=sp[1];ghost.style.display="block";}
+      if(dragging){ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";}
+    }
+    function up(ev){
+      document.removeEventListener("pointermove",move);
+      document.removeEventListener("pointerup",up);
+      ghost.style.display="none";
+      if(dragging){
+        var rect=scene.getBoundingClientRect();
+        var px=ev.clientX-rect.left,py=ev.clientY-rect.top;
+        if(px>=0&&py>=0&&px<=rect.width&&py<=rect.height){
+          var best=null,bd=1e9;
+          objects.forEach(function(o){var d=Math.hypot(o.x-px,o.y-py);
+            if(d<bd){bd=d;best=o;}});
+          if(best&&bd<110){select(best);applySpell(sp[0],best);}
+          else applySpell(sp[0],null);
+        }
+      }else{
+        applySpell(sp[0],selected);
+      }
+    }
+    document.addEventListener("pointermove",move);
+    document.addEventListener("pointerup",up);
+  });
+  spellGrid.appendChild(b);
+});
+
+/* ================= UI：任務 ================= */
+function renderTasks(){
+  var list=document.getElementById("taskList");list.innerHTML="";
+  TASKS.forEach(function(t){
+    var d=document.createElement("div");
+    d.className="task"+(taskDone[t[0]]?" done":"");
+    d.innerHTML='<div class="box">'+(taskDone[t[0]]?"✓":"")+'</div><div>'+
+      '<div class="tt">'+t[1]+'</div><div class="td">'+t[2]+'</div></div>';
+    list.appendChild(d);
+  });
+  document.getElementById("taskBadge").textContent=
+    Object.keys(taskDone).length+"/"+TASKS.length;
+}
+renderTasks();
+
+/* ================= UI：分頁 / 輸入 ================= */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.onclick=function(){
+    document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t===tab);});
+    document.querySelectorAll(".pane").forEach(function(p){
+      p.classList.toggle("on",p.id==="pane-"+tab.dataset.pane);});
+  };
+});
+var input=document.getElementById("wordInput"), suggest=document.getElementById("suggest");
+input.addEventListener("input",function(){
+  var q=input.value.trim();
+  suggest.innerHTML="";suggest.classList.remove("on");
+  if(!q)return;
+  var hits=VOCAB_LIST.filter(function(v){return v.name.indexOf(q)>=0;}).slice(0,8);
+  SPELLS.forEach(function(sp){if(sp[0].indexOf(q)>=0&&!VOCAB[sp[0]]&&hits.length<9)
+    hits.push({name:sp[0],icon:sp[1],spell:true});});
+  if(!hits.length)return;
+  suggest.classList.add("on");
+  hits.forEach(function(v){
+    var b=document.createElement("button");b.className="cat";b.type="button";
+    b.textContent=v.icon+" "+v.name+(v.spell?"（魔法）":"");
+    b.onclick=function(){input.value=v.name;suggest.classList.remove("on");handleWord(v.name);};
+    suggest.appendChild(b);
+  });
+});
+function isElementWord(w){return ELEMENT_WORDS.indexOf(w)>=0||!!HOVER_NAMES[w];}
+function handleWord(raw){
+  var w=(raw||"").trim();if(!w)return;
+  var parts=w.split(/[+＋對]/).map(function(x){return x.trim();}).filter(Boolean);
+  if(parts.length>=2){
+    var a=parts[0],b=parts[1];
+    /* 輔助魔法詞（非元素）＋物件：直接施放 */
+    var spell=null,objWord=null;
+    if(SPELL_SET[a]&&!isElementWord(a)){spell=a;objWord=b;}
+    else if(SPELL_SET[b]&&!isElementWord(b)){spell=b;objWord=a;}
+    if(spell){
+      var item=lookupWord(objWord);
+      var existing=objects.find(function(o){return o.name===item.name&&!o.ash;});
+      var target=existing||summon(item);
+      select(target);
+      setTimeout(function(){applySpell(spell,target);},existing?60:420);
+      return;
+    }
+    /* 兩個物件（含元素）：召喚在一起，靠近就自動產生複合效果 */
+    var s=sceneSize(), cx=s.w*(0.34+Math.random()*0.32), cy=s.h*0.42;
+    var o1=summon(lookupWord(a),cx-42,cy);
+    var o2=summon(lookupWord(b),cx+42,cy);
+    o1.vx=26;o2.vx=-26;select(o2);
+    say("✨「"+o1.name+"」和「"+o2.name+"」召喚在一起了，看會發生什麼事！");
+    return;
+  }
+  /* 元素詞：召喚成場景裡的物件，拖去碰別的東西 */
+  if(isElementWord(w)&&VOCAB[w]){var eo=summon(VOCAB[w]);select(eo);
+    say("✨ 召喚出「"+w+"」！把它拖到其他物件旁邊試試。");return;}
+  if(SPELL_SET[w]){applySpell(w,selected);return;}
+  var it=lookupWord(w);
+  var o=summon(it);select(o);
+}
+document.getElementById("summonForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  handleWord(input.value);
+  input.value="";suggest.classList.remove("on");
+});
+document.getElementById("randomBtn").onclick=function(){
+  var v=VOCAB_LIST[Math.floor(Math.random()*VOCAB_LIST.length)];
+  var o=summon(v);select(o);
+};
+document.getElementById("clearBtn").onclick=function(){
+  objects.slice().forEach(function(o){removeObj(o,true);});
+  select(null);say("🧹 場景清空了，重新召喚吧！");
+};
+document.getElementById("soundBtn").onclick=function(){
+  soundOn=!soundOn;
+  this.textContent=soundOn?"🔊 音效":"🔇 靜音";
+  if(soundOn)tone(880,0.15,"sine",0.09);
+};
+
+/* 雲朵與開場物件 */
+(function(){
+  for(var i=0;i<4;i++){
+    var c=document.createElement("div");c.className="cloud";c.textContent="☁️";
+    c.style.top=(4+i*9)+"%";c.style.left="0";
+    c.style.animationDuration=(55+i*22)+"s";c.style.animationDelay=(-i*17)+"s";
+    c.style.fontSize=(34+i*8)+"px";
+    scene.appendChild(c);
+  }
+  var s=sceneSize();
+  ["衣服","火","狗","骨頭"].forEach(function(name,i){
+    var o=summon(VOCAB[name],s.w*(0.14+i*0.24),s.h*(name==="火"?0.26:0.55),true);
+    o.vy=0; o.wanderT=6+i*2;
+  });
+  say("👋 把「火」拖到「衣服」旁邊，或把「骨頭」拖給「狗」試試！");
+})();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
