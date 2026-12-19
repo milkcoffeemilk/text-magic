@@ -208,7 +208,7 @@ button,input{font-size:16px}
 #vsHud{position:absolute;left:0;right:0;top:0;z-index:12;display:none;align-items:flex-start;
   gap:8px;padding:10px 12px;pointer-events:none}
 body.vs-playing #vsHud{display:flex}
-body.vs-playing #msg{top:74px}
+body.vs-playing #msg{top:106px}
 .hp-wrap{flex:1;max-width:42%}
 .hp-wrap.right{text-align:right}
 .hp-name{font-weight:900;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.55);font-size:15px;
@@ -311,6 +311,80 @@ body.vs-ai .local-side.t1{display:none}
   max-width:560px;max-height:86dvh;overflow-y:auto;padding:20px 22px}
 #helpOverlay h2{margin:0 0 6px}
 
+
+/* ================= 語音召喚 + 五行資源 ================= */
+.voice-box{background:linear-gradient(160deg,var(--chip),var(--panel));border:2.5px solid var(--line);
+  border-radius:20px;padding:14px;text-align:center}
+.voice-box .vtitle{font-weight:900;font-size:15px;margin-bottom:8px}
+.mic-btn{width:104px;height:104px;border-radius:50%;font-size:46px;color:#fff;line-height:1;
+  background:radial-gradient(circle at 35% 30%,#b388ff,var(--accent) 62%,#4a2fb8);
+  box-shadow:0 10px 26px rgba(108,76,241,.45),inset 0 -6px 14px rgba(0,0,0,.25);
+  transition:transform .15s}
+.mic-btn:active{transform:scale(.94)}
+.mic-btn.listening{background:radial-gradient(circle at 35% 30%,#ff9a7a,#e8433f 62%,#a81f1c);
+  animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,67,63,.5),0 10px 26px rgba(232,67,63,.45)}
+  50%{box-shadow:0 0 0 22px rgba(232,67,63,0),0 10px 26px rgba(232,67,63,.45)}}
+.mic-btn:disabled{opacity:.45;animation:none}
+.voice-transcript{min-height:34px;margin-top:10px;font-size:20px;font-weight:900;line-height:1.4;
+  background:var(--panel);border:2px dashed var(--line);border-radius:14px;padding:7px 12px;
+  word-break:break-all}
+.voice-transcript .placeholder{color:var(--muted);font-size:15px;font-weight:700}
+.voice-status{margin-top:7px;font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.55;min-height:20px}
+.voice-status.err{color:#d63a2f}
+.voice-fallback{display:none;margin-top:10px;gap:6px}
+.voice-fallback.on{display:flex}
+.voice-fallback input{flex:1;min-width:0;height:44px;border-radius:11px;border:2px solid var(--line);
+  background:var(--panel);color:var(--ink);padding:0 10px;font-weight:700;outline:none}
+.voice-fallback button{height:44px;padding:0 14px;border-radius:11px;color:#fff;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),#9b5cf6)}
+.voice-note{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
+.res-row{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.res-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(10,16,34,.55);color:#fff;
+  border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:2px 9px 2px 4px;
+  font-weight:900;font-size:13.5px;line-height:1.5}
+.res-chip .orb{width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;
+  font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:inset -2px -3px 5px rgba(0,0,0,.35),inset 2px 3px 4px rgba(255,255,255,.55)}
+.res-chip.empty{opacity:.42}
+.res-row.light .res-chip{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.res-row.mine .res-chip{border-color:#ffc93c;box-shadow:0 0 0 1.5px #ffc93c}
+.hp-wrap.right .res-row{justify-content:flex-end}
+.hp-wrap:not(.right) .res-row{justify-content:flex-start}
+#guestRes{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+#guestRes .res-label{font-size:12.5px;font-weight:900;color:var(--muted);text-align:center}
+.obj.combo .icon{font-size:33px;letter-spacing:-9px;padding-right:9px}
+.obj .elem-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;
+  vertical-align:1px;box-shadow:inset -1px -2px 3px rgba(0,0,0,.35)}
+#dexOverlay{position:fixed;inset:0;z-index:85;display:none;place-items:center;
+  background:rgba(14,18,38,.55);padding:16px}
+#dexOverlay.on{display:grid}
+#dexOverlay .inner{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);
+  max-width:600px;width:100%;max-height:86dvh;overflow-y:auto;padding:20px 22px}
+#dexOverlay h2{margin:0 0 4px}
+.dex-item{display:flex;gap:10px;align-items:center;background:var(--chip);border-radius:14px;
+  padding:9px 12px;margin-top:8px;text-align:left}
+.dex-item .dic{font-size:30px;letter-spacing:-7px;padding-right:7px;flex:none}
+.dex-item .dname{font-weight:900;font-size:16px}
+.dex-item .dsub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.5}
+.wuxing-diagram{font-size:16px;font-weight:900;text-align:center;line-height:2;
+  background:var(--chip);border-radius:14px;padding:8px;margin:8px 0}
+.local-side .voice-box{padding:10px}
+.local-side .mic-btn{width:76px;height:76px;font-size:34px}
+.local-side .voice-transcript{font-size:16px;min-height:30px}
+body.vs-local #scene{height:calc(100dvh - 430px);min-height:330px}
+@media(max-width:700px){
+  #modeBar{gap:5px;padding:8px}
+  #modeBar .brand{font-size:15px}
+  .mode-tab{padding:6px 10px;font-size:13.5px;white-space:nowrap;min-height:38px}
+  #helpBtn{width:36px;height:36px;font-size:18px}
+  .mic-btn{width:92px;height:92px;font-size:40px}
+  .local-side .mic-btn{width:64px;height:64px;font-size:29px}
+  .res-chip{font-size:12px;padding:1px 7px 1px 3px}
+  .res-chip .orb{width:15px;height:15px;font-size:9.5px}
+  body.vs-local #scene{height:calc(100dvh - 470px);min-height:300px}
+}
+
 </style>
 </head>
 <body>
@@ -318,20 +392,21 @@ body.vs-ai .local-side.t1{display:none}
   <span class="brand">⚔️ 34 文字魔法</span>
   <button class="mode-tab on" id="tabVersus" type="button">⚔️ 對戰</button>
   <button class="mode-tab" id="tabSolo" type="button">✨ 單人練習</button>
+  <button class="mode-tab" id="dexBtn" type="button">📖 圖鑑</button>
   <button id="helpBtn" type="button" aria-label="玩法說明">?</button>
 </div>
 
 <section id="vsLobby" class="vs-screen">
   <div class="vs-card">
     <h1>⚔️ 文字魔法對戰</h1>
-    <p class="vs-sub">中間平板是<b>對戰板</b>，兩位玩家各自拿手機輸入詞語召喚物件。物件會往對方基地推進，碰在一起就自動觸發複合效果：火燒衣服、水澆熄火、風吹飛紙、槍被火點著會開火……衝進對方基地就扣血，先把對方血量打完的人贏！</p>
+    <p class="vs-sub">中間平板是<b>對戰板</b>，兩位玩家各自拿手機<b>用語音召喚</b>：按麥克風說「召喚龍」或「水和樹」，創造物就會出現在你的基地旁往對方推進。說出兩個詞會<b>組合成新創造物</b>（水＋樹＝開花巨樹），碰在一起自動觸發複合效果。召喚要花<b>五行靈力</b>，靈力會慢慢隨機補充，依手上資源想像怎麼組合！</p>
     <div class="vs-choices">
       <button class="vs-choice primary" id="hostBtn" type="button">📱 開房間（平板當對戰板）
         <small>顯示 QR Code，兩支手機掃碼加入，免安裝免登入</small></button>
       <button class="vs-choice" id="localBtn" type="button">👥 同裝置雙人
-        <small>左右兩邊各一個輸入框，同一台平板就能對戰</small></button>
+        <small>左右兩邊各一個麥克風，同一台平板就能對戰</small></button>
       <button class="vs-choice" id="aiBtn" type="button">🤖 跟電腦對戰
-        <small>一個人先練習，電腦會自己召喚物件來打你</small></button>
+        <small>一個人先練習，電腦會依自己的靈力召喚來打你</small></button>
     </div>
     <h2>🔑 用房間碼加入（手機）</h2>
     <div class="vs-joinrow">
@@ -355,9 +430,9 @@ body.vs-ai .local-side.t1{display:none}
     <h2>玩法重點</h2>
     <ul class="vs-rules">
       <li>雙方血量 <b>100</b>，一局 <b>2 分鐘</b>；時間到血多的人贏。</li>
-      <li>召喚要花<b>魔力</b>（會自己回復），越強的物件越貴；連續召喚有短暫冷卻，不能洗版。</li>
-      <li>物件相剋看屬性：<b>火剋布/紙/木、 水剋火、 冰剋水、 電剋金屬/電子、 風吹飛輕物</b>，武器和沉重物件打基地最痛。</li>
-      <li>只能召喚<b>詞庫裡有的詞</b>（476 個），打錯字主畫面會提醒。</li>
+      <li>召喚花<b>五行靈力（金木水火土）</b>，靈力定時隨機補充；越強越貴、最強的要存多種靈力，不能一直召喚最強的。</li>
+      <li><b>說兩個詞＝組合召喚</b>成新創造物，相生變強、相剋爆發，組合結果自己想像，發現的組合會記進<b>圖鑑</b>。</li>
+      <li>五行相剋：<b>木剋土、土剋水、水剋火、火剋金、金剋木</b>，用對屬性打得更痛。</li>
     </ul>
   </div>
 </section>
@@ -372,18 +447,13 @@ body.vs-ai .local-side.t1{display:none}
     </div>
     <div class="guest-hp" style="margin-top:14px">
       <div class="hp-wrap t0"><div class="hp-name" id="gName0">🧙 紅隊</div>
-        <div class="hp-bar"><div class="hp-fill" id="gHp0"></div></div>
-        <div class="mana-bar"><div class="mana-fill" id="gMana0"></div></div></div>
+        <div class="hp-bar"><div class="hp-fill" id="gHp0"></div></div></div>
       <div id="guestTimer">2:00</div>
       <div class="hp-wrap t1 right"><div class="hp-name" id="gName1">🧙‍♀️ 藍隊</div>
-        <div class="hp-bar"><div class="hp-fill" id="gHp1"></div></div>
-        <div class="mana-bar"><div class="mana-fill" id="gMana1"></div></div></div>
+        <div class="hp-bar"><div class="hp-fill" id="gHp1"></div></div></div>
     </div>
-    <form id="guestForm">
-      <input id="guestWord" type="text" placeholder="輸入詞語召喚…例如：火、恐龍、槍" autocomplete="off" enterkeyhint="go">
-      <button id="guestSummon" type="submit">召喚 ✨</button>
-    </form>
-    <div class="quick-row" id="guestQuick"></div>
+    <div id="guestRes"></div>
+    <div id="guestVoice" style="margin-top:12px"></div>
     <div id="guestLog"></div>
     <div style="margin-top:14px;display:none" id="guestRematchRow">
       <button class="vs-btn" id="guestRematch" type="button">🔁 再來一局</button>
@@ -393,18 +463,31 @@ body.vs-ai .local-side.t1{display:none}
 
 <div id="helpOverlay" role="dialog" aria-label="玩法說明">
   <div class="inner">
-    <h2>⚔️ 文字魔法對戰怎麼玩？</h2>
+    <h2>🎤 文字魔法怎麼玩？</h2>
     <ul class="vs-rules">
-      <li><b>開房間</b>：平板按「開房間」，兩支手機掃 QR Code（或輸入房間碼）加入，紅隊在左、藍隊在右。</li>
-      <li><b>召喚</b>：在自己手機輸入中文詞語，物件會出現在你的基地旁，自動往對方推進。</li>
-      <li><b>複合效果</b>：物件碰在一起自動互動——火點燃衣服和紙、水澆熄火、冰凍住水、電讓金屬導電、風吹飛輕物、火碰到槍會開火、油碰到火會爆炸。</li>
-      <li><b>相剋</b>：用對屬性打得更痛。食物和布料很弱，武器、車輛、龍、炸彈很強但魔力花得多。</li>
-      <li><b>勝負</b>：物件衝進對方基地扣血，雙方血量 100，一局 2 分鐘，先打完或時間到血多者贏。</li>
-      <li><b>魔力</b>：召喚花魔力、會慢慢回復，連續召喚有 1.2 秒冷卻。</li>
-      <li><b>單人練習</b>：上方切到「單人練習」，就是原本自由召喚、拖物件碰一碰的玩法。</li>
+      <li><b>語音召喚</b>：按麥克風，說「召喚龍」「我要水和樹」「用水澆樹」都可以，說完自動召喚。不用打字、不用選。</li>
+      <li><b>五行靈力</b>：每種創造物都有屬性與費用（例如龍要木×2＋火×2）。靈力每隔幾秒隨機補 1 顆，雙方速率相同——看手上有什麼，再決定召喚什麼、怎麼組合。最強的要存很久，而且都有相剋弱點。</li>
+    </ul>
+    <div class="wuxing-diagram">相生：木→火→土→金→水→木<br>相剋：木剋土・土剋水・水剋火・火剋金・金剋木</div>
+    <ul class="vs-rules">
+      <li><b>想像組合</b>：一句話說兩個詞，會組合成一個新創造物。相生會成長強化，相剋會不穩定爆發或中和成新東西。例如水＋樹＝開花巨樹。其他組合……自己想像，說說看就知道！發現的組合會記進上方「📖 圖鑑」。</li>
+      <li><b>對戰</b>：平板開房間、兩支手機掃 QR 加入；創造物往對方基地推進，碰在一起自動複合（火燒衣服、狗吃骨頭…），衝進基地扣血，血量 100、一局 2 分鐘。</li>
+      <li><b>單人練習</b>：靈力無限，自由用語音試各種想像組合，圖鑑照樣記錄。</li>
+      <li><b>隱私</b>：遊戲本身不錄音、不上傳；語音辨識由你的瀏覽器服務處理。</li>
     </ul>
     <div style="text-align:center;margin-top:14px">
       <button class="vs-btn" id="helpClose" type="button">懂了！</button>
+    </div>
+  </div>
+</div>
+
+<div id="dexOverlay" role="dialog" aria-label="組合圖鑑">
+  <div class="inner">
+    <h2>📖 組合圖鑑</h2>
+    <p class="vs-sub" id="dexCount">還沒有發現任何組合。用語音說兩個詞試試，例如「水和樹」！</p>
+    <div id="dexList"></div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="vs-btn" id="dexClose" type="button">關閉</button>
     </div>
   </div>
 </div>
@@ -419,39 +502,22 @@ body.vs-ai .local-side.t1{display:none}
     </div>
     <div class="scene-bar">
       <div id="selInfo">把兩個物件拖到靠在一起就會自動互動：火點燃衣服、風吹飛紙、狗吃骨頭…動物和元素也會自己移動去碰別的東西。</div>
-      <button class="tool-btn" id="randomBtn">🎲 隨機召喚</button>
       <button class="tool-btn" id="clearBtn">🧹 清空</button>
       <button class="tool-btn" id="soundBtn">🔊 音效</button>
     </div>
   </div>
 
   <div class="panel">
-    <form class="summon-row" id="summonForm">
-      <input id="wordInput" type="text" placeholder="輸入中文詞彙…例如：衣服、恐龍、火" autocomplete="off" enterkeyhint="go">
-      <button id="summonBtn" type="submit">召喚 ✨</button>
-    </form>
-    <div id="suggest"></div>
-    <p class="hint">小秘訣：打「火」會召喚一團火在場景裡，把它拖到衣服旁邊就會點燃；打「衣服＋火」「狗＋骨頭」會直接把兩個物件召喚在一起。詞庫裡沒有的詞也能召喚，會自動猜屬性。</p>
+    <div id="soloVoice"></div>
+    <div>
+      <div class="res-label" style="font-size:12.5px;font-weight:900;color:var(--muted);text-align:center">五行靈力（單人練習無限）</div>
+      <div class="res-row light" id="soloRes"></div>
+    </div>
+    <p class="hint">說一個詞召喚它，說兩個詞會<b>組合成新創造物</b>：試試「水和樹」「火加風」「狗和骨頭」。創造物也可以拖到一起碰一碰，效果會自動發生。發現的組合會記進上方「📖 圖鑑」。</p>
     <div class="tabs">
-      <button class="tab on" data-pane="objects">📦 物件</button>
-      <button class="tab" data-pane="spells">🪄 魔法</button>
-      <button class="tab" data-pane="tasks">🎯 任務<span class="badge" id="taskBadge">0/10</span></button>
+      <button class="tab on" data-pane="tasks">🎯 任務<span class="badge" id="taskBadge">0/10</span></button>
     </div>
-
-    <div class="pane on" id="pane-objects">
-      <div class="element-row" id="elementRow"><span class="elabel">元素物件：</span></div>
-      <input id="searchInput" type="search" placeholder="🔎 搜尋詞庫（例如：車、龍、蛋糕）">
-      <div class="cats" id="cats"></div>
-      <div class="grid" id="objGrid"></div>
-      <div class="count-note" id="vocabCount"></div>
-    </div>
-
-    <div class="pane" id="pane-spells">
-      <div class="spell-grid" id="spellGrid"></div>
-      <p class="hint">魔法是輔助玩法：點魔法施放在選取的物件（沒選就全場），也可以拖到物件上。主要玩法是把物件和元素拖到一起碰一碰，效果會自動發生！</p>
-    </div>
-
-    <div class="pane" id="pane-tasks">
+    <div class="pane on" id="pane-tasks">
       <div id="taskList" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
   </div>
@@ -679,7 +745,12 @@ function summon(item,x,y,quiet){
   var auraEl=el.querySelector(".aura"), auraCls=auraClass(item.attrs,item.name);
   if(auraCls){auraEl.className="aura "+auraCls;auraEl.style.display="block";}
   var iconEl=el.querySelector(".icon"), labelEl=el.querySelector(".label");
-  iconEl.textContent=item.icon; labelEl.textContent=item.name;
+  iconEl.textContent=item.icon;
+  if(item.combo)el.classList.add("combo");
+  var elemId=(typeof ELEM_OVERRIDE!=="undefined")?elemOf(item):null;
+  labelEl.innerHTML=(elemId?'<span class="elem-dot" style="background:'+
+    ELEMS[ELEM_IDX[elemId]].color+'"></span>':"")+
+    String(item.name).replace(/[<>&"]/g,"");
   if(item.letter){iconEl.style.fontWeight="900";iconEl.style.color="#6c4cf1";
     iconEl.style.textShadow="0 2px 0 #fff,0 0 14px rgba(155,92,246,.55)";}
   scene.appendChild(el);
@@ -689,9 +760,11 @@ function summon(item,x,y,quiet){
     vx:(Math.random()-0.5)*60, vy:0, angle:0, va:0, scale:1,
     burn:0,burnMax:0,frozen:0,wet:0,fly:0,sleep:0,glow:0,gold:false,invis:false,
     bouncy:false,cooked:false,ash:false,dead:false,dragging:false,hue:0,fxT:0,
-    fullUntil:0,wanderT:1.5+Math.random()*3,dir:Math.random()<0.5?-1:1,flag:{},team:null,power:0,objHp:0,maxObjHp:0,laneY:null};
+    fullUntil:0,wanderT:1.5+Math.random()*3,dir:Math.random()<0.5?-1:1,flag:{},team:null,power:0,objHp:0,maxObjHp:0,laneY:null,
+    elem:elemId,comboFx:item.fx||null,parts:item.parts||null,comboDesc:item.desc||"",fxT2:0};
   if(has(o,"fire")){o.scale=1.05;}
   if(has(o,"heavy"))o.scale=1.25;
+  if(item.combo)o.scale=1.28;
   if(o.name==="太陽"||o.name==="月亮"||o.name==="星星"||o.name==="雲"||o.name==="彩虹")o.y=s.h*0.16;
   objects.push(o);
   attachDrag(o);
@@ -714,6 +787,9 @@ function select(o){
   if(o){
     o.el.classList.add("sel");
     var tags=o.attrs.map(function(a){return '<span class="attr">'+(ATTR_NAME[a]||a)+'</span>';}).join("");
+    if(o.elem)tags='<span class="attr">'+ELEMS[ELEM_IDX[o.elem]].name+'屬性</span>'+tags;
+    if(o.comboDesc)tags+='<div style="font-size:12.5px;color:var(--muted)">'+
+      String(o.comboDesc).replace(/[<>&"]/g,"")+"</div>";
     selInfo.innerHTML="已選取 <b>"+o.icon+" "+o.name+"</b> "+tags+
       ' <button class="tool-btn" id="delBtn" style="min-height:32px;padding:2px 10px">移除</button>';
     document.getElementById("delBtn").onclick=function(){say("「"+o.name+"」消失了。");removeObj(o);};
@@ -1945,97 +2021,6 @@ scene.addEventListener("pointerdown",function(e){
   if(e.target===scene)select(null);
 });
 
-/* ================= UI：詞庫 ================= */
-var NAT_IDX=CATS.findIndex(function(c){return c[0].indexOf("自然元素")>=0;});
-var activeCat=NAT_IDX, searchQ="";
-var catsEl=document.getElementById("cats"), gridEl=document.getElementById("objGrid");
-var catOrder=[NAT_IDX].concat(CATS.map(function(_,i){return i;})
-  .filter(function(i){return i!==NAT_IDX;}));
-catOrder.forEach(function(i){
-  var b=document.createElement("button");b.className="cat"+(i===activeCat?" on":"");
-  b.textContent=CATS[i][0]; b.dataset.cat=i;
-  b.onclick=function(){activeCat=i;searchQ="";document.getElementById("searchInput").value="";
-    catsEl.querySelectorAll(".cat").forEach(function(c){
-      c.classList.toggle("on",Number(c.dataset.cat)===i);});
-    renderGrid();};
-  catsEl.appendChild(b);
-});
-/* 元素物件快速召喚：召喚後拖去碰別的東西就自動觸發 */
-var ELEMENT_WORDS=["火","風","水","電","雷","冰","雪","雨","龍捲風","太陽","磁鐵","油"];
-(function(){
-  var row=document.getElementById("elementRow");
-  ELEMENT_WORDS.forEach(function(name){
-    var v=VOCAB[name]; if(!v)return;
-    var b=document.createElement("button");b.className="el-btn";b.type="button";
-    b.textContent=v.icon+" "+name;
-    b.onclick=function(){var o=summon(v);select(o);};
-    row.appendChild(b);
-  });
-})();
-function renderGrid(){
-  var items;
-  if(searchQ){
-    items=VOCAB_LIST.filter(function(v){return v.name.indexOf(searchQ)>=0;}).slice(0,90);
-  }else{
-    items=VOCAB_LIST.filter(function(v){return v.cat===activeCat;});
-  }
-  gridEl.innerHTML="";
-  if(!items.length){
-    gridEl.innerHTML='<div class="count-note" style="grid-column:1/-1;padding:12px">詞庫裡沒有「'+
-      searchQ+'」，直接在上方輸入框打字召喚它吧！</div>';
-  }
-  items.forEach(function(v){
-    var b=document.createElement("button");b.className="cell";
-    b.innerHTML='<span class="ci">'+v.icon+'</span><span class="cn">'+v.name+'</span>';
-    b.onclick=function(){var o=summon(v);select(o);};
-    gridEl.appendChild(b);
-  });
-  document.getElementById("vocabCount").textContent=
-    "詞庫共 "+VOCAB_LIST.length+" 個物件，任兩個拖到一起都可能產生複合效果"+
-    (searchQ?"，搜尋到 "+items.length+" 個":"，目前分類 "+items.length+" 個");
-}
-document.getElementById("searchInput").addEventListener("input",function(e){
-  searchQ=e.target.value.trim();renderGrid();
-});
-renderGrid();
-
-/* ================= UI：魔法（點選 / 拖曳施放） ================= */
-var spellGrid=document.getElementById("spellGrid"), ghost=document.getElementById("dragGhost");
-SPELLS.forEach(function(sp){
-  var b=document.createElement("button");b.className="spell";
-  b.style.background="linear-gradient(150deg,"+sp[2]+","+sp[2]+"cc)";
-  b.innerHTML='<span class="ci">'+sp[1]+'</span><span class="cn">'+sp[0]+'</span>';
-  b.addEventListener("pointerdown",function(e){
-    var startX=e.clientX,startY=e.clientY,dragging=false;
-    function move(ev){
-      if(!dragging&&Math.hypot(ev.clientX-startX,ev.clientY-startY)>12){
-        dragging=true;ghost.textContent=sp[1];ghost.style.display="block";}
-      if(dragging){ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";}
-    }
-    function up(ev){
-      document.removeEventListener("pointermove",move);
-      document.removeEventListener("pointerup",up);
-      ghost.style.display="none";
-      if(dragging){
-        var rect=scene.getBoundingClientRect();
-        var px=ev.clientX-rect.left,py=ev.clientY-rect.top;
-        if(px>=0&&py>=0&&px<=rect.width&&py<=rect.height){
-          var best=null,bd=1e9;
-          objects.forEach(function(o){var d=Math.hypot(o.x-px,o.y-py);
-            if(d<bd){bd=d;best=o;}});
-          if(best&&bd<110){select(best);applySpell(sp[0],best);}
-          else applySpell(sp[0],null);
-        }
-      }else{
-        applySpell(sp[0],selected);
-      }
-    }
-    document.addEventListener("pointermove",move);
-    document.addEventListener("pointerup",up);
-  });
-  spellGrid.appendChild(b);
-});
-
 /* ================= UI：任務 ================= */
 function renderTasks(){
   var list=document.getElementById("taskList");list.innerHTML="";
@@ -2051,73 +2036,29 @@ function renderTasks(){
 }
 renderTasks();
 
-/* ================= UI：分頁 / 輸入 ================= */
-document.querySelectorAll(".tab").forEach(function(tab){
-  tab.onclick=function(){
-    document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t===tab);});
-    document.querySelectorAll(".pane").forEach(function(p){
-      p.classList.toggle("on",p.id==="pane-"+tab.dataset.pane);});
-  };
-});
-var input=document.getElementById("wordInput"), suggest=document.getElementById("suggest");
-input.addEventListener("input",function(){
-  var q=input.value.trim();
-  suggest.innerHTML="";suggest.classList.remove("on");
-  if(!q)return;
-  var hits=VOCAB_LIST.filter(function(v){return v.name.indexOf(q)>=0;}).slice(0,8);
-  SPELLS.forEach(function(sp){if(sp[0].indexOf(q)>=0&&!VOCAB[sp[0]]&&hits.length<9)
-    hits.push({name:sp[0],icon:sp[1],spell:true});});
-  if(!hits.length)return;
-  suggest.classList.add("on");
-  hits.forEach(function(v){
-    var b=document.createElement("button");b.className="cat";b.type="button";
-    b.textContent=v.icon+" "+v.name+(v.spell?"（魔法）":"");
-    b.onclick=function(){input.value=v.name;suggest.classList.remove("on");handleWord(v.name);};
-    suggest.appendChild(b);
-  });
-});
-function isElementWord(w){return ELEMENT_WORDS.indexOf(w)>=0||!!HOVER_NAMES[w];}
-function handleWord(raw){
-  var w=(raw||"").trim();if(!w)return;
-  var parts=w.split(/[+＋對]/).map(function(x){return x.trim();}).filter(Boolean);
-  if(parts.length>=2){
-    var a=parts[0],b=parts[1];
-    /* 輔助魔法詞（非元素）＋物件：直接施放 */
-    var spell=null,objWord=null;
-    if(SPELL_SET[a]&&!isElementWord(a)){spell=a;objWord=b;}
-    else if(SPELL_SET[b]&&!isElementWord(b)){spell=b;objWord=a;}
-    if(spell){
-      var item=lookupWord(objWord);
-      var existing=objects.find(function(o){return o.name===item.name&&!o.ash;});
-      var target=existing||summon(item);
-      select(target);
-      setTimeout(function(){applySpell(spell,target);},existing?60:420);
-      return;
-    }
-    /* 兩個物件（含元素）：召喚在一起，靠近就自動產生複合效果 */
-    var s=sceneSize(), cx=s.w*(0.34+Math.random()*0.32), cy=s.h*0.42;
-    var o1=summon(lookupWord(a),cx-42,cy);
-    var o2=summon(lookupWord(b),cx+42,cy);
-    o1.vx=26;o2.vx=-26;select(o2);
-    say("✨「"+o1.name+"」和「"+o2.name+"」召喚在一起了，看會發生什麼事！");
-    return;
+/* ================= 單人練習：語音召喚 + 自由組合（靈力無限） ================= */
+function soloSpeech(text,box){
+  var parsed=parseSpeech(text);
+  if(!parsed.items.length){
+    var msg="聽不懂「"+text+"」，試試說："+parseSuggest(text);
+    say("🎤 "+msg);
+    if(box)box.setStatus(msg,true);
+    return {ok:false,msg:msg};
   }
-  /* 元素詞：召喚成場景裡的物件，拖去碰別的東西 */
-  if(isElementWord(w)&&VOCAB[w]){var eo=summon(VOCAB[w]);select(eo);
-    say("✨ 召喚出「"+w+"」！把它拖到其他物件旁邊試試。");return;}
-  if(SPELL_SET[w]){applySpell(w,selected);return;}
-  var it=lookupWord(w);
-  var o=summon(it);select(o);
+  var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
+  var sc=sceneSize();
+  var o=summon(item,sc.w*(0.3+Math.random()*0.4),sc.h*0.4);
+  select(o);
+  var isNew=dexRecord(item);
+  if(item.combo){
+    say((isNew?"✨ 新發現：":"✨ ")+item.name+"！"+item.desc);
+    floatText(o.x,o.y-40,"✨ "+item.name);
+    spawnParticles(o.x,o.y,["✨","🌟","💫"],16,300,260);
+  }
+  if(box)box.setStatus("✨ 已召喚「"+item.name+"」"+(item.combo?"（組合）":"")+
+    "｜屬性 "+ELEMS[ELEM_IDX[elemOf(item)]].name+"｜費用 "+costText(costOf(item))+"（練習無限）");
+  return {ok:true,item:item,discovery:isNew};
 }
-document.getElementById("summonForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  handleWord(input.value);
-  input.value="";suggest.classList.remove("on");
-});
-document.getElementById("randomBtn").onclick=function(){
-  var v=VOCAB_LIST[Math.floor(Math.random()*VOCAB_LIST.length)];
-  var o=summon(v);select(o);
-};
 document.getElementById("clearBtn").onclick=function(){
   objects.slice().forEach(function(o){removeObj(o,true);});
   select(null);say("🧹 場景清空了，重新召喚吧！");
@@ -2145,17 +2086,437 @@ document.getElementById("soundBtn").onclick=function(){
   say("👋 把「火」拖到「衣服」旁邊，或把「骨頭」拖給「狗」試試！");
 })();
 
+/* ================= 五行靈力 + 想像組合 + 語音召喚 =================
+   每個詞都有五行主屬性（必要時副屬性）與靈力費用；靈力定時隨機補充，
+   玩家依手上資源決定召喚與組合，最強的要存多種靈力且有相剋弱點。
+   說兩個詞＝組合召喚：特定組合表 + 屬性/類別矩陣推導，任意兩詞都有結果。 */
+var ELEMS=[
+ {id:"metal",name:"金",color:"#d9a400",grad:"radial-gradient(circle at 35% 30%,#ffe98a,#d9a400 65%,#9a7200)"},
+ {id:"wood", name:"木",color:"#2fa84f",grad:"radial-gradient(circle at 35% 30%,#9be8ae,#2fa84f 65%,#1c6b32)"},
+ {id:"water",name:"水",color:"#2470e0",grad:"radial-gradient(circle at 35% 30%,#9fd0ff,#2470e0 65%,#144a96)"},
+ {id:"fire", name:"火",color:"#e8433f",grad:"radial-gradient(circle at 35% 30%,#ffb59a,#e8433f 65%,#9c201d)"},
+ {id:"earth",name:"土",color:"#b07a3f",grad:"radial-gradient(circle at 35% 30%,#e8c491,#b07a3f 65%,#77501f)"}
+];
+var ELEM_IDX={}; ELEMS.forEach(function(e,i){ELEM_IDX[e.id]=i;});
+/* 相生：木→火→土→金→水→木；相剋：木剋土、土剋水、水剋火、火剋金、金剋木 */
+var GENERATES={wood:"fire",fire:"earth",earth:"metal",metal:"water",water:"wood"};
+var CONTROLS={wood:"earth",earth:"water",water:"fire",fire:"metal",metal:"wood"};
+function elemRelation(a,b){
+  if(a===b)return "same";
+  if(GENERATES[a]===b)return "gen";      /* a 生 b */
+  if(GENERATES[b]===a)return "genBy";    /* b 生 a */
+  if(CONTROLS[a]===b)return "ctl";       /* a 剋 b */
+  if(CONTROLS[b]===a)return "ctlBy";     /* b 剋 a */
+  return "none";
+}
+var ELEM_OVERRIDE={
+ "火":"fire","太陽":"fire","火山":"fire","蠟燭":"fire","油燈":"fire","辣椒":"fire","鳳凰":"fire","惡魔":"fire",
+ "水":"water","雨":"water","冰":"water","雪":"water","海浪":"water","霧":"water","雪人":"water","雲":"water",
+ "月亮":"water","彩虹":"water","牛奶":"water","啤酒":"water","汽水":"water","珍珠奶茶":"water","咖啡":"water","茶":"water","湯":"water","刨冰":"water","冰淇淋":"water","美人魚":"water","海怪":"water","藥水":"water",
+ "風":"wood","龍捲風":"wood","樹":"wood","龍":"wood","獨角獸":"wood","精靈":"wood",
+ "電":"metal","雷":"metal","閃電":"metal","磁鐵":"metal","鑽石":"metal","硬幣":"metal","皇冠":"metal","戒指":"metal","項鍊":"metal","金牌":"metal","獎盃":"metal",
+ "石頭":"earth","山":"earth","島":"earth","沙漠":"earth","磚頭":"earth","地球":"earth","土星":"earth","骨頭":"earth","恐龍":"earth","巨人":"earth","食人魔":"earth","骷髏":"earth","殭屍":"earth","木乃伊":"earth","雪怪":"earth","哥布林":"earth","南瓜怪":"earth","史萊姆":"water","幽靈":"water","天使":"metal","星星":"metal","彗星":"metal","水晶球":"metal","魔法書":"wood","傳送門":"metal","寶箱":"earth","飛毯":"wood","神燈":"metal","魔法陣":"metal"
+};
+var CAT_ELEM=["wood","wood","earth","metal","metal","wood","wood","metal","earth","earth","earth","wood","earth","wood"];
+function elemOf(item){
+  if(item.elem)return item.elem;
+  if(ELEM_OVERRIDE[item.name])return ELEM_OVERRIDE[item.name];
+  var a=item.attrs||[];
+  function h(x){return a.indexOf(x)>=0;}
+  if(h("fire")||h("sun")||h("match"))return "fire";
+  if(h("explosive")||h("oil"))return "fire";
+  if(h("water")||h("rain")||h("ice")||h("snow")||h("liquid"))return "water";
+  if(h("electric")||h("magnet")||h("metal")||h("electronic")||h("weapon"))return "metal";
+  if(h("plant")||h("wood")||h("paper")||h("cloth")||h("seed"))return "wood";
+  if(h("wind")||h("storm"))return "wood";
+  if(h("stone")||h("glass"))return "earth";
+  if(h("swimmer"))return "water";
+  if(h("living"))return "wood";
+  if(h("food"))return "earth";
+  if(h("vehicle"))return "metal";
+  if(h("heavy"))return "earth";
+  if(item.cat>=0&&CAT_ELEM[item.cat])return CAT_ELEM[item.cat];
+  return "earth";
+}
+function subElemOf(item){
+  if(item.subElem)return item.subElem;
+  var main=elemOf(item), a=item.attrs||[];
+  function h(x){return a.indexOf(x)>=0;}
+  var cand=null;
+  if(h("fire")||h("explosive")||h("oil"))cand="fire";
+  else if(h("water")||h("rain")||h("ice")||h("liquid"))cand="water";
+  else if(h("metal")||h("electronic")||h("electric"))cand="metal";
+  else if(h("plant")||h("wood")||h("paper")||h("cloth"))cand="wood";
+  else if(h("stone")||h("heavy"))cand="earth";
+  else if(h("living"))cand="earth";
+  else if(h("food"))cand="wood";
+  if(!cand||cand===main){
+    /* 副屬性取「生主屬性者」或「主屬性所生者」，讓費用需要兩種資源 */
+    cand=GENERATES[main];
+  }
+  return cand===main?GENERATES[main]:cand;
+}
+/* 費用：基本物 1 顆；強物 2–3 顆混合；最強級 4–5 顆多種屬性 */
+var COST_OVERRIDE={
+ "龍":{wood:2,fire:2},"炸彈":{fire:3,metal:2},"恐龍":{wood:2,earth:2},
+ "火箭":{metal:2,fire:2},"油桶":{fire:2,earth:1},"油":{fire:2,water:1},
+ "火":{fire:2},"水":{water:2},"風":{wood:2},"電":{metal:2},"雷":{metal:2},
+ "閃電":{metal:2},"冰":{water:2},"雨":{water:2},"雪":{water:1,wood:1},
+ "太陽":{fire:2,metal:1},"龍捲風":{wood:2,water:1},"槍":{metal:2,fire:1},
+ "磁鐵":{metal:2},"車":{metal:2,earth:1},"機器人":{metal:2,fire:1},
+ "鳳凰":{fire:2,wood:1},"獨角獸":{wood:2,water:1},"魔法杖":{wood:1,metal:1},
+ "城堡":{earth:3},"飛機":{metal:2,wood:1},"船":{wood:1,water:2},
+ "巫師":{wood:1,fire:1},"女巫":{wood:1,water:1},"超人":{metal:1,fire:1}
+};
+function costOf(item){
+  if(item.cost)return item.cost;
+  if(COST_OVERRIDE[item.name])return COST_OVERRIDE[item.name];
+  var p=vsPower(item), main=elemOf(item), sub=subElemOf(item), cost={};
+  var total=p<=9?1:p<=13?2:p<=18?3:4;
+  if(total===1){cost[main]=1;}
+  else{
+    var mainN=Math.ceil(total/2);
+    cost[main]=mainN; cost[sub]=(cost[sub]||0)+(total-mainN);
+  }
+  return cost;
+}
+function costText(cost){
+  return ELEMS.filter(function(e){return cost[e.id];})
+    .map(function(e){return e.name+"×"+cost[e.id];}).join("＋");
+}
+function missingRes(res,cost){
+  var miss={};
+  ELEMS.forEach(function(e){
+    var need=(cost[e.id]||0)-(res[ELEM_IDX[e.id]]||0);
+    if(need>0)miss[e.id]=need;
+  });
+  return Object.keys(miss).length?miss:null;
+}
+function payRes(res,cost){
+  ELEMS.forEach(function(e){res[ELEM_IDX[e.id]]-=(cost[e.id]||0);});
+}
+function resRowHtml(res,light,mine){
+  return '<div class="res-row'+(light?" light":"")+(mine?" mine":"")+'">'+
+    ELEMS.map(function(e,i){
+      var n=res?res[i]:0;
+      return '<span class="res-chip'+(n<=0?" empty":"")+'"><span class="orb" style="background:'+
+        e.grad+'">'+e.name+'</span>'+n+'</span>';
+    }).join("")+"</div>";
+}
+var RES_CAP=8, RES_START=1, RES_INTERVAL=2.5;
+function freshRes(){return ELEMS.map(function(){return RES_START;});}
+/* 隨機補充（偏向較少的那種，避免某種永遠補不到）；雙方同一套規則 */
+function grantRes(res){
+  var weights=ELEMS.map(function(e,i){return Math.max(0,RES_CAP-res[i])+1;});
+  var total=weights.reduce(function(a,b){return a+b;},0), r=Math.random()*total;
+  for(var i=0;i<ELEMS.length;i++){
+    r-=weights[i];
+    if(r<=0){ if(res[i]<RES_CAP)res[i]++; return i; }
+  }
+  return -1;
+}
+
+/* ---------- 語音文字解析：最長匹配掃詞庫 ---------- */
+var PARSE_DICT=null;
+function parseDict(){
+  if(PARSE_DICT)return PARSE_DICT;
+  var entries=[];
+  VOCAB_LIST.forEach(function(v){entries.push({key:v.name,item:v});});
+  Object.keys(ALIASES).forEach(function(k){
+    if(VOCAB[ALIASES[k]])entries.push({key:k,item:VOCAB[ALIASES[k]]});
+  });
+  entries.sort(function(a,b){return b.key.length-a.key.length;});
+  PARSE_DICT=entries; return entries;
+}
+function parseSpeech(text){
+  var raw=String(text||"");
+  var t=raw.replace(/[\s，。！？、,.!?;；:：「」『』（）()~～…·\-—]/g,"");
+  var dict=parseDict(), found=[], i=0;
+  while(i<t.length&&found.length<3){
+    var hit=null;
+    for(var j=0;j<dict.length;j++){
+      var k=dict[j].key;
+      if(k.length<=t.length-i&&t.substr(i,k.length)===k){hit=dict[j];break;}
+    }
+    if(hit){found.push(hit.item);i+=hit.key.length;}
+    else i++;
+  }
+  return {raw:raw,items:found};
+}
+function parseSuggest(raw){
+  var t=String(raw||"").replace(/[\s，。！？、,.!?]/g,"");
+  var hits=VOCAB_LIST.filter(function(v){
+    return t.indexOf(v.name)>=0||v.name.indexOf(t)>=0;}).slice(0,4);
+  if(hits.length)return hits.map(function(v){return v.icon+v.name;}).join("、");
+  return "火、水、樹、狗、龍（說兩個詞可以組合！）";
+}
+
+/* ---------- 想像組合 ---------- */
+var COMBO_SPECIFIC={};
+function comboKey(a,b){return [a,b].sort().join("+");}
+function defCombo(a,b,name,fx,desc){
+  COMBO_SPECIFIC[comboKey(a,b)]={name:name,fx:fx,desc:desc};
+}
+defCombo("水","樹","開花巨樹","heal","樹吸飽水變大開花，根鬚纏繞、慢慢回復基地");
+defCombo("火","樹","燃燒巨樹","burn","整棵樹燃燒，靠近的敵人持續被燒");
+defCombo("水","火","蒸氣雲","slow","水火相剋化成蒸氣，遮蔽又減速");
+defCombo("風","火","火焰龍捲","swift","風助火勢，捲著火焰快速推進");
+defCombo("水","土","沼澤怪","slow","泥水沼澤，陷住靠近的敵人");
+defCombo("火","金","熔岩劍","burn","金屬被燒熔，攻擊帶燃燒");
+defCombo("電","水","雷電水域","chain","電流在水裡連鎖跳躍");
+defCombo("冰","水","冰封水晶","shield","水結成堅冰，防禦大增");
+defCombo("風","水","暴雨雲","slow","風雨交加，敵人寸步難行");
+defCombo("土","樹","森林堡壘","shield","樹根與大地築成堡壘");
+defCombo("狗","骨頭","開心巨犬","grow","吃飽的狗變大隻，越戰越勇");
+defCombo("貓","魚","滿足巨貓","grow","吃到魚的貓幸福變大");
+defCombo("火","油","烈焰油彈","blast","油助火勢，倒下時大爆炸");
+defCombo("風","雨","暴風雨","slow","狂風暴雨席捲戰場");
+defCombo("太陽","樹","陽光巨樹","heal","曬足陽光，枝葉茂盛回復基地");
+defCombo("磁鐵","劍","磁力飛劍","chain","磁力操控飛劍，連鎖攻擊");
+defCombo("龍","火","烈焰巨龍","burn","龍噴烈焰，燃燒一切");
+defCombo("龍","水","海龍王","chain","呼風喚雨的海龍");
+defCombo("冰","風","暴風雪","slow","冰風刺骨，凍結戰場");
+defCombo("電","金","雷電戰甲","shield","金屬導電成甲，攻守兼備");
+defCombo("土","金","鋼鐵堡壘","shield","土生金，堅不可摧");
+defCombo("木","火","篝火巨人","burn","木生火，火焰巨人誕生");
+defCombo("火","土","熔岩巨人","burn","火生土，熔岩凝成巨人");
+defCombo("金","水","清泉寶劍","swift","金生水，劍光如泉流動");
+defCombo("水","木","靈泉古樹","heal","水生木，古樹煥發生機");
+defCombo("衣服","火","火焰斗篷","swift","衣服著火變成火焰斗篷");
+defCombo("槍","火","烈焰槍手","blast","槍被點著，連環開火");
+defCombo("種子","雨","開花幼苗","heal","種子遇雨發芽開花");
+defCombo("雪","人","雪人戰士","shield","雪人站起來戰鬥了");
+defCombo("機器人","電","超電機器人","chain","充飽電的機器人火力全開");
+defCombo("船","風","乘風帆船","swift","順風航行，快如飛箭");
+defCombo("巫師","魔法杖","大魔法師","chain","法力大增，魔法連鎖");
+defCombo("石頭","火","熔岩石怪","burn","石頭燒成熔岩怪");
+defCombo("冰","火","冰火雙龍","blast","冰火不容，爆發驚人");
+defCombo("蛋糕","蠟燭","生日蛋糕怪","heal","甜甜的祝福，回復基地");
+var ELEM_ADJ={metal:"鍍金",wood:"翠綠",water:"水潤",fire:"火焰",earth:"岩石"};
+var FX_DESC={
+ heal:"慢慢回復自己基地",burn:"靠近的敵人持續燃燒",slow:"讓靠近的敵人變慢",
+ chain:"攻擊會連鎖到附近敵人",shield:"防禦大增、比較耐打",swift:"移動速度變快",
+ grow:"越戰越勇、慢慢變大",blast:"倒下時爆炸波及周圍"
+};
+function combineItems(a,b){
+  var ea=elemOf(a), eb=elemOf(b), rel=elemRelation(ea,eb);
+  var spec=COMBO_SPECIFIC[comboKey(a.name,b.name)];
+  var attrs={};
+  (a.attrs||[]).concat(b.attrs||[]).forEach(function(x){attrs[x]=1;});
+  var name, fx, desc;
+  if(spec){name=spec.name;fx=spec.fx;desc=spec.desc;}
+  else{
+    var head=vsPower(a)>=vsPower(b)?a:b, mod=head===a?b:a;
+    var modElem=elemOf(mod);
+    if(has2(mod,"food")&&has2(head,"living")){
+      name="開心巨"+head.name; fx="grow";
+    }else if(has2(head,"plant")&&(modElem==="water"||has2(mod,"rain"))){
+      name="盛開的"+head.name; fx="heal";
+    }else if(has2(head,"plant")&&modElem==="fire"){
+      name="燃燒的"+head.name; fx="burn";
+    }else if(rel==="gen"||rel==="genBy"){
+      name="靈氣"+ELEM_ADJ[modElem]+head.name;
+      fx=elemOf(head)==="wood"?"heal":"grow";
+    }else if(rel==="ctl"||rel==="ctlBy"){
+      name="狂暴"+ELEM_ADJ[modElem]+head.name; fx="blast";
+    }else if(rel==="same"){
+      name="雙生"+ELEM_ADJ[modElem]+head.name; fx="shield";
+    }else{
+      name="奇幻"+ELEM_ADJ[modElem]+head.name; fx="swift";
+    }
+    if(has2(a,"electric")||has2(b,"electric"))fx="chain";
+    if(has2(a,"ice")||has2(b,"ice"))fx=fx==="blast"?"blast":"slow";
+    if(has2(a,"wind")||has2(b,"wind"))fx=fx==="burn"?"burn":"swift";
+    desc="「"+a.name+"」＋「"+b.name+"」想像組合："+(FX_DESC[fx]||"");
+  }
+  if(fx==="blast")attrs.explosive=1;
+  if(fx==="burn")attrs.fire=1;
+  if(fx==="slow"&&(ea==="water"||eb==="water"))attrs.water=1;
+  if(fx==="chain"&&(has2(a,"electric")||has2(b,"electric")))attrs.electric=1;
+  var bonus=(rel==="gen"||rel==="genBy")?3:rel==="same"?2:2;
+  var power=Math.min(30,Math.round((vsPower(a)+vsPower(b))*0.72)+bonus);
+  var cost={}, ca=costOf(a), cb=costOf(b);
+  ELEMS.forEach(function(e){cost[e.id]=(ca[e.id]||0)+(cb[e.id]||0);});
+  /* 組合小折扣：鼓勵想像，扣掉最貴的那種 1 顆 */
+  var maxId=null;
+  ELEMS.forEach(function(e){if(cost[e.id]&&(!maxId||cost[e.id]>cost[maxId]))maxId=e.id;});
+  if(maxId&&cost[maxId]>1)cost[maxId]--;
+  ELEMS.forEach(function(e){if(!cost[e.id])delete cost[e.id];});
+  return {
+    name:name, icon:a.icon+b.icon, cat:-2, attrs:Object.keys(attrs),
+    elem:ea, subElem:eb===ea?subElemOf(a):eb, cost:cost, combo:true,
+    parts:[a.name,b.name], fx:fx, desc:desc, power:power,
+    relation:rel
+  };
+}
+function has2(item,attr){return (item.attrs||[]).indexOf(attr)>=0;}
+function combineList(items){
+  var cur=items[0];
+  for(var i=1;i<items.length;i++)cur=combineItems(cur,items[i]);
+  return cur;
+}
+
+/* ---------- 組合圖鑑（localStorage） ---------- */
+var DEX_KEY="textMagicDexV1";
+function dexLoad(){
+  try{return JSON.parse(localStorage.getItem(DEX_KEY)||"{}");}catch(e){return {};}
+}
+function dexRecord(combo){
+  if(!combo||!combo.combo)return false;
+  var key=combo.parts.slice().sort().join("+");
+  var dex=dexLoad();
+  if(dex[key])return false;
+  dex[key]={name:combo.name,icon:combo.icon,parts:combo.parts,
+    fx:combo.fx,desc:combo.desc,at:Date.now()};
+  try{localStorage.setItem(DEX_KEY,JSON.stringify(dex));}catch(e){}
+  return true;
+}
+function dexRender(){
+  var dex=dexLoad(), keys=Object.keys(dex);
+  var list=document.getElementById("dexList"), cnt=document.getElementById("dexCount");
+  if(!list)return;
+  cnt.textContent=keys.length?
+    "已發現 "+keys.length+" 種組合！繼續用語音想像新的搭配吧。":
+    "還沒有發現任何組合。用語音說兩個詞試試，例如「水和樹」！";
+  list.innerHTML=keys.map(function(k){
+    var d=dex[k];
+    return '<div class="dex-item"><span class="dic">'+escHtml(d.icon)+'</span><span>'+
+      '<span class="dname">✨ '+escHtml(d.name)+'</span><br>'+
+      '<span class="dsub">'+escHtml(d.parts.join(" ＋ "))+"｜"+escHtml(d.desc||"")+"</span></span></div>";
+  }).join("");
+}
+
+/* ---------- 語音輸入框（Web Speech API） ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var voiceBoxes={}, activeVoice=null;
+function createVoiceBox(id,title,onFinal){
+  var wrap=document.createElement("div");
+  wrap.className="voice-box"; wrap.id="voice-"+id;
+  wrap.innerHTML='<div class="vtitle">'+escHtml(title)+'</div>'+
+    '<button type="button" class="mic-btn" aria-label="按一下開始說話">🎤</button>'+
+    '<div class="voice-transcript"><span class="placeholder">按麥克風，說「召喚水和樹」</span></div>'+
+    '<div class="voice-status"></div>'+
+    '<div class="voice-fallback"><input type="text" placeholder="備援輸入（例如：水和樹）" autocomplete="off">'+
+    '<button type="button">召喚</button></div>'+
+    '<div class="voice-note">遊戲不錄音、不上傳；語音辨識由瀏覽器服務處理。</div>';
+  var btn=wrap.querySelector(".mic-btn"),
+      transcript=wrap.querySelector(".voice-transcript"),
+      status=wrap.querySelector(".voice-status"),
+      fallback=wrap.querySelector(".voice-fallback");
+  var box={id:id,el:wrap,btn:btn,transcript:transcript,status:status,
+    onFinal:onFinal,rec:null,listening:false,enabled:true};
+  voiceBoxes[id]=box;
+  function setStatus(text,isErr){
+    status.textContent=text||"";
+    status.classList.toggle("err",!!isErr);
+  }
+  box.setStatus=setStatus;
+  box.showText=function(text){
+    transcript.textContent=text||"";
+    if(!text)transcript.innerHTML='<span class="placeholder">按麥克風，說「召喚水和樹」</span>';
+  };
+  box.setEnabled=function(on){
+    box.enabled=on; btn.disabled=!on;
+    if(!on&&box.listening)box.stop();
+  };
+  box.stop=function(){
+    if(box.rec){try{box.rec.stop();}catch(e){}}
+  };
+  box.feed=function(text){ /* 測試注入辨識文字 */
+    box.showText("「"+text+"」");
+    if(onFinal)onFinal(text,box);
+  };
+  if(!SR){
+    btn.disabled=true;
+    setStatus("這個瀏覽器不支援語音辨識，建議用 Chrome 並允許麥克風；先用下方備援輸入。",true);
+    fallback.classList.add("on");
+  }
+  fallback.querySelector("button").onclick=function(){
+    var v=fallback.querySelector("input").value.trim();
+    if(v){box.feed(v);fallback.querySelector("input").value="";}
+  };
+  fallback.querySelector("input").addEventListener("keydown",function(e){
+    if(e.key==="Enter")fallback.querySelector("button").click();
+  });
+  btn.onclick=function(){
+    if(!SR||!box.enabled)return;
+    if(box.listening){box.stop();return;}
+    if(activeVoice&&activeVoice!==box)activeVoice.stop();
+    var rec=new SR();
+    box.rec=rec;
+    rec.lang="zh-TW"; rec.interimResults=true; rec.continuous=false;
+    rec.maxAlternatives=3;
+    var finalText="", alternatives=[];
+    rec.onstart=function(){
+      box.listening=true; activeVoice=box;
+      btn.classList.add("listening"); btn.textContent="⏹️";
+      box.showText("🎧 聆聽中…說出想召喚的東西");
+      setStatus("正在聽，說完會自動召喚（再按一次可停止）");
+      tone(880,0.12,"sine",0.07);
+    };
+    rec.onresult=function(ev){
+      var interim="";
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        var r=ev.results[i];
+        if(r.isFinal){
+          finalText+=r[0].transcript;
+          alternatives=[];
+          for(var j=0;j<r.length;j++)alternatives.push(r[j].transcript);
+        }else interim+=r[0].transcript;
+      }
+      box.showText("「"+(finalText||interim)+"」");
+    };
+    rec.onerror=function(ev){
+      var err=ev&&ev.error||"";
+      if(err==="not-allowed"||err==="service-not-allowed"){
+        setStatus("麥克風權限被拒絕。請允許麥克風後再按一次（瀏覽器網址列旁的權限設定）。",true);
+        fallback.classList.add("on");
+      }else if(err==="no-speech"){
+        setStatus("沒有聽到聲音，再按麥克風說一次。",true);
+      }else if(err==="audio-capture"){
+        setStatus("找不到麥克風，請確認裝置麥克風可用。",true);
+        fallback.classList.add("on");
+      }else if(err==="network"){
+        setStatus("語音辨識需要網路，連線好像有問題，再試一次。",true);
+      }else if(err!=="aborted"){
+        setStatus("辨識出問題（"+err+"），再按麥克風試一次。",true);
+      }
+    };
+    rec.onend=function(){
+      box.listening=false;
+      if(activeVoice===box)activeVoice=null;
+      btn.classList.remove("listening"); btn.textContent="🎤";
+      var text=(finalText||"").trim();
+      if(text){
+        /* 多個候選辨識結果，挑能解析出詞的那個 */
+        var chosen=text;
+        if(parseSpeech(text).items.length===0){
+          for(var i=0;i<alternatives.length;i++){
+            if(parseSpeech(alternatives[i]).items.length){chosen=alternatives[i];break;}
+          }
+        }
+        box.showText("「"+chosen+"」");
+        if(onFinal)onFinal(chosen,box);
+      }
+    };
+    try{rec.start();}catch(e){
+      setStatus("麥克風啟動失敗，再按一次試試。",true);
+    }
+  };
+  return box;
+}
+
 /* ================= 對戰模式（雙手機 + 中央對戰板） =================
-   平板主畫面是權威模擬：手機只送召喚詞語，主畫面驗證詞庫、
-   魔力與冷卻，計算碰撞/傷害，再把血量、計時、事件廣播回手機。
+   平板主畫面是權威模擬：手機只送語音辨識文字，主畫面解析詞庫、
+   驗證五行靈力與冷卻，計算碰撞/傷害，再把血量、靈力、計時、事件廣播回手機。
    QR 編碼公開網址 + ?room=房間碼，絕不用目前頁面位址。 */
 var VS_PUBLIC_URL="https://milkcoffeemilk.github.io/text-magic/";
 var VS_PEER_PREFIX="text-magic-vs-";
-var VS_QUICK=["火","水","風","電","冰","龍","恐龍","槍","炸彈","磁鐵","衣服","紙","狗","骨頭","樹","石頭","車","機器人","油","雨"];
+var VS_AI_POOL=["火","水","風","電","冰","狗","樹","石頭","衣服","紙","車","槍","磁鐵","雨","機器人","骨頭","貓","劍","盾牌","花","雪","太陽","船","巫師","龍","恐龍","炸彈","油"];
 var VS={
   mode:"lobby", /* lobby | host | local | ai | guest | solo */
   phase:"lobby", /* lobby | playing | ended */
-  hp:[100,100], mana:[70,70], cd:[0,0],
+  hp:[100,100], res:[freshRes(),freshRes()], resT:RES_INTERVAL, cd:[0,0],
   names:["紅隊","藍隊"], timeLeft:120, winner:-1,
   code:"", peer:null, conns:[null,null], tokens:[null,null], ai:[false,false],
   aiT:2.5, log:[], lastBroadcast:0, guestTeam:-1, guestConn:null, guestPeer:null,
@@ -2170,6 +2531,7 @@ function $(id){ return document.getElementById(id); }
 function escHtml(s){ return String(s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function vsPower(item){
+  if(item.power)return item.power;
   var a=item.attrs, p=8;
   function h(x){ return a.indexOf(x)>=0; }
   if(h("explosive"))p=26; else if(h("weapon"))p=18;
@@ -2183,7 +2545,7 @@ function vsPower(item){
   if(item.name==="炸彈"||item.name==="油桶")p=27;
   return p;
 }
-function vsCost(item){ return Math.max(16,Math.min(46,Math.round(vsPower(item)*1.7))); }
+function vsCost(item){ return costOf(item); }
 function vsLookup(word){
   var w=(word||"").trim();
   if(!w)return null;
@@ -2201,7 +2563,7 @@ function vsLog(text){
   say(text);
 }
 function vsStatePayload(){
-  return {t:"state",phase:VS.phase,hp:VS.hp,mana:VS.mana.map(Math.floor),
+  return {t:"state",phase:VS.phase,hp:VS.hp,res:VS.res,
     cd:VS.cd,timeLeft:Math.ceil(VS.timeLeft),names:VS.names,
     winner:VS.winner,log:VS.log,ai:VS.ai};
 }
@@ -2216,9 +2578,9 @@ function vsSend(team,msg){
 }
 function vsUpdateHud(){
   for(var i=0;i<2;i++){
-    var hpEl=$("hpFill"+i), manaEl=$("manaFill"+i), nameEl=$("hpName"+i);
+    var hpEl=$("hpFill"+i), resEl=$("resRow"+i), nameEl=$("hpName"+i);
     if(hpEl)hpEl.style.width=Math.max(0,VS.hp[i])+"%";
-    if(manaEl)manaEl.style.width=Math.max(0,Math.min(100,VS.mana[i]))+"%";
+    if(resEl)resEl.innerHTML=resRowHtml(VS.res[i]).replace(/^<div[^>]*>|<\/div>$/g,"");
     if(nameEl)nameEl.textContent=(i===0?"🧙 ":"🧙‍♀️ ")+VS.names[i]+" ❤️"+Math.max(0,Math.ceil(VS.hp[i]));
   }
   var t=Math.max(0,Math.ceil(VS.timeLeft));
@@ -2241,11 +2603,11 @@ function vsShowBoard(local){
 }
 function vsResetMatch(){
   vsClearBoard();
-  VS.hp=[100,100]; VS.mana=[70,70]; VS.cd=[0,0];
-  VS.timeLeft=120; VS.winner=-1; VS.phase="playing"; VS.aiT=2.2;
+  VS.hp=[100,100]; VS.res=[freshRes(),freshRes()]; VS.resT=1.2; VS.cd=[0,0];
+  VS.timeLeft=120; VS.winner=-1; VS.phase="playing"; VS.aiT=2.6;
   VS.log=[];
   $("vsBanner").classList.remove("on");
-  vsLog("⚔️ 對戰開始！輸入詞語召喚物件，衝進對方基地扣血！");
+  vsLog("⚔️ 對戰開始！按麥克風說出想召喚的東西，說兩個詞可以組合！");
   vsUpdateHud(); vsBroadcast();
 }
 function vsStart(mode){
@@ -2279,32 +2641,58 @@ function vsDamageBase(team,amount,sourceName){
   noiseBurst(0.3,0.25); vsUpdateHud(); vsBroadcast();
   if(VS.hp[team]<=0)vsEnd(1-team,VS.names[team]+"的基地被攻破了！");
 }
-function vsSummon(team,word,quiet){
+function vsSummonItem(team,item,quiet){
   if(VS.phase!=="playing")return {ok:false,msg:"對戰還沒開始。"};
-  var item=vsLookup(word);
-  if(!item){
-    var sug=vsSuggest((word||"").trim());
-    return {ok:false,msg:"詞庫裡沒有「"+word+"」"+(sug?"，試試："+sug:"，換個詞試試。")};
-  }
-  var cost=vsCost(item);
+  var cost=costOf(item);
   if(VS.cd[team]>0)return {ok:false,msg:"冷卻中，等 "+VS.cd[team].toFixed(1)+" 秒再召喚。"};
-  if(VS.mana[team]<cost)return {ok:false,msg:"魔力不夠！「"+item.name+"」需要 "+cost+" 魔力（目前 "+Math.floor(VS.mana[team])+"）。"};
-  VS.mana[team]-=cost; VS.cd[team]=1.2;
+  var miss=missingRes(VS.res[team],cost);
+  if(miss)return {ok:false,msg:"靈力不夠！「"+item.name+"」需要 "+costText(cost)+
+    "，還缺 "+costText(miss)+"。等靈力補充，或換便宜的組合。"};
+  payRes(VS.res[team],cost); VS.cd[team]=1.0;
   var s=sceneSize(), dir=team===0?1:-1;
   var hover=isHover({name:item.name,attrs:item.attrs})||
     item.attrs.indexOf("flyer")>=0;
-  var laneY=hover?s.h*(0.24+Math.random()*0.22):s.h*(0.62+Math.random()*0.2);
+  var laneY=hover?s.h*(0.26+Math.random()*0.2):s.h*(0.62+Math.random()*0.2);
   var x=team===0?Math.max(96,s.w*0.13):Math.min(s.w-96,s.w*0.87);
   var o=summon(item,x,laneY,true);
   o.team=team; o.power=vsPower(item);
   o.objHp=o.maxObjHp=16+o.power*1.7;
   o.laneY=laneY; o.vx=dir*70; o.vy=0; o.dir=dir; o.wanderT=999;
   o.el.classList.add(team===0?"team0":"team1");
-  spawnParticles(o.x,o.y,["✨","⭐"],8,190,170);
+  spawnParticles(o.x,o.y,["✨","⭐"],item.combo?16:8,220,190);
   tone(team===0?660:550,0.16,"sine",0.09,990);
-  if(!quiet)vsLog((team===0?"🔴 ":"🔵 ")+VS.names[team]+" 召喚了「"+item.name+"」！");
+  var isNew=dexRecord(item);
+  if(!quiet)vsLog((team===0?"🔴 ":"🔵 ")+VS.names[team]+" 召喚了「"+item.name+"」"+
+    (item.combo?"（"+item.parts.join("＋")+"）":"")+"！");
+  if(isNew){
+    vsLog("✨ 新發現："+item.name+"！已記入圖鑑");
+    floatText(o.x,o.y-52,"✨ 新發現："+item.name+"！");
+    if(VS.mode==="host"){
+      var dm={t:"discovery",combo:{name:item.name,icon:item.icon,
+        parts:item.parts,fx:item.fx,desc:item.desc}};
+      vsSend(0,dm); vsSend(1,dm);
+    }
+  }
   vsUpdateHud(); vsBroadcast();
-  return {ok:true,item:item,cost:cost};
+  return {ok:true,item:item,cost:cost,discovery:isNew};
+}
+function vsSummon(team,word,quiet){
+  var item=vsLookup(word);
+  if(!item){
+    var sug=vsSuggest((word||"").trim());
+    return {ok:false,msg:"詞庫裡沒有「"+word+"」"+(sug?"，試試："+sug:"，換個詞試試。")};
+  }
+  return vsSummonItem(team,item,quiet);
+}
+/* 語音文字 → 解析 → 單召喚或組合召喚（主畫面權威） */
+function vsSpeech(team,text){
+  if(VS.phase!=="playing")return {ok:false,msg:"對戰還沒開始。"};
+  var parsed=parseSpeech(text);
+  if(!parsed.items.length){
+    return {ok:false,msg:"聽不懂「"+text+"」，試試說："+parseSuggest(text)};
+  }
+  var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
+  return vsSummonItem(team,item,false);
 }
 function vsCounterMult(att,def){
   function h(o,a){ return o.attrs.indexOf(a)>=0; }
@@ -2318,10 +2706,21 @@ function vsCounterMult(att,def){
   else if(h(att,"living")&&h(def,"food")){m=1.7;why="😋 吃掉"+def.name;}
   else if(h(att,"magnet")&&h(def,"metal")){m=1.5;why="🧲 磁鐵吸住金屬";}
   if(h(def,"heavy")||h(def,"stone"))m*=0.75;
+  /* 五行相生相剋 */
+  if(att.elem&&def.elem){
+    var rel=elemRelation(att.elem,def.elem);
+    var an=ELEMS[ELEM_IDX[att.elem]].name, dn=ELEMS[ELEM_IDX[def.elem]].name;
+    if(rel==="ctl"){m*=1.55; if(!why)why="☯️ "+an+"剋"+dn;}
+    else if(rel==="ctlBy"){m*=0.65; if(!why)why="☯️ "+dn+"剋"+an+"，打不痛";}
+    else if(rel==="gen"){m*=0.72; if(!why)why="🌱 "+an+"生"+dn+"，打不痛";}
+    else if(rel==="same"){m*=1.1;}
+    m=Math.max(0.4,Math.min(2.6,m));
+  }
   return {m:m,why:why};
 }
 function vsHurtObject(o,dmg,fromTeam){
   if(o.dead||o.team==null)return;
+  if(o.comboFx==="shield")dmg*=0.6;
   o.objHp-=dmg;
   var bar=o.el.querySelector(".objhp i");
   if(bar)bar.style.width=Math.max(0,o.objHp/o.maxObjHp*100)+"%";
@@ -2357,32 +2756,65 @@ function vsCombat(a,b){
   noiseBurst(0.14,0.16);
   vsHurtObject(b,dmgB,a.team);
   vsHurtObject(a,dmgA,b.team);
+  [a,b].forEach(function(src){
+    if(src.dead||src.comboFx!=="chain")return;
+    var other=objects.find(function(q){
+      return q!==src&&q!==a&&q!==b&&!q.dead&&q.team!=null&&q.team!==src.team&&
+        Math.hypot(q.x-src.x,q.y-src.y)<260;});
+    if(other){
+      floatText(other.x,other.y-36,"⚡ 連鎖！");
+      spawnParticles(other.x,other.y,["⚡","✨"],8,200,180);
+      vsHurtObject(other,src.power*0.4,src.team);
+    }
+  });
   vsBroadcast();
 }
-var VS_AI_WORDS=["火","水","風","電","冰","狗","樹","石頭","衣服","紙","車","龍","槍","磁鐵","雨","恐龍","機器人","油","骨頭","貓"];
+/* AI 同樣受五行靈力限制：依手上資源選召喚，偶爾組合，接近龍的費用會存 */
+function vsAiAct(team){
+  var res=VS.res[team];
+  var affordable=VS_AI_POOL.map(function(w){return VOCAB[w];})
+    .filter(function(it){return it&&!missingRes(res,costOf(it));});
+  if(!affordable.length)return;
+  var dragonCost=costOf(VOCAB["龍"]);
+  var dragonMiss=missingRes(res,dragonCost);
+  var dragonMissing=dragonMiss?Object.keys(dragonMiss).reduce(function(a,k){return a+dragonMiss[k];},0):0;
+  if(dragonMissing>0&&dragonMissing<=1&&Math.random()<0.65)return; /* 存靈力等龍 */
+  if(!dragonMissing&&Math.random()<0.8){vsSummonItem(team,VOCAB["龍"]);return;}
+  /* 35% 嘗試組合兩個便宜的 */
+  if(Math.random()<0.35){
+    var cheap=affordable.filter(function(it){return vsPower(it)<=13;});
+    for(var tries=0;tries<6&&cheap.length>=2;tries++){
+      var a=cheap[Math.floor(Math.random()*cheap.length)];
+      var b=cheap[Math.floor(Math.random()*cheap.length)];
+      if(a===b)continue;
+      var combo=combineItems(a,b);
+      if(!missingRes(res,costOf(combo))){vsSummonItem(team,combo);return;}
+    }
+  }
+  affordable.sort(function(x,y){return vsPower(y)-vsPower(x);});
+  var pick=affordable[Math.floor(Math.random()*Math.min(4,affordable.length))];
+  vsSummonItem(team,pick);
+}
 function vsTick(dt){
   if(VS.phase!=="playing")return;
   VS.timeLeft-=dt;
-  for(var i=0;i<2;i++){
-    VS.mana[i]=Math.min(100,VS.mana[i]+11*dt);
-    VS.cd[i]=Math.max(0,VS.cd[i]-dt);
+  for(var i=0;i<2;i++)VS.cd[i]=Math.max(0,VS.cd[i]-dt);
+  /* 五行靈力定時隨機補充，雙方相同速率 */
+  VS.resT-=dt;
+  if(VS.resT<=0){
+    VS.resT+=RES_INTERVAL;
+    grantRes(VS.res[0]); grantRes(VS.res[1]);
+    vsUpdateHud(); vsBroadcast();
   }
   if(VS.timeLeft<=0){
     VS.timeLeft=0;
     vsEnd(VS.hp[0]===VS.hp[1]?-1:(VS.hp[0]>VS.hp[1]?0:1),"時間到！");
     return;
   }
-  /* AI 召喚 */
   VS.aiT-=dt;
   if(VS.aiT<=0){
-    VS.aiT=2.4+Math.random()*1.6;
-    for(var t=0;t<2;t++)if(VS.ai[t]){
-      var tries=0;
-      while(tries++<8){
-        var w=VS_AI_WORDS[Math.floor(Math.random()*VS_AI_WORDS.length)];
-        if(vsSummon(t,w).ok)break;
-      }
-    }
+    VS.aiT=2.8+Math.random()*1.6;
+    for(var t=0;t<2;t++)if(VS.ai[t])vsAiAct(t);
   }
   var s=sceneSize();
   objects.slice().forEach(function(o){
@@ -2390,9 +2822,37 @@ function vsTick(dt){
     var dir=o.team===0?1:-1;
     var speed=has(o,"heavy")?62:has(o,"light")?118:has(o,"vehicle")?132:92;
     speed+=o.power*0.7;
+    if(o.comboFx==="swift")speed*=1.35;
+    /* 沼澤/蒸氣/暴風雪等減速光環 */
+    var slowed=objects.some(function(q){
+      return q!==o&&!q.dead&&q.team!=null&&q.team!==o.team&&q.comboFx==="slow"&&
+        Math.hypot(q.x-o.x,q.y-o.y)<170;});
+    if(slowed)speed*=0.45;
     o.vx+=(dir*speed-o.vx)*Math.min(1,dt*2.6);
     if(o.laneY!=null)o.vy+=(o.laneY-o.y)*dt*2.2;
     o.dir=dir;
+    /* 組合持續效果 */
+    if(o.comboFx){
+      o.fxT2=(o.fxT2||0)+dt;
+      if(o.comboFx==="heal"&&o.fxT2>=2){
+        o.fxT2=0;
+        if(VS.hp[o.team]<100){
+          VS.hp[o.team]=Math.min(100,VS.hp[o.team]+1);
+          floatText(o.x,o.y-40,"💚 基地回復 +1");
+          vsUpdateHud(); vsBroadcast();
+        }
+      }else if(o.comboFx==="burn"&&o.fxT2>=0.5){
+        o.fxT2=0;
+        objects.slice().forEach(function(q){
+          if(q!==o&&!q.dead&&q.team!=null&&q.team!==o.team&&
+             Math.hypot(q.x-o.x,q.y-o.y)<135)vsHurtObject(q,1.6,o.team);
+        });
+      }else if(o.comboFx==="grow"&&o.fxT2>=1.5){
+        o.fxT2=0;
+        if(o.scale<1.65){o.scale+=0.05;o.power=Math.min(30,o.power+0.6);
+          spawnParticles(o.x,o.y,["✨","💪"],4,140,150);}
+      }
+    }
     /* 衝進對方基地 */
     if(o.team===0&&o.x>=s.w-74){
       var dmg=Math.max(4,Math.round(o.power*0.55));
@@ -2488,10 +2948,11 @@ function vsHostOnData(conn,data){
   if(data.t==="name"){
     VS.names[myTeam]=String(data.name||VS.names[myTeam]).slice(0,8);
     vsRenderSlots(); vsUpdateHud(); vsBroadcast();
-  }else if(data.t==="summon"){
-    var res=vsSummon(myTeam,String(data.word||""));
+  }else if(data.t==="speech"||data.t==="summon"){
+    var res=vsSpeech(myTeam,String(data.text||data.word||""));
     vsSend(myTeam,{t:"ack",ok:res.ok,msg:res.ok?
-      "✨ 已召喚「"+res.item.name+"」（魔力 -"+res.cost+"）":res.msg});
+      "✨ 已召喚「"+res.item.name+"」（靈力 -"+costText(res.cost)+"）"+
+      (res.discovery?"，新發現已記入圖鑑！":""):res.msg});
   }else if(data.t==="rematch"){
     if(VS.phase==="ended"){ vsResetMatch(); }
   }
@@ -2504,22 +2965,29 @@ function vsGuestLog(text){
   while(box.children.length>6)box.lastChild.remove();
 }
 function vsGuestApplyState(st){
-  VS.phase=st.phase; VS.hp=st.hp; VS.mana=st.mana; VS.cd=st.cd;
+  VS.phase=st.phase; VS.hp=st.hp; VS.res=st.res||VS.res; VS.cd=st.cd;
   VS.timeLeft=st.timeLeft; VS.names=st.names; VS.winner=st.winner;
   for(var i=0;i<2;i++){
     $("gHp"+i).style.width=Math.max(0,st.hp[i])+"%";
-    $("gMana"+i).style.width=Math.max(0,Math.min(100,st.mana[i]))+"%";
     $("gName"+i).textContent=(i===0?"🧙 ":"🧙‍♀️ ")+st.names[i]+
       (VS.guestTeam===i?"（你）":"")+" ❤️"+Math.max(0,Math.ceil(st.hp[i]));
+  }
+  var resBox=$("guestRes");
+  if(resBox&&VS.res){
+    resBox.innerHTML=[0,1].map(function(i){
+      return '<div class="res-label">'+(i===0?"🔴 ":"🔵 ")+escHtml(st.names[i])+
+        (VS.guestTeam===i?"（你的靈力）":" 的靈力")+"</div>"+
+        resRowHtml(VS.res[i],true,VS.guestTeam===i);
+    }).join("");
   }
   var t=Math.max(0,st.timeLeft);
   $("guestTimer").textContent=Math.floor(t/60)+":"+(t%60<10?"0":"")+(t%60);
   var mine=VS.guestTeam>=0;
-  $("guestSummon").disabled=!(mine&&st.phase==="playing");
+  if(voiceBoxes.guest)voiceBoxes.guest.setEnabled(mine&&st.phase==="playing");
   $("guestRematchRow").style.display=st.phase==="ended"?"block":"none";
   if(st.phase==="playing")
     $("guestStatus").innerHTML="⚔️ 對戰中！你是 <span class='team-badge t"+VS.guestTeam+"'>"+
-      (VS.guestTeam===0?"🔴 紅隊":"🔵 藍隊")+"</span> 魔力 "+Math.floor(st.mana[VS.guestTeam])+
+      (VS.guestTeam===0?"🔴 紅隊":"🔵 藍隊")+"</span> 按麥克風說出想召喚的東西"+
       (st.cd[VS.guestTeam]>0?"（冷卻中）":"");
   else if(st.phase==="ended")
     $("guestStatus").textContent=st.winner<0?"🤝 平手！":
@@ -2565,7 +3033,11 @@ function vsJoinGuest(code){
         vsGuestApplyState(data);
       }else if(data.t==="ack"){
         vsGuestLog((data.ok?"":"⚠️ ")+data.msg);
-        if(data.ok)$("guestWord").value="";
+        if(voiceBoxes.guest)voiceBoxes.guest.setStatus(data.msg,!data.ok);
+      }else if(data.t==="discovery"&&data.combo){
+        var isNew=dexRecord({combo:true,name:data.combo.name,icon:data.combo.icon,
+          parts:data.combo.parts,fx:data.combo.fx,desc:data.combo.desc});
+        if(isNew)vsGuestLog("✨ 新發現："+data.combo.name+"！已記入你的圖鑑");
       }
     });
     conn.on("close",function(){
@@ -2606,28 +3078,7 @@ function vsToSolo(){
     var o=summon(VOCAB[name],s.w*(0.14+i*0.24),s.h*(name==="火"?0.26:0.55),true);
     o.vy=0; o.wanderT=6+i*2;
   });
-  say("👋 單人練習：把「火」拖到「衣服」旁邊，或把「骨頭」拖給「狗」試試！");
-}
-function vsQuickRow(el,team){
-  if(!el)return;
-  el.innerHTML="";
-  VS_QUICK.forEach(function(w){
-    var item=VOCAB[w]; if(!item)return;
-    var b=document.createElement("button");
-    b.type="button"; b.className="quick";
-    b.textContent=item.icon+w+" ·"+vsCost(item);
-    b.title="魔力 "+vsCost(item);
-    b.onclick=function(){
-      if(team==null){ /* 手機控制器 */
-        if(VS.guestConn&&VS.guestConn.open)
-          VS.guestConn.send({t:"summon",word:w});
-      }else{
-        var res=vsSummon(team,w);
-        if(!res.ok)say("⚠️ "+res.msg);
-      }
-    };
-    el.appendChild(b);
-  });
+  say("👋 單人練習：按麥克風說「水和樹」，看看會組合出什麼！");
 }
 function vsInit(){
   /* 對戰板 HUD + 基地 + 結算橫幅注入場景 */
@@ -2635,11 +3086,11 @@ function vsInit(){
   hud.innerHTML=
     '<div class="hp-wrap t0"><div class="hp-name" id="hpName0">🧙 紅隊</div>'+
     '<div class="hp-bar"><div class="hp-fill" id="hpFill0"></div></div>'+
-    '<div class="mana-bar"><div class="mana-fill" id="manaFill0"></div></div></div>'+
+    '<div class="res-row" id="resRow0"></div></div>'+
     '<div id="vsTimer">2:00</div>'+
     '<div class="hp-wrap t1 right"><div class="hp-name" id="hpName1">🧙‍♀️ 藍隊</div>'+
     '<div class="hp-bar"><div class="hp-fill" id="hpFill1"></div></div>'+
-    '<div class="mana-bar"><div class="mana-fill" id="manaFill1"></div></div></div>';
+    '<div class="res-row" id="resRow1"></div></div>';
   scene.appendChild(hud);
   var bl=document.createElement("div"); bl.className="base left"; bl.id="baseLeft";
   bl.innerHTML='<div class="tower">🏰</div><div class="wizard">🧙</div><span class="base-tag">紅隊基地</span>';
@@ -2653,26 +3104,45 @@ function vsInit(){
     '<button class="vs-btn" id="rematchBtn" type="button">🔁 再來一局</button>'+
     '<button class="vs-btn ghost" id="backLobbyBtn" type="button">回大廳</button></div></div>';
   scene.appendChild(banner);
-  /* 同裝置雙人輸入列 */
+  /* 同裝置雙人：左右各一個麥克風，輪流聽 */
   var localBar=document.createElement("div"); localBar.id="localBar";
   localBar.innerHTML=[0,1].map(function(t){
     return '<div class="local-side t'+t+'"><div class="lname">'+
       (t===0?"🧙 紅隊（左）":"🧙‍♀️ 藍隊（右）")+'</div>'+
-      '<form data-team="'+t+'"><input placeholder="輸入詞語…" autocomplete="off" enterkeyhint="go">'+
-      '<button type="submit">召喚</button></form>'+
-      '<div class="quick-row" id="quick'+t+'"></div></div>';
+      '<div id="localVoice'+t+'"></div></div>';
   }).join("");
   document.querySelector(".stage-wrap").appendChild(localBar);
-  vsQuickRow($("quick0"),0); vsQuickRow($("quick1"),1);
-  vsQuickRow($("guestQuick"),null);
-  localBar.querySelectorAll("form").forEach(function(f){
-    f.addEventListener("submit",function(e){
-      e.preventDefault();
-      var team=Number(f.dataset.team), input=f.querySelector("input");
-      var res=vsSummon(team,input.value);
-      if(res.ok)input.value=""; else say("⚠️ "+res.msg);
-    });
+  [0,1].forEach(function(t){
+    var box=createVoiceBox("local"+t,"🎤 "+(t===0?"紅隊":"藍隊")+"語音召喚",
+      function(text,b){
+        var res=vsSpeech(t,text);
+        b.setStatus(res.ok?"✨ 已召喚「"+res.item.name+"」（靈力 -"+
+          costText(res.cost)+"）":res.msg,!res.ok);
+        if(!res.ok)say("⚠️ "+res.msg);
+      });
+    $("localVoice"+t).appendChild(box.el);
   });
+  /* 手機控制器語音框 */
+  var guestBox=createVoiceBox("guest","🎤 語音召喚（說兩個詞可以組合）",
+    function(text,b){
+      if(VS.guestConn&&VS.guestConn.open){
+        VS.guestConn.send({t:"speech",text:text});
+        b.setStatus("📡 已送到對戰板：「"+text+"」");
+      }else{
+        b.setStatus("還沒連上對戰板。",true);
+        vsGuestLog("⚠️ 還沒連上對戰板。");
+      }
+    });
+  $("guestVoice").appendChild(guestBox.el);
+  guestBox.setEnabled(false);
+  /* 單人練習語音框 + 無限靈力顯示 */
+  var soloBox=createVoiceBox("solo","🎤 語音召喚（說兩個詞＝組合）",
+    function(text,b){ soloSpeech(text,b); });
+  $("soloVoice").appendChild(soloBox.el);
+  $("soloRes").innerHTML=ELEMS.map(function(e){
+    return '<span class="res-chip"><span class="orb" style="background:'+e.grad+'">'+
+      e.name+'</span>∞</span>';
+  }).join("");
   $("rematchBtn").onclick=function(){ vsResetMatch(); };
   $("backLobbyBtn").onclick=function(){ vsToLobby(); };
   $("hostBtn").onclick=function(){ tone(660,0.12,"sine",0.08); vsOpenHost(); };
@@ -2702,12 +3172,10 @@ function vsInit(){
   $("helpOverlay").addEventListener("click",function(e){
     if(e.target===this)this.classList.remove("on");
   });
-  $("guestForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var w=$("guestWord").value.trim(); if(!w)return;
-    if(VS.guestConn&&VS.guestConn.open)
-      VS.guestConn.send({t:"summon",word:w});
-    else vsGuestLog("⚠️ 還沒連上對戰板。");
+  $("dexBtn").onclick=function(){ dexRender(); $("dexOverlay").classList.add("on"); };
+  $("dexClose").onclick=function(){ $("dexOverlay").classList.remove("on"); };
+  $("dexOverlay").addEventListener("click",function(e){
+    if(e.target===this)this.classList.remove("on");
   });
   $("guestNameBtn").onclick=function(){
     var name=$("guestName").value.trim()||"玩家";
@@ -2735,26 +3203,41 @@ function vsInit(){
   try{ demo=new URLSearchParams(location.search).get("demo"); }catch(e){}
   if(demo==="vs"){
     vsStart("local");
-    VS.names=["小明","小華"]; vsUpdateHud();
-    VS.mana=[100,100];
-    vsSummon(0,"火",true); VS.cd[0]=0; vsSummon(0,"龍",true); VS.cd[0]=0; vsSummon(0,"狗",true);
-    VS.cd[1]=0; vsSummon(1,"衣服",true); VS.cd[1]=0; vsSummon(1,"水",true); VS.cd[1]=0; vsSummon(1,"石頭",true);
+    VS.names=["小明","小華"];
+    VS.res=[[3,1,4,2,0],[1,3,2,4,2]]; vsUpdateHud();
+    VS.res[0]=[8,8,8,8,8]; VS.res[1]=[8,8,8,8,8];
+    vsSpeech(0,"水和樹"); VS.cd[0]=0; vsSummon(0,"龍",true); VS.cd[0]=0; vsSummon(0,"狗",true);
+    VS.cd[1]=0; vsSpeech(1,"火和樹"); VS.cd[1]=0; vsSummon(1,"石頭",true); VS.cd[1]=0; vsSummon(1,"衣服",true);
+    VS.res=[[3,1,4,2,0],[1,3,2,4,2]];
     objects.forEach(function(o,i){
       var s=sceneSize();
       o.x=s.w*(0.24+i*0.105); o.y=s.h*(i%2?0.66:0.4); o.laneY=o.y; o.vx=0;
     });
     VS.hp=[82,64]; vsUpdateHud();
-    vsLog("💥「火」衝進藍隊基地，扣 8 血！");
+    vsLog("✨ 小明召喚了「開花巨樹」（水＋樹）！");
   }else if(demo==="guest"){
     document.body.classList.add("guest");
     $("vsLobby").style.display="none";
     VS.guestTeam=0;
-    vsGuestApplyState({phase:"playing",hp:[82,64],mana:[55,38],cd:[0,0],
+    vsGuestApplyState({phase:"playing",hp:[82,64],res:[[3,1,4,2,0],[1,3,2,4,2]],cd:[0,0],
       timeLeft:83,names:["小明","小華"],winner:-1,
-      log:["🔴 小明 召喚了「火」！"]});
-    vsGuestLog("🔵 小華 召喚了「衣服」！");
+      log:["🔴 小明 召喚了「開花巨樹」（水＋樹）！"]});
+    vsGuestLog("🔵 小華 召喚了「燃燒巨樹」（火＋樹）！");
+    if(voiceBoxes.guest){
+      voiceBoxes.guest.showText("「召喚水和樹」");
+      voiceBoxes.guest.setStatus("✨ 已召喚「開花巨樹」（靈力 -木×1＋水×1）");
+    }
   }else if(demo==="lobby"){
     vsOpenHostDemo();
+  }else if(demo==="solo"){
+    vsToSolo();
+    soloSpeech("水和樹",voiceBoxes.solo);
+    soloSpeech("風和火",null);
+  }else if(demo==="dex"){
+    dexRecord(combineItems(VOCAB["水"],VOCAB["樹"]));
+    dexRecord(combineItems(VOCAB["風"],VOCAB["火"]));
+    dexRecord(combineItems(VOCAB["狗"],VOCAB["骨頭"]));
+    dexRender(); $("dexOverlay").classList.add("on");
   }
 }
 function vsOpenHostDemo(){
@@ -2777,8 +3260,14 @@ function vsRenderSlotsDemo(){
   var slot1=$("slot1");
   slot1.innerHTML='<div class="who">🧙‍♀️ 藍隊</div><div class="st">等待玩家加入…</div>';
 }
-window.__vs={VS:VS,summon:vsSummon,start:vsStart,reset:vsResetMatch,
-  damageBase:vsDamageBase,lookup:vsLookup,power:vsPower,cost:vsCost};
+window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
+  start:vsStart,reset:vsResetMatch,tick:vsTick,aiAct:vsAiAct,
+  damageBase:vsDamageBase,lookup:vsLookup,power:vsPower,cost:costOf,
+  parse:parseSpeech,combine:combineItems,combineList:combineList,
+  elemOf:elemOf,relation:elemRelation,counter:vsCounterMult,
+  objects:function(){return objects;},vocab:VOCAB,vocabList:VOCAB_LIST,
+  dexLoad:dexLoad,soloSpeech:soloSpeech,voiceBoxes:voiceBoxes,
+  feedVoice:function(id,text){if(voiceBoxes[id])voiceBoxes[id].feed(text);}};
 vsInit();
 
 requestAnimationFrame(loop);
