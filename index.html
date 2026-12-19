@@ -348,7 +348,7 @@ body.vs-ai .local-side.t1{display:none}
 #helpOverlay h2{margin:0 0 6px}
 
 
-/* ================= 語音召喚 + 五行資源 ================= */
+/* ================= 語音召喚 + 八屬性資源 ================= */
 .voice-box{background:linear-gradient(160deg,var(--chip),var(--panel));border:2.5px solid var(--line);
   border-radius:20px;padding:14px;text-align:center}
 .voice-box .vtitle{font-weight:900;font-size:15px;margin-bottom:8px}
@@ -375,12 +375,12 @@ body.vs-ai .local-side.t1{display:none}
 .voice-fallback button{height:44px;padding:0 14px;border-radius:11px;color:#fff;font-weight:900;
   background:linear-gradient(135deg,var(--accent),#9b5cf6)}
 .voice-note{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
-.res-row{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.res-row{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .res-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(10,16,34,.55);color:#fff;
-  border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:2px 9px 2px 4px;
-  font-weight:900;font-size:13.5px;line-height:1.5}
-.res-chip .orb{width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;
-  font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:1px 6px 1px 2px;
+  font-weight:900;font-size:12px;line-height:1.5}
+.res-chip .orb{width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;
+  font-size:9.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);
   box-shadow:inset -2px -3px 5px rgba(0,0,0,.35),inset 2px 3px 4px rgba(255,255,255,.55)}
 .res-chip.empty{opacity:.42}
 .res-row.light .res-chip{background:var(--chip);color:var(--ink);border-color:var(--line)}
@@ -403,7 +403,7 @@ body.vs-ai .local-side.t1{display:none}
 .dex-item .dic{font-size:30px;letter-spacing:-7px;padding-right:7px;flex:none}
 .dex-item .dname{font-weight:900;font-size:16px}
 .dex-item .dsub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.5}
-.wuxing-diagram{font-size:16px;font-weight:900;text-align:center;line-height:2;
+.elem-diagram{font-size:14.5px;font-weight:900;text-align:center;line-height:2;
   background:var(--chip);border-radius:14px;padding:8px;margin:8px 0}
 .local-side .voice-box{padding:10px}
 .local-side .mic-btn{width:76px;height:76px;font-size:34px}
@@ -416,8 +416,8 @@ body.vs-local #scene{height:calc(100dvh - 430px);min-height:330px}
   #helpBtn{width:36px;height:36px;font-size:18px}
   .mic-btn{width:92px;height:92px;font-size:40px}
   .local-side .mic-btn{width:64px;height:64px;font-size:29px}
-  .res-chip{font-size:12px;padding:1px 7px 1px 3px}
-  .res-chip .orb{width:15px;height:15px;font-size:9.5px}
+  .res-chip{font-size:11px;padding:0 5px 0 2px;gap:2px}
+  .res-chip .orb{width:13px;height:13px;font-size:8.5px}
   body.vs-local #scene{height:calc(100dvh - 470px);min-height:300px}
 }
 
@@ -504,14 +504,14 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
 <section id="vsLobby" class="vs-screen">
   <div class="vs-card">
     <h1>⚔️ 文字魔法對戰</h1>
-    <p class="vs-sub">中間平板是<b>對戰板</b>，兩位玩家各自拿手機<b>用語音召喚</b>：按麥克風說「召喚龍」或「水和樹」，創造物就會出現在你的基地旁往對方推進。說出兩個詞會<b>組合成新創造物</b>（水＋樹＝開花巨樹），碰在一起自動觸發複合效果。召喚要花<b>五行靈力</b>，靈力會慢慢隨機補充，依手上資源想像怎麼組合！</p>
+    <p class="vs-sub">中間平板是<b>對戰板</b>，兩位玩家各自拿手機<b>用語音召喚</b>：按麥克風說「召喚龍」或「水和樹」，創造物就會出現在你的基地旁往對方推進。說出兩個詞會<b>組合成新創造物</b>（水＋樹＝開花巨樹），碰在一起自動觸發複合效果。召喚要花<b>八屬性魔力</b>（火🔥水💧風🌪️土🪨雷⚡冰❄️光✨闇🌑），魔力會慢慢隨機補充，依手上資源想像怎麼組合！</p>
     <div class="vs-choices">
       <button class="vs-choice primary" id="hostBtn" type="button">📱 開房間（平板當對戰板）
         <small>顯示 QR Code，兩支手機掃碼加入，免安裝免登入</small></button>
       <button class="vs-choice" id="localBtn" type="button">👥 同裝置雙人
         <small>左右兩邊各一個麥克風，同一台平板就能對戰</small></button>
       <button class="vs-choice" id="aiBtn" type="button">🤖 跟電腦對戰
-        <small>一個人先練習，電腦會依自己的靈力召喚來打你</small></button>
+        <small>一個人先練習，電腦會依自己的魔力召喚來打你</small></button>
     </div>
     <h2>🔑 用房間碼加入（手機）</h2>
     <div class="vs-joinrow">
@@ -535,9 +535,9 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
     <h2>玩法重點</h2>
     <ul class="vs-rules">
       <li>雙方血量 <b>100</b>，一局 <b>2 分鐘</b>；時間到血多的人贏。</li>
-      <li>召喚花<b>五行靈力（金木水火土）</b>，靈力定時隨機補充；越強越貴、最強的要存多種靈力，不能一直召喚最強的。</li>
-      <li><b>說兩個詞＝組合召喚</b>成新創造物，相生變強、相剋爆發，組合結果自己想像，發現的組合會記進<b>圖鑑</b>。</li>
-      <li>五行相剋：<b>木剋土、土剋水、水剋火、火剋金、金剋木</b>，用對屬性打得更痛。</li>
+      <li>召喚花<b>八屬性魔力（火🔥水💧風🌪️土🪨雷⚡冰❄️光✨闇🌑）</b>，魔力定時隨機補充；越強越貴、最強的要存多種魔力，不能一直召喚最強的。</li>
+      <li><b>說兩個詞＝組合召喚</b>成新創造物，屬性反應變強（風＋火＝火焰龍捲、雷＋水＝感電），組合結果自己想像，發現的組合會記進<b>圖鑑</b>。</li>
+      <li>屬性相剋：<b>火剋風、風剋雷、雷剋土、土剋水、水剋火</b>，冰剋風與水、怕火，光與闇互相相剋——用對屬性打得更痛。</li>
       <li>戰場分<b>陸海空三條跑道</b>：鳥和飛機在空中飛、魚和船在海上游、狗和樹在陸地跑，不同跑道互不干擾；青蛙、烏龜等兩棲可以攔截兩路，三路都要守！</li>
     </ul>
   </div>
@@ -572,15 +572,15 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
     <h2>🎤 文字魔法怎麼玩？</h2>
     <ul class="vs-rules">
       <li><b>語音召喚</b>：按麥克風，說「召喚龍」「我要水和樹」「用水澆樹」都可以，說完自動召喚。不用打字、不用選。</li>
-      <li><b>五行靈力</b>：每種創造物都有屬性與費用（例如龍要木×2＋火×2）。靈力每隔幾秒隨機補 1 顆，雙方速率相同——看手上有什麼，再決定召喚什麼、怎麼組合。最強的要存很久，而且都有相剋弱點。</li>
+      <li><b>八屬性魔力</b>：每種創造物都有屬性與費用（例如龍要風×2＋火×2）。魔力每隔幾秒隨機補 1 顆，雙方速率相同——看手上有什麼，再決定召喚什麼、怎麼組合。最強的要存很久，而且都有相剋弱點。</li>
     </ul>
-    <div class="wuxing-diagram">相生：木→火→土→金→水→木<br>相剋：木剋土・土剋水・水剋火・火剋金・金剋木</div>
+    <div class="elem-diagram">🔥火剋🌪️風剋⚡雷剋🪨土剋💧水剋🔥火<br>❄️冰剋🌪️風・💧水，怕🔥火｜✨光 ⇄ 🌑闇 互相相剋<br>屬性反應：風＋火＝火焰龍捲・雷＋水＝感電・冰＋風＝暴風雪・光＋闇＝湮滅爆發</div>
     <ul class="vs-rules">
-      <li><b>想像組合</b>：一句話說兩個詞，會組合成一個新創造物。相生會成長強化，相剋會不穩定爆發或中和成新東西。例如水＋樹＝開花巨樹。其他組合……自己想像，說說看就知道！發現的組合會記進上方「📖 圖鑑」。</li>
+      <li><b>想像組合</b>：一句話說兩個詞，會組合成一個新創造物。屬性反應會強化或爆發（風擴散火與冰、雷遇水感電、土加水變沼澤）。例如水＋樹＝開花巨樹。其他組合……自己想像，說說看就知道！發現的組合會記進上方「📖 圖鑑」。</li>
       <li><b>對戰</b>：平板開房間、兩支手機掃 QR 加入；創造物往對方基地推進，碰在一起自動複合（火燒衣服、狗吃骨頭…），衝進基地扣血，血量 100、一局 2 分鐘。</li>
       <li><b>陸海空三跑道</b>：✈️ 空中（鳥、飛機、雲、龍）、🌊 海上（魚、船、海浪）、🌱 陸地（狗、樹、石頭）各走各的，不同跑道擦身而過不打架；青蛙、烏龜、企鵝等兩棲能攔截海＋陸兩路，爆炸等範圍效果會波及相鄰跑道（傷害減半）。三路都能衝進基地，守方要顧好三路！</li>
-      <li><b>單人練習</b>：靈力無限，自由用語音試各種想像組合，圖鑑照樣記錄。</li>
-      <li><b>召喚紀錄＋長按調整</b>：召喚過的東西會即時出現在「召喚紀錄」，點一下定位場上物件；<b>長按</b>場上物件或紀錄，會跳出環狀選單看詳細、暫停/繼續、標記追蹤或刪除（對戰中只能刪自己隊伍的物件，不退靈力）。</li>
+      <li><b>單人練習</b>：魔力無限，自由用語音試各種想像組合，圖鑑照樣記錄。</li>
+      <li><b>召喚紀錄＋長按調整</b>：召喚過的東西會即時出現在「召喚紀錄」，點一下定位場上物件；<b>長按</b>場上物件或紀錄，會跳出環狀選單看詳細、暫停/繼續、標記追蹤或刪除（對戰中只能刪自己隊伍的物件，不退魔力）。</li>
       <li><b>隱私</b>：遊戲本身不錄音、不上傳；語音辨識由你的瀏覽器服務處理。</li>
     </ul>
     <div style="text-align:center;margin-top:14px">
@@ -622,7 +622,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
   <div class="panel">
     <div id="soloVoice"></div>
     <div>
-      <div class="res-label" style="font-size:12.5px;font-weight:900;color:var(--muted);text-align:center">五行靈力（單人練習無限）</div>
+      <div class="res-label" style="font-size:12.5px;font-weight:900;color:var(--muted);text-align:center">八屬性魔力（單人練習無限）</div>
       <div class="res-row light" id="soloRes"></div>
     </div>
     <p class="hint">說一個詞召喚它，說兩個詞會<b>組合成新創造物</b>：試試「水和樹」「火加風」「狗和骨頭」。創造物也可以拖到一起碰一碰，效果會自動發生。發現的組合會記進上方「📖 圖鑑」。</p>
@@ -721,7 +721,7 @@ var ALIASES={"汽車":"車","轎車":"車","自行車":"腳踏車","單車":"腳
  "冰塊":"冰","火焰":"火","水桶":"水桶","木材":"木頭","樹木":"樹","花朵":"花","蘋果樹":"樹",
  "電視機":"電視","行動電話":"手機","筆記型電腦":"電腦","飛機場":"車站","屋子":"房子","房屋":"房子",
  "小朋友":"小孩","嬰兒":"寶寶","爺爺":"老人","奶奶":"老人","警察叔叔":"警察","蛋糕店":"商店",
- "足球員":"人","籃球員":"人","吉他手":"歌手","鋼琴家":"歌手","廚房":"房子","浴室":"浴缸"};
+ "光":"太陽","闇":"月亮","暗":"月亮","土":"石頭","足球員":"人","籃球員":"人","吉他手":"歌手","鋼琴家":"歌手","廚房":"房子","浴室":"浴缸"};
 var VOCAB={}, VOCAB_LIST=[];
 CATS.forEach(function(cat,ci){
   var base=cat[1]?cat[1].split(" "):[];
@@ -989,7 +989,7 @@ function select(o){
     o.el.classList.add("sel");
     var tags=o.attrs.map(function(a){return '<span class="attr">'+(ATTR_NAME[a]||a)+'</span>';}).join("");
     if(o.lanes)tags='<span class="attr">'+laneInfo(o.lane,o.lanes).text+'</span>'+tags;
-    if(o.elem)tags='<span class="attr">'+ELEMS[ELEM_IDX[o.elem]].name+'屬性</span>'+tags;
+    if(o.elem&&ELEM_IDX[o.elem]!=null)tags='<span class="attr">'+ELEMS[ELEM_IDX[o.elem]].icon+ELEMS[ELEM_IDX[o.elem]].name+'屬性</span>'+tags;
     if(o.comboDesc)tags+='<div style="font-size:12.5px;color:var(--muted)">'+
       String(o.comboDesc).replace(/[<>&"]/g,"")+"</div>";
     var canDel=(typeof canControlObj!=="function")||canControlObj(o).ok;
@@ -2289,7 +2289,7 @@ function renderTasks(){
 }
 renderTasks();
 
-/* ================= 單人練習：語音召喚 + 自由組合（靈力無限） ================= */
+/* ================= 單人練習：語音召喚 + 自由組合（魔力無限） ================= */
 function soloSpeech(text,box){
   var parsed=parseSpeech(text);
   if(!parsed.items.length){
@@ -2344,87 +2344,138 @@ document.getElementById("soundBtn").onclick=function(){
   say("👋 把「火」拖到「衣服」旁邊，或把「骨頭」拖給「狗」試試！");
 })();
 
-/* ================= 五行靈力 + 想像組合 + 語音召喚 =================
-   每個詞都有五行主屬性（必要時副屬性）與靈力費用；靈力定時隨機補充，
-   玩家依手上資源決定召喚與組合，最強的要存多種靈力且有相剋弱點。
-   說兩個詞＝組合召喚：特定組合表 + 屬性/類別矩陣推導，任意兩詞都有結果。 */
+/* ================= 八屬性魔力 + 想像組合 + 語音召喚 =================
+   日系漫畫/RPG 常用八屬性：火、水、風、土、雷、冰、光、闇。
+   每個詞都有主屬性（必要時副屬性）與魔力費用；魔力定時隨機補充，
+   玩家依手上資源決定召喚與組合，最強的要存多種魔力且有相剋弱點。
+   說兩個詞＝組合召喚：特定組合表 + 屬性反應/類別矩陣推導，任意兩詞都有結果。 */
 var ELEMS=[
- {id:"metal",name:"金",color:"#d9a400",grad:"radial-gradient(circle at 35% 30%,#ffe98a,#d9a400 65%,#9a7200)"},
- {id:"wood", name:"木",color:"#2fa84f",grad:"radial-gradient(circle at 35% 30%,#9be8ae,#2fa84f 65%,#1c6b32)"},
- {id:"water",name:"水",color:"#2470e0",grad:"radial-gradient(circle at 35% 30%,#9fd0ff,#2470e0 65%,#144a96)"},
- {id:"fire", name:"火",color:"#e8433f",grad:"radial-gradient(circle at 35% 30%,#ffb59a,#e8433f 65%,#9c201d)"},
- {id:"earth",name:"土",color:"#b07a3f",grad:"radial-gradient(circle at 35% 30%,#e8c491,#b07a3f 65%,#77501f)"}
+ {id:"fire",   name:"火",icon:"🔥",color:"#e8433f",grad:"radial-gradient(circle at 35% 30%,#ffb59a,#e8433f 65%,#9c201d)"},
+ {id:"water",  name:"水",icon:"💧",color:"#2470e0",grad:"radial-gradient(circle at 35% 30%,#9fd0ff,#2470e0 65%,#144a96)"},
+ {id:"wind",   name:"風",icon:"🌪️",color:"#2fa84f",grad:"radial-gradient(circle at 35% 30%,#9be8ae,#2fa84f 65%,#1c6b32)"},
+ {id:"earth",  name:"土",icon:"🪨",color:"#b07a3f",grad:"radial-gradient(circle at 35% 30%,#e8c491,#b07a3f 65%,#77501f)"},
+ {id:"thunder",name:"雷",icon:"⚡",color:"#d9a400",grad:"radial-gradient(circle at 35% 30%,#ffe98a,#d9a400 65%,#9a7200)"},
+ {id:"ice",    name:"冰",icon:"❄️",color:"#38b6c9",grad:"radial-gradient(circle at 35% 30%,#c8f4ff,#38b6c9 65%,#1d7d8f)"},
+ {id:"light",  name:"光",icon:"✨",color:"#e8b93c",grad:"radial-gradient(circle at 35% 30%,#fff6c9,#f2c94c 60%,#c9930a)"},
+ {id:"dark",   name:"闇",icon:"🌑",color:"#5b4a8a",grad:"radial-gradient(circle at 35% 30%,#b9a8e8,#5b4a8a 65%,#322452)"}
 ];
 var ELEM_IDX={}; ELEMS.forEach(function(e,i){ELEM_IDX[e.id]=i;});
-/* 相生：木→火→土→金→水→木；相剋：木剋土、土剋水、水剋火、火剋金、金剋木 */
-var GENERATES={wood:"fire",fire:"earth",earth:"metal",metal:"water",water:"wood"};
-var CONTROLS={wood:"earth",earth:"water",water:"fire",fire:"metal",metal:"wood"};
+/* 主相剋（火影式核心循環＋冰與光闇）：
+   火剋風（風助火勢）、風剋雷（風切散雷）、雷剋土（雷穿大地）、
+   土剋水（土擋水）、水剋火（水滅火）；冰剋風與水（凍結）、被火剋（融化）；
+   光與闇互相相剋。次要直覺：雷剋水（導電）小加成。 */
+var BEATS={fire:["wind","ice"],wind:["thunder"],thunder:["earth"],
+  earth:["water"],water:["fire"],ice:["wind","water"],
+  light:["dark"],dark:["light"]};
+var WEAK_BEATS={thunder:["water"]};
+/* 屬性反應（組合時）：兩屬性相遇的想像結果 */
+var REACTIONS={};
+function defReaction(a,b,adj,fx,label){
+  REACTIONS[[a,b].sort().join("+")]={adj:adj,fx:fx,label:label};
+}
+defReaction("fire","wind","火焰龍捲","burn","風助火勢，火焰龍捲擴散燃燒");
+defReaction("thunder","water","感電","chain","雷遇水感電，電流連鎖跳躍");
+defReaction("ice","wind","暴風雪","slow","風擴散冰寒，暴風雪凍結戰場");
+defReaction("fire","ice","蒸氣","slow","冰被火融化成蒸氣，遮蔽又減速");
+defReaction("earth","water","沼澤","slow","土加水成沼澤，陷住靠近的敵人");
+defReaction("light","dark","湮滅","blast","光與闇相撞湮滅，大爆發");
+defReaction("earth","fire","熔岩","burn","土被燒成熔岩，攻擊帶燃燒");
+defReaction("thunder","wind","雷電龍捲","chain","風擴散雷電，連鎖攻擊");
+defReaction("ice","water","冰封","shield","水結成堅冰，防禦大增");
+defReaction("fire","water","蒸氣","slow","水滅火化成蒸氣，遮蔽又減速");
+defReaction("light","water","虹光","heal","光照水面成虹，回復基地");
+defReaction("dark","fire","地獄","burn","闇與火交織，地獄烈焰燃燒");
+defReaction("earth","wind","沙塵","slow","風捲沙塵，敵人寸步難行");
+defReaction("light","wind","聖風","swift","聖光乘風，快速推進");
+defReaction("dark","ice","極寒暗夜","slow","暗夜極寒，凍結又遮蔽");
+defReaction("earth","thunder","雷岩","chain","雷穿大地，岩石帶電連鎖");
+function reactionOf(a,b){
+  if(!a||!b||a===b)return null;
+  return REACTIONS[[a,b].sort().join("+")]||null;
+}
 function elemRelation(a,b){
   if(a===b)return "same";
-  if(GENERATES[a]===b)return "gen";      /* a 生 b */
-  if(GENERATES[b]===a)return "genBy";    /* b 生 a */
-  if(CONTROLS[a]===b)return "ctl";       /* a 剋 b */
-  if(CONTROLS[b]===a)return "ctlBy";     /* b 剋 a */
+  if((BEATS[a]||[]).indexOf(b)>=0)return "ctl";       /* a 主剋 b */
+  if((BEATS[b]||[]).indexOf(a)>=0)return "ctlBy";     /* b 主剋 a */
+  if((WEAK_BEATS[a]||[]).indexOf(b)>=0)return "minor";   /* a 次要剋 b */
+  if((WEAK_BEATS[b]||[]).indexOf(a)>=0)return "minorBy";
+  if(reactionOf(a,b))return "react";                  /* 屬性反應 */
   return "none";
 }
 var ELEM_OVERRIDE={
- "火":"fire","太陽":"fire","火山":"fire","蠟燭":"fire","油燈":"fire","辣椒":"fire","鳳凰":"fire","惡魔":"fire",
- "水":"water","雨":"water","冰":"water","雪":"water","海浪":"water","霧":"water","雪人":"water","雲":"water",
- "月亮":"water","彩虹":"water","牛奶":"water","啤酒":"water","汽水":"water","珍珠奶茶":"water","咖啡":"water","茶":"water","湯":"water","刨冰":"water","冰淇淋":"water","美人魚":"water","海怪":"water","藥水":"water",
- "風":"wood","龍捲風":"wood","樹":"wood","龍":"wood","獨角獸":"wood","精靈":"wood",
- "電":"metal","雷":"metal","閃電":"metal","磁鐵":"metal","鑽石":"metal","硬幣":"metal","皇冠":"metal","戒指":"metal","項鍊":"metal","金牌":"metal","獎盃":"metal",
- "石頭":"earth","山":"earth","島":"earth","沙漠":"earth","磚頭":"earth","地球":"earth","土星":"earth","骨頭":"earth","恐龍":"earth","巨人":"earth","食人魔":"earth","骷髏":"earth","殭屍":"earth","木乃伊":"earth","雪怪":"earth","哥布林":"earth","南瓜怪":"earth","史萊姆":"water","幽靈":"water","天使":"metal","星星":"metal","彗星":"metal","水晶球":"metal","魔法書":"wood","傳送門":"metal","寶箱":"earth","飛毯":"wood","神燈":"metal","魔法陣":"metal"
+ "火":"fire","火山":"fire","蠟燭":"fire","油燈":"fire","辣椒":"fire","鳳凰":"fire","油":"fire","油桶":"fire","炸彈":"fire","火箭":"fire",
+ "水":"water","雨":"water","海浪":"water","霧":"water","牛奶":"water","啤酒":"water","汽水":"water","珍珠奶茶":"water","咖啡":"water","茶":"water","湯":"water","美人魚":"water","海怪":"water","藥水":"water","史萊姆":"water","魚":"water","鯊魚":"water","章魚":"water","海豚":"water","鯨魚":"water","螃蟹":"water","龍蝦":"water","船":"water","帆船":"water","快艇":"water","壽司":"water","章魚燒":"water","泳衣":"water","比基尼":"water","救生圈":"water","錨":"water","港口":"water","島":"water","衝浪板":"water","水桶":"water","浴缸":"water","蓮蓬頭":"water","噴水池":"water",
+ "風":"wind","龍捲風":"wind","樹":"wind","龍":"wind","飛毯":"wind","雲":"wind","飛機":"wind","直升機":"wind","熱氣球":"wind","氣球":"wind","風箏":"wind","小鳥":"wind","蝴蝶":"wind","蜜蜂":"wind","瓢蟲":"wind","蒼蠅":"wind","蚊子":"wind","葉子":"wind","落葉":"wind","扇子":"wind","電風扇":"wind","傘":"wind","羽毛球":"wind","音符":"wind","長笛":"wind","薩克斯風":"wind","手風琴":"wind","小號":"wind",
+ "電":"thunder","雷":"thunder","閃電":"thunder","磁鐵":"thunder","機器人":"thunder","電池":"thunder","插頭":"thunder","衛星":"thunder","飛碟":"thunder","手機":"thunder","電腦":"thunder","電視":"thunder","相機":"thunder","耳機":"thunder","喇叭":"thunder","麥克風":"thunder","遊戲機":"thunder","冰箱":"ice",
+ "冰":"ice","雪":"ice","雪人":"ice","雪怪":"ice","刨冰":"ice","冰淇淋":"ice","滑雪板":"ice","雪橇":"ice",
+ "太陽":"light","星星":"light","彗星":"light","彩虹":"light","天使":"light","精靈":"light","獨角獸":"light","魔法陣":"light","神燈":"light","水晶球":"light","魔法書":"light","魔法杖":"light","皇冠":"light","金牌":"light","獎盃":"light","鑽石":"light","燈泡":"light","燈":"light","檯燈":"light","手電筒":"light","鏡子":"light","聖誕老人":"light","公主":"light","騎士":"light","醫生":"light","藥丸":"light","OK繃":"light","教堂":"light","寺廟":"light","自由女神":"light","燈塔":"light",
+ "月亮":"dark","幽靈":"dark","惡魔":"dark","吸血鬼":"dark","殭屍":"dark","骷髏":"dark","木乃伊":"dark","狼人":"dark","女巫":"dark","蝙蝠":"dark","蜘蛛":"dark","貓頭鷹":"dark","傳送門":"dark","海盜":"dark","忍者":"dark","小丑":"dark","面具":"dark","墨鏡":"dark","陷阱":"dark","南瓜怪":"dark","狼":"dark","蛇":"dark","老鼠":"dark","紅酒":"dark",
+ "巫師":"light","滅火器":"water","廚師":"fire","咖哩飯":"fire","爆米花":"fire","火柴":"fire","溫度計":"fire","拳擊手套":"fire","企鵝":"ice","石頭":"earth","山":"earth","沙漠":"earth","磚頭":"earth","地球":"earth","土星":"earth","骨頭":"earth","恐龍":"earth","巨人":"earth","食人魔":"earth","哥布林":"earth","寶箱":"earth","城堡":"earth","劍":"earth","盾牌":"earth","槍":"earth","車":"earth","火車":"earth","高鐵":"earth"
 };
-var CAT_ELEM=["wood","wood","earth","metal","metal","wood","wood","metal","earth","earth","earth","wood","earth","wood"];
+/* 分類預設屬性：動物土、植物風、食物土、交通土、武器土、家具土、
+   衣物風、電器雷、自然土、建築土、人物土、怪物土、運動樂器風、日用品土 */
+var CAT_ELEM=["earth","wind","earth","earth","earth","earth","earth","thunder",
+  "earth","earth","earth","earth","earth","earth"];
 function elemOf(item){
   if(item.elem)return item.elem;
   if(ELEM_OVERRIDE[item.name])return ELEM_OVERRIDE[item.name];
-  var a=item.attrs||[];
+  var a=item.attrs||[], n=item.name||"";
   function h(x){return a.indexOf(x)>=0;}
-  if(h("fire")||h("sun")||h("match"))return "fire";
-  if(h("explosive")||h("oil"))return "fire";
-  if(h("water")||h("rain")||h("ice")||h("snow")||h("liquid"))return "water";
-  if(h("electric")||h("magnet")||h("metal")||h("electronic")||h("weapon"))return "metal";
-  if(h("plant")||h("wood")||h("paper")||h("cloth")||h("seed"))return "wood";
-  if(h("wind")||h("storm"))return "wood";
-  if(h("stone")||h("glass"))return "earth";
-  if(h("swimmer"))return "water";
-  if(h("living"))return "wood";
+  if(/幽靈|惡魔|吸血鬼|殭屍|骷髏|木乃伊|狼人|女巫|蝙蝠|蜘蛛|貓頭鷹|傳送門|月亮|毒/.test(n))return "dark";
+  if(/天使|精靈|獨角獸|太陽|星星|彩虹|魔法陣|神燈|水晶球|皇冠|金牌|獎盃|鑽石|燈泡|手電筒|彗星/.test(n))return "light";
+  if(h("ice")||h("snow"))return "ice";
+  if(h("electric")||h("magnet")||h("electronic"))return "thunder";
+  if(h("fire")||h("explosive")||h("oil")||h("match"))return "fire";
+  if(h("wind")||h("storm"))return "wind";
+  if(h("water")||h("rain")||h("liquid")||h("swimmer"))return "water";
+  if(h("plant")||h("seed"))return "wind";
+  if(h("flyer")&&h("living"))return "wind";   /* 鳥/昆蟲等會飛的生物 */
+  if(h("paper"))return "wind";
+  if(h("cloth"))return "earth";
+  if(h("metal")||h("weapon")||h("vehicle")||h("stone")||h("glass")||h("heavy"))return "earth";
+  if(h("wood"))return "earth";               /* 木質家具/木頭歸土 */
+  if(h("living"))return "earth";             /* 陸地動物歸土 */
   if(h("food"))return "earth";
-  if(h("vehicle"))return "metal";
-  if(h("heavy"))return "earth";
+  if(h("magic"))return "light";
   if(item.cat>=0&&CAT_ELEM[item.cat])return CAT_ELEM[item.cat];
   return "earth";
 }
+var SUB_FALLBACK={fire:"wind",water:"ice",wind:"earth",earth:"thunder",
+  thunder:"water",ice:"water",light:"dark",dark:"light"};
 function subElemOf(item){
   if(item.subElem)return item.subElem;
   var main=elemOf(item), a=item.attrs||[];
   function h(x){return a.indexOf(x)>=0;}
   var cand=null;
-  if(h("fire")||h("explosive")||h("oil"))cand="fire";
-  else if(h("water")||h("rain")||h("ice")||h("liquid"))cand="water";
-  else if(h("metal")||h("electronic")||h("electric"))cand="metal";
-  else if(h("plant")||h("wood")||h("paper")||h("cloth"))cand="wood";
-  else if(h("stone")||h("heavy"))cand="earth";
-  else if(h("living"))cand="earth";
-  else if(h("food"))cand="wood";
-  if(!cand||cand===main){
-    /* 副屬性取「生主屬性者」或「主屬性所生者」，讓費用需要兩種資源 */
-    cand=GENERATES[main];
-  }
-  return cand===main?GENERATES[main]:cand;
+  if(h("plant")||h("seed"))cand="water";          /* 植物靠水成長 */
+  else if(h("fire")||h("explosive")||h("oil"))cand="fire";
+  else if(h("ice")||h("snow"))cand="ice";
+  else if(h("electric")||h("electronic")||h("magnet"))cand="thunder";
+  else if(h("water")||h("rain")||h("liquid")||h("swimmer"))cand="water";
+  else if(h("wind")||h("storm")||h("flyer"))cand="wind";
+  else if(h("vehicle"))cand="thunder";
+  else if(h("stone")||h("heavy"))cand="water";
+  else if(h("metal")||h("weapon"))cand="earth";
+  else if(h("magic"))cand=main==="dark"?"light":"dark";
+  else if(h("living"))cand="wind";
+  else if(h("food"))cand="wind";
+  if(!cand||cand===main)cand=SUB_FALLBACK[main];
+  return cand===main?"earth":cand;
 }
 /* 費用：基本物 1 顆；強物 2–3 顆混合；最強級 4–5 顆多種屬性 */
 var COST_OVERRIDE={
- "龍":{wood:2,fire:2},"炸彈":{fire:3,metal:2},"恐龍":{wood:2,earth:2},
- "火箭":{metal:2,fire:2},"油桶":{fire:2,earth:1},"油":{fire:2,water:1},
- "火":{fire:2},"水":{water:2},"風":{wood:2},"電":{metal:2},"雷":{metal:2},
- "閃電":{metal:2},"冰":{water:2},"雨":{water:2},"雪":{water:1,wood:1},
- "太陽":{fire:2,metal:1},"龍捲風":{wood:2,water:1},"槍":{metal:2,fire:1},
- "磁鐵":{metal:2},"車":{metal:2,earth:1},"機器人":{metal:2,fire:1},
- "鳳凰":{fire:2,wood:1},"獨角獸":{wood:2,water:1},"魔法杖":{wood:1,metal:1},
- "城堡":{earth:3},"飛機":{metal:2,wood:1},"船":{wood:1,water:2},
- "巫師":{wood:1,fire:1},"女巫":{wood:1,water:1},"超人":{metal:1,fire:1}
+ "龍":{wind:2,fire:2},"炸彈":{fire:3,earth:2},"恐龍":{earth:3,wind:1},
+ "火箭":{fire:2,thunder:2},"油桶":{fire:2,earth:1},"油":{fire:2,water:1},
+ "火":{fire:2},"水":{water:2},"風":{wind:2},"電":{thunder:2},"雷":{thunder:2},
+ "閃電":{thunder:2},"冰":{ice:2},"雨":{water:1,wind:1},"雪":{ice:1,wind:1},
+ "太陽":{light:2,fire:1},"月亮":{dark:2,ice:1},"龍捲風":{wind:2,thunder:1},
+ "槍":{earth:2,fire:1},"磁鐵":{thunder:2},"車":{earth:2,thunder:1},
+ "機器人":{thunder:2,earth:1},"鳳凰":{fire:2,wind:1},"獨角獸":{light:2,wind:1},
+ "魔法杖":{light:1,wind:1},"城堡":{earth:3},"飛機":{wind:2,earth:1},
+ "船":{water:2,wind:1},"巫師":{light:1,fire:1},"女巫":{dark:1,water:1},
+ "超人":{light:1,wind:1},"天使":{light:2,wind:1},"惡魔":{dark:2,fire:1},
+ "幽靈":{dark:2,wind:1},"雪人":{ice:2,earth:1},"鯊魚":{water:2,earth:1},
+ "鯨魚":{water:2,earth:1},"樹":{wind:1,water:1}
 };
 function costOf(item){
   if(item.cost)return item.cost;
@@ -2461,7 +2512,7 @@ function resRowHtml(res,light,mine){
         e.grad+'">'+e.name+'</span>'+n+'</span>';
     }).join("")+"</div>";
 }
-var RES_CAP=8, RES_START=1, RES_INTERVAL=2.5;
+var RES_CAP=6, RES_START=1, RES_INTERVAL=1.8;
 function freshRes(){return ELEMS.map(function(){return RES_START;});}
 /* 隨機補充（偏向較少的那種，避免某種永遠補不到）；雙方同一套規則 */
 function grantRes(res){
@@ -2517,12 +2568,13 @@ function defCombo(a,b,name,fx,desc){
 }
 defCombo("水","樹","開花巨樹","heal","樹吸飽水變大開花，根鬚纏繞、慢慢回復基地");
 defCombo("火","樹","燃燒巨樹","burn","整棵樹燃燒，靠近的敵人持續被燒");
-defCombo("水","火","蒸氣雲","slow","水火相剋化成蒸氣，遮蔽又減速");
-defCombo("風","火","火焰龍捲","swift","風助火勢，捲著火焰快速推進");
+defCombo("水","火","蒸氣雲","slow","水滅火化成蒸氣，遮蔽又減速");
+defCombo("風","火","火焰龍捲","burn","風助火勢擴散，火焰龍捲燃燒推進");
 defCombo("水","土","沼澤怪","slow","泥水沼澤，陷住靠近的敵人");
-defCombo("火","金","熔岩劍","burn","金屬被燒熔，攻擊帶燃燒");
-defCombo("電","水","雷電水域","chain","電流在水裡連鎖跳躍");
+defCombo("火","劍","熔岩劍","burn","劍被燒熔，攻擊帶燃燒");
+defCombo("電","水","雷電水域","chain","雷遇水感電，電流連鎖跳躍");
 defCombo("冰","水","冰封水晶","shield","水結成堅冰，防禦大增");
+defCombo("雷","水","感電水域","chain","雷遇水感電，連鎖攻擊");
 defCombo("風","水","暴雨雲","slow","風雨交加，敵人寸步難行");
 defCombo("土","樹","森林堡壘","shield","樹根與大地築成堡壘");
 defCombo("狗","骨頭","開心巨犬","grow","吃飽的狗變大隻，越戰越勇");
@@ -2534,12 +2586,16 @@ defCombo("磁鐵","劍","磁力飛劍","chain","磁力操控飛劍，連鎖攻�
 defCombo("龍","火","烈焰巨龍","burn","龍噴烈焰，燃燒一切");
 defCombo("龍","水","海龍王","chain","呼風喚雨的海龍");
 defCombo("冰","風","暴風雪","slow","冰風刺骨，凍結戰場");
-defCombo("電","金","雷電戰甲","shield","金屬導電成甲，攻守兼備");
-defCombo("土","金","鋼鐵堡壘","shield","土生金，堅不可摧");
-defCombo("木","火","篝火巨人","burn","木生火，火焰巨人誕生");
-defCombo("火","土","熔岩巨人","burn","火生土，熔岩凝成巨人");
-defCombo("金","水","清泉寶劍","swift","金生水，劍光如泉流動");
-defCombo("水","木","靈泉古樹","heal","水生木，古樹煥發生機");
+defCombo("電","劍","雷電戰甲","shield","劍導電成甲，攻守兼備");
+defCombo("石頭","劍","鋼鐵堡壘","shield","岩石與劍築成堡壘，堅不可摧");
+defCombo("風","雷","雷電龍捲","chain","風擴散雷電，連鎖攻擊");
+defCombo("太陽","月亮","湮滅爆發","blast","光與闇相撞湮滅，大爆發");
+defCombo("劍","水","清泉寶劍","swift","劍光如泉流動，快速推進");
+defCombo("天使","惡魔","光闇對決","blast","光與闇互相相剋，爆發驚人");
+defCombo("天使","太陽","聖光天使","heal","聖光普照，回復基地");
+defCombo("惡魔","火","地獄惡魔","burn","闇與火交織，地獄烈焰");
+defCombo("月亮","幽靈","月夜幽靈","swift","月夜裡飄忽的幽靈，快速推進");
+defCombo("冰","火","融化蒸氣","slow","冰被火融化成蒸氣，遮蔽又減速");
 defCombo("衣服","火","火焰斗篷","swift","衣服著火變成火焰斗篷");
 defCombo("槍","火","烈焰槍手","blast","槍被點著，連環開火");
 defCombo("種子","雨","開花幼苗","heal","種子遇雨發芽開花");
@@ -2548,9 +2604,8 @@ defCombo("機器人","電","超電機器人","chain","充飽電的機器人火�
 defCombo("船","風","乘風帆船","swift","順風航行，快如飛箭");
 defCombo("巫師","魔法杖","大魔法師","chain","法力大增，魔法連鎖");
 defCombo("石頭","火","熔岩石怪","burn","石頭燒成熔岩怪");
-defCombo("冰","火","冰火雙龍","blast","冰火不容，爆發驚人");
 defCombo("蛋糕","蠟燭","生日蛋糕怪","heal","甜甜的祝福，回復基地");
-var ELEM_ADJ={metal:"鍍金",wood:"翠綠",water:"水潤",fire:"火焰",earth:"岩石"};
+var ELEM_ADJ={fire:"火焰",water:"水潤",wind:"疾風",earth:"岩石",thunder:"雷電",ice:"冰霜",light:"聖光",dark:"暗影"};
 var FX_DESC={
  heal:"慢慢回復自己基地",burn:"靠近的敵人持續燃燒",slow:"讓靠近的敵人變慢",
  chain:"攻擊會連鎖到附近敵人",shield:"防禦大增、比較耐打",swift:"移動速度變快",
@@ -2572,9 +2627,9 @@ function combineItems(a,b){
       name="盛開的"+head.name; fx="heal";
     }else if(has2(head,"plant")&&modElem==="fire"){
       name="燃燒的"+head.name; fx="burn";
-    }else if(rel==="gen"||rel==="genBy"){
-      name="靈氣"+ELEM_ADJ[modElem]+head.name;
-      fx=elemOf(head)==="wood"?"heal":"grow";
+    }else if(reactionOf(ea,eb)){
+      var react=reactionOf(ea,eb);
+      name=react.adj+head.name; fx=react.fx;
     }else if(rel==="ctl"||rel==="ctlBy"){
       name="狂暴"+ELEM_ADJ[modElem]+head.name; fx="blast";
     }else if(rel==="same"){
@@ -2585,13 +2640,14 @@ function combineItems(a,b){
     if(has2(a,"electric")||has2(b,"electric"))fx="chain";
     if(has2(a,"ice")||has2(b,"ice"))fx=fx==="blast"?"blast":"slow";
     if(has2(a,"wind")||has2(b,"wind"))fx=fx==="burn"?"burn":"swift";
-    desc="「"+a.name+"」＋「"+b.name+"」想像組合："+(FX_DESC[fx]||"");
+    desc="「"+a.name+"」＋「"+b.name+"」想像組合："+
+      (reactionOf(ea,eb)?reactionOf(ea,eb).label+"；":"")+(FX_DESC[fx]||"");
   }
   if(fx==="blast")attrs.explosive=1;
   if(fx==="burn")attrs.fire=1;
   if(fx==="slow"&&(ea==="water"||eb==="water"))attrs.water=1;
   if(fx==="chain"&&(has2(a,"electric")||has2(b,"electric")))attrs.electric=1;
-  var bonus=(rel==="gen"||rel==="genBy")?3:rel==="same"?2:2;
+  var bonus=rel==="react"?3:rel==="same"?2:2;
   var power=Math.min(30,Math.round((vsPower(a)+vsPower(b))*0.72)+bonus);
   var cost={}, ca=costOf(a), cb=costOf(b);
   ELEMS.forEach(function(e){cost[e.id]=(ca[e.id]||0)+(cb[e.id]||0);});
@@ -2612,9 +2668,14 @@ function combineItems(a,b){
     "靈泉古樹":"land","森林堡壘":"land","海龍王":"air"};
   if(COMBO_LANE_MAIN[name])comboLane=COMBO_LANE_MAIN[name];
   var comboLaneInfo=laneInfo(comboLane,comboLanes);
+  var comboElem=ea;
+  var REACT_MAIN={"fire+wind":"fire","thunder+water":"thunder","ice+wind":"ice",
+    "dark+light":"light","earth+fire":"fire","fire+ice":"water"};
+  var reactKey=[ea,eb].sort().join("+");
+  if(REACT_MAIN[reactKey])comboElem=REACT_MAIN[reactKey];
   return {
     name:name, icon:a.icon+b.icon, cat:-2, attrs:Object.keys(attrs),
-    elem:ea, subElem:eb===ea?subElemOf(a):eb, cost:cost, combo:true,
+    elem:comboElem, subElem:eb===comboElem?subElemOf(a):eb, cost:cost, combo:true,
     parts:[a.name,b.name], fx:fx, desc:desc, power:power,
     relation:rel, lane:comboLane, lanes:comboLanes,
     laneLabel:comboLaneInfo.label, laneIcon:comboLaneInfo.icon
@@ -2638,7 +2699,7 @@ function dexRecord(combo){
   var dex=dexLoad();
   if(dex[key])return false;
   dex[key]={name:combo.name,icon:combo.icon,parts:combo.parts,
-    fx:combo.fx,desc:combo.desc,at:Date.now(),
+    fx:combo.fx,desc:combo.desc,at:Date.now(),elem:combo.elem||null,
     lane:combo.lane||null,lanes:combo.lanes||null};
   try{localStorage.setItem(DEX_KEY,JSON.stringify(dex));}catch(e){}
   return true;
@@ -2652,11 +2713,20 @@ function dexRender(){
     "還沒有發現任何組合。用語音說兩個詞試試，例如「水和樹」！";
   list.innerHTML=keys.map(function(k){
     var d=dex[k];
+    /* 舊版圖鑑遷移：沒有屬性/說明是舊系統時，用新規則重算顯示 */
+    var elem=d.elem, desc=d.desc||"";
+    var spec=(d.parts&&d.parts.length===2)?
+      COMBO_SPECIFIC[comboKey(d.parts[0],d.parts[1])]:null;
+    if(spec)desc=spec.desc;
+    if(!elem&&d.parts&&d.parts.length===2&&VOCAB[d.parts[0]]&&VOCAB[d.parts[1]])
+      elem=combineItems(VOCAB[d.parts[0]],VOCAB[d.parts[1]]).elem;
+    var el=elem&&ELEM_IDX[elem]!=null?ELEMS[ELEM_IDX[elem]]:null;
     return '<div class="dex-item"><span class="dic">'+escHtml(d.icon)+'</span><span>'+
       '<span class="dname">✨ '+escHtml(d.name)+'</span><br>'+
       '<span class="dsub">'+escHtml(d.parts.join(" ＋ "))+
+      (el?"｜"+el.icon+el.name+"屬性":"")+
       (d.lanes?"｜"+laneInfo(d.lane,d.lanes).text:"")+
-      "｜"+escHtml(d.desc||"")+"</span></span></div>";
+      "｜"+escHtml(desc)+"</span></span></div>";
   }).join("");
 }
 
@@ -2782,11 +2852,11 @@ function createVoiceBox(id,title,onFinal){
 
 /* ================= 對戰模式（雙手機 + 中央對戰板） =================
    平板主畫面是權威模擬：手機只送語音辨識文字，主畫面解析詞庫、
-   驗證五行靈力與冷卻，計算碰撞/傷害，再把血量、靈力、計時、事件廣播回手機。
+   驗證八屬性魔力與冷卻，計算碰撞/傷害，再把血量、魔力、計時、事件廣播回手機。
    QR 編碼公開網址 + ?room=房間碼，絕不用目前頁面位址。 */
 var VS_PUBLIC_URL="https://milkcoffeemilk.github.io/text-magic/";
 var VS_PEER_PREFIX="text-magic-vs-";
-var VS_AI_POOL=["火","水","風","電","冰","狗","樹","石頭","衣服","紙","車","槍","磁鐵","雨","機器人","骨頭","貓","劍","盾牌","花","雪","太陽","船","巫師","龍","恐龍","炸彈","油",
+var VS_AI_POOL=["火","水","風","電","雷","冰","狗","樹","石頭","衣服","紙","車","槍","磁鐵","雨","機器人","骨頭","貓","劍","盾牌","花","雪","雪人","太陽","月亮","船","巫師","女巫","天使","幽靈","惡魔","獨角獸","龍","恐龍","炸彈","油",
   /* 陸海空三路都要有兵：空中、海上、兩棲 */
   "小鳥","蝴蝶","蜜蜂","飛機","氣球","雲","龍捲風","鳳凰",
   "魚","鯊魚","章魚","鯨魚","海浪","帆船","快艇",
@@ -2934,8 +3004,8 @@ function vsSummonItem(team,item,quiet){
   var cost=costOf(item);
   if(VS.cd[team]>0)return {ok:false,msg:"冷卻中，等 "+VS.cd[team].toFixed(1)+" 秒再召喚。"};
   var miss=missingRes(VS.res[team],cost);
-  if(miss)return {ok:false,msg:"靈力不夠！「"+item.name+"」需要 "+costText(cost)+
-    "，還缺 "+costText(miss)+"。等靈力補充，或換便宜的組合。"};
+  if(miss)return {ok:false,msg:"魔力不夠！「"+item.name+"」需要 "+costText(cost)+
+    "，還缺 "+costText(miss)+"。等魔力補充，或換便宜的組合。"};
   payRes(VS.res[team],cost); VS.cd[team]=1.0;
   var s=sceneSize(), dir=team===0?1:-1;
   var laneInf=laneOfItem(item);
@@ -2996,13 +3066,15 @@ function vsCounterMult(att,def){
   else if(h(att,"living")&&h(def,"food")){m=1.7;why="😋 吃掉"+def.name;}
   else if(h(att,"magnet")&&h(def,"metal")){m=1.5;why="🧲 磁鐵吸住金屬";}
   if(h(def,"heavy")||h(def,"stone"))m*=0.75;
-  /* 五行相生相剋 */
+  /* 八屬性相剋：主剋 ×1.55、被主剋 ×0.65、次要剋（雷剋水）×1.25、被次要剋 ×0.85 */
   if(att.elem&&def.elem){
     var rel=elemRelation(att.elem,def.elem);
     var an=ELEMS[ELEM_IDX[att.elem]].name, dn=ELEMS[ELEM_IDX[def.elem]].name;
-    if(rel==="ctl"){m*=1.55; if(!why)why="☯️ "+an+"剋"+dn;}
-    else if(rel==="ctlBy"){m*=0.65; if(!why)why="☯️ "+dn+"剋"+an+"，打不痛";}
-    else if(rel==="gen"){m*=0.72; if(!why)why="🌱 "+an+"生"+dn+"，打不痛";}
+    var ai=ELEMS[ELEM_IDX[att.elem]].icon;
+    if(rel==="ctl"){m*=1.55; if(!why)why=ai+" "+an+"剋"+dn;}
+    else if(rel==="ctlBy"){m*=0.65; if(!why)why="🛡️ "+dn+"剋"+an+"，打不痛";}
+    else if(rel==="minor"){m*=1.25; if(!why)why=ai+" "+an+"剋"+dn+"（導電）";}
+    else if(rel==="minorBy"){m*=0.85;}
     else if(rel==="same"){m*=1.1;}
     m=Math.max(0.4,Math.min(2.6,m));
   }
@@ -3071,7 +3143,7 @@ function vsCombat(a,b){
 }
 /* AI 陸海空意識：看哪一路有敵人推進就優先補該路攔截，
    沒威脅時分散進攻敵方防守最弱的一路，不要只堆一條。
-   同樣受五行靈力限制，偶爾組合，接近龍的費用會存。 */
+   同樣受八屬性魔力限制，偶爾組合，接近龍的費用會存。 */
 function vsLaneThreat(team){
   var s=sceneSize(), threat={air:0,sea:0,land:0},
       defense={air:0,sea:0,land:0}, enemyDef={air:0,sea:0,land:0};
@@ -3137,9 +3209,24 @@ function vsAiAct(team){
       }
     }
   }
-  /* 依目標跑道 + 強度 + 隨機挑選；買得起的裡面優先能走目標路的 */
+  /* 依目標跑道 + 屬性剋制 + 強度 + 隨機挑選；優先能走目標路、又剋對手場上屬性的 */
+  var enemyElems={};
+  objects.forEach(function(o){
+    if(!o.dead&&o.team!=null&&o.team!==team&&o.elem)
+      enemyElems[o.elem]=(enemyElems[o.elem]||0)+o.power;
+  });
+  function elemScore(item){
+    var my=elemOf(item), sc=0;
+    Object.keys(enemyElems).forEach(function(ee){
+      var rel=elemRelation(my,ee);
+      if(rel==="ctl")sc+=Math.min(10,enemyElems[ee]*0.35);
+      else if(rel==="minor")sc+=Math.min(5,enemyElems[ee]*0.18);
+      else if(rel==="ctlBy")sc-=Math.min(6,enemyElems[ee]*0.22);
+    });
+    return sc;
+  }
   var scored=affordable.map(function(it){
-    return {it:it,score:laneScore(it)*14+vsPower(it)+Math.random()*6};
+    return {it:it,score:laneScore(it)*14+elemScore(it)+vsPower(it)+Math.random()*6};
   }).sort(function(x,y){return y.score-x.score;});
   var pick=scored[Math.floor(Math.random()*Math.min(3,scored.length))].it;
   vsSummonItem(team,pick);
@@ -3148,7 +3235,7 @@ function vsTick(dt){
   if(VS.phase!=="playing")return;
   VS.timeLeft-=dt;
   for(var i=0;i<2;i++)VS.cd[i]=Math.max(0,VS.cd[i]-dt);
-  /* 五行靈力定時隨機補充，雙方相同速率 */
+  /* 八屬性魔力定時隨機補充，雙方相同速率 */
   VS.resT-=dt;
   if(VS.resT<=0){
     VS.resT+=RES_INTERVAL;
@@ -3328,7 +3415,7 @@ function vsHostOnData(conn,data){
   }else if(data.t==="speech"||data.t==="summon"){
     var res=vsSpeech(myTeam,String(data.text||data.word||""));
     vsSend(myTeam,{t:"ack",ok:res.ok,msg:res.ok?
-      "✨ 已召喚「"+res.item.name+"」（靈力 -"+costText(res.cost)+"）"+
+      "✨ 已召喚「"+res.item.name+"」（魔力 -"+costText(res.cost)+"）"+
       (res.discovery?"，新發現已記入圖鑑！":""):res.msg});
   }else if(data.t==="histAction"){
     var hres=(typeof histGuestAction==="function")?
@@ -3361,7 +3448,7 @@ function vsGuestApplyState(st){
   if(resBox&&VS.res){
     resBox.innerHTML=[0,1].map(function(i){
       return '<div class="res-label">'+(i===0?"🔴 ":"🔵 ")+escHtml(st.names[i])+
-        (VS.guestTeam===i?"（你的靈力）":" 的靈力")+"</div>"+
+        (VS.guestTeam===i?"（你的魔力）":" 的魔力")+"</div>"+
         resRowHtml(VS.res[i],true,VS.guestTeam===i);
     }).join("");
   }
@@ -3503,7 +3590,7 @@ function vsInit(){
     var box=createVoiceBox("local"+t,"🎤 "+(t===0?"紅隊":"藍隊")+"語音召喚",
       function(text,b){
         var res=vsSpeech(t,text);
-        b.setStatus(res.ok?"✨ 已召喚「"+res.item.name+"」（靈力 -"+
+        b.setStatus(res.ok?"✨ 已召喚「"+res.item.name+"」（魔力 -"+
           costText(res.cost)+"）":res.msg,!res.ok);
         if(!res.ok)say("⚠️ "+res.msg);
       });
@@ -3522,7 +3609,7 @@ function vsInit(){
     });
   $("guestVoice").appendChild(guestBox.el);
   guestBox.setEnabled(false);
-  /* 單人練習語音框 + 無限靈力顯示 */
+  /* 單人練習語音框 + 無限魔力顯示 */
   var soloBox=createVoiceBox("solo","🎤 語音召喚（說兩個詞＝組合）",
     function(text,b){ soloSpeech(text,b); });
   $("soloVoice").appendChild(soloBox.el);
@@ -3591,14 +3678,14 @@ function vsInit(){
   if(demo==="vs"){
     vsStart("local");
     VS.names=["小明","小華"];
-    VS.res=[[3,1,4,2,0],[1,3,2,4,2]]; vsUpdateHud();
-    VS.res[0]=[8,8,8,8,8]; VS.res[1]=[8,8,8,8,8];
+    VS.res=[[3,1,4,2,1,0,2,1],[1,3,2,4,2,1,0,2]]; vsUpdateHud();
+    VS.res[0]=[8,8,8,8,8,8,8,8]; VS.res[1]=[8,8,8,8,8,8,8,8];
     /* 三路示範：空（龍/飛機）海（鯨魚/船）陸（狗/石頭）+ 兩棲青蛙 + 組合開花巨樹 */
     vsSummon(0,"龍",true); VS.cd[0]=0; vsSummon(0,"鯨魚",true); VS.cd[0]=0;
     vsSummon(0,"狗",true); VS.cd[0]=0; vsSpeech(0,"水和樹");
     VS.cd[1]=0; vsSummon(1,"飛機",true); VS.cd[1]=0; vsSummon(1,"船",true);
     VS.cd[1]=0; vsSummon(1,"石頭",true); VS.cd[1]=0; vsSummon(1,"青蛙",true);
-    VS.res=[[3,1,4,2,0],[1,3,2,4,2]];
+    VS.res=[[3,1,4,2,1,0,2,1],[1,3,2,4,2,1,0,2]];
     objects.forEach(function(o,i){
       var s=sceneSize();
       o.x=s.w*(o.team===0?0.20+ (i%4)*0.09:0.80-(i%4)*0.09);
@@ -3611,13 +3698,13 @@ function vsInit(){
     document.body.classList.add("guest");
     $("vsLobby").style.display="none";
     VS.guestTeam=0;
-    vsGuestApplyState({phase:"playing",hp:[82,64],res:[[3,1,4,2,0],[1,3,2,4,2]],cd:[0,0],
+    vsGuestApplyState({phase:"playing",hp:[82,64],res:[[3,1,4,2,1,0,2,1],[1,3,2,4,2,1,0,2]],cd:[0,0],
       timeLeft:83,names:["小明","小華"],winner:-1,
       log:["🔴 小明 召喚了「開花巨樹」（水＋樹）！"]});
     vsGuestLog("🔵 小華 召喚了「燃燒巨樹」（火＋樹）！");
     if(voiceBoxes.guest){
       voiceBoxes.guest.showText("「召喚水和樹」");
-      voiceBoxes.guest.setStatus("✨ 已召喚「開花巨樹」（靈力 -木×1＋水×1）");
+      voiceBoxes.guest.setStatus("✨ 已召喚「開花巨樹」（魔力 -風×1＋水×1）");
     }
   }else if(demo==="lobby"){
     vsOpenHostDemo();
@@ -3742,10 +3829,10 @@ function confirmDeleteObj(o){
   if(!perm.ok){say("⚠️ "+perm.reason);return false;}
   showConfirm("🗑️ 刪除場上物件「"+o.icon+" "+o.name+"」？"+
     (o.team!=null?"這是"+teamLabel(o.team)+"的物件，":"")+
-    "刪除不退靈力，召喚紀錄會保留並標示已倒下。",
+    "刪除不退魔力，召喚紀錄會保留並標示已倒下。",
     function(){
       removeObj(o);
-      var msg="🗑️「"+o.name+"」已被刪除（不退靈力）";
+      var msg="🗑️「"+o.name+"」已被刪除（不退魔力）";
       if(VS.phase==="playing")vsLog(msg); else say(msg);
       if(VS.mode==="host")vsBroadcast();
     });
@@ -3816,8 +3903,8 @@ function histGuestAction(team,action,hid){
       return {ok:true,msg:(o.paused?"⏸️ 已暫停「":"▶️ 已繼續「")+o.name+"」"};
     }
     removeObj(o);
-    vsLog("🗑️ "+VS.names[team]+" 刪除了自己的「"+entry.name+"」（不退靈力）");
-    return {ok:true,msg:"🗑️ 已刪除「"+entry.name+"」（不退靈力）"};
+    vsLog("🗑️ "+VS.names[team]+" 刪除了自己的「"+entry.name+"」（不退魔力）");
+    return {ok:true,msg:"🗑️ 已刪除「"+entry.name+"」（不退魔力）"};
   }
   return {ok:false,msg:"不支援的操作。"};
 }
@@ -3828,7 +3915,7 @@ function histItemHtml(e){
     e.paused?'<span class="hstate paused">⏸️ 暫停中</span>':
     '<span class="hstate">存活</span>';
   var sub=(e.lanes?laneInfo(e.lane,e.lanes).icon+laneInfo(e.lane,e.lanes).label+"・":"")+
-    (elem?elem.name+"屬性":"")+
+    (elem?elem.icon+elem.name+"屬性":"")+
     (e.parts?"・"+e.parts.join("＋"):"")+
     "・"+escHtml(e.summoner||teamLabel(e.team))+
     (e.marked?"・📌":"");
@@ -4011,7 +4098,7 @@ function openRadialForEntry(entry,x,y){
       disabled:!perm.ok,reason:perm.reason,
       fn:function(){
         if(guest){
-          showConfirm("🗑️ 刪除場上物件「"+entry.icon+" "+entry.name+"」？不退靈力，紀錄會保留。",
+          showConfirm("🗑️ 刪除場上物件「"+entry.icon+" "+entry.name+"」？不退魔力，紀錄會保留。",
             function(){guestSendHist("deleteObject",entry.hid);});
         }else if(o)confirmDeleteObj(o);
       }});
@@ -4052,12 +4139,14 @@ function showConfirm(text,onYes){
   confirmOverlay.classList.add("on");
 }
 function elemHint(elem){
-  if(!elem)return "";
-  var name=function(id){return ELEMS[ELEM_IDX[id]].name;};
-  var genBy=Object.keys(GENERATES).find(function(k){return GENERATES[k]===elem;});
-  var ctlBy=Object.keys(CONTROLS).find(function(k){return CONTROLS[k]===elem;});
-  return name(elem)+"生"+name(GENERATES[elem])+"、被"+name(genBy)+"生；"+
-    name(elem)+"剋"+name(CONTROLS[elem])+"、被"+name(ctlBy)+"剋";
+  if(!elem||ELEM_IDX[elem]==null)return "";
+  var name=function(id){return ELEMS[ELEM_IDX[id]].icon+ELEMS[ELEM_IDX[id]].name;};
+  var beats=(BEATS[elem]||[]).map(name).join("、")||"—";
+  var beatenBy=ELEMS.filter(function(e){
+    return (BEATS[e.id]||[]).indexOf(elem)>=0;})
+    .map(function(e){return name(e.id);}).join("、")||"—";
+  var weak=(WEAK_BEATS[elem]||[]).map(name).join("、");
+  return "剋 "+beats+(weak?"（次要剋 "+weak+"）":"")+"；被 "+beatenBy+" 剋";
 }
 function showDetail(entry,o){
   if(!entry&&o)entry=histEntryOfObj(o);
@@ -4089,7 +4178,7 @@ function showDetail(entry,o){
       (d.lanes.length>1?"（可攔截 "+d.lanes.map(function(l){return LANE_NAME[l];}).join("＋")+"）":
         "（只跟同跑道敵人交戰）"):"—"],
     ["組合來源",d.parts?d.parts.join(" ＋ "):"單一召喚"],
-    ["五行屬性",(d.elem?ELEMS[ELEM_IDX[d.elem]].name+"屬性":"—")+
+    ["屬性",(d.elem&&ELEM_IDX[d.elem]!=null?ELEMS[ELEM_IDX[d.elem]].icon+ELEMS[ELEM_IDX[d.elem]].name+"屬性":"—")+
       (d.elem?"（"+elemHint(d.elem)+"）":"")],
     ["強度","⚔️ "+(d.power||"—")],
     ["目前血量",'<span id="detailHp">'+hpText()+"</span>"],
@@ -4134,7 +4223,7 @@ function showDetail(entry,o){
   };
   if(b=$("dDelete"))b.onclick=function(){
     closeDetail();
-    if(guest)showConfirm("🗑️ 刪除場上物件「"+d.icon+" "+d.name+"」？不退靈力，紀錄會保留。",
+    if(guest)showConfirm("🗑️ 刪除場上物件「"+d.icon+" "+d.name+"」？不退魔力，紀錄會保留。",
       function(){guestSendHist("deleteObject",entry.hid);});
     else if(o)confirmDeleteObj(o);
   };
@@ -4149,7 +4238,8 @@ window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   start:vsStart,reset:vsResetMatch,tick:vsTick,aiAct:vsAiAct,
   damageBase:vsDamageBase,lookup:vsLookup,power:vsPower,cost:costOf,
   parse:parseSpeech,combine:combineItems,combineList:combineList,
-  elemOf:elemOf,relation:elemRelation,counter:vsCounterMult,
+  elemOf:elemOf,subElemOf:subElemOf,relation:elemRelation,counter:vsCounterMult,
+  elems:ELEMS,beats:BEATS,weakBeats:WEAK_BEATS,reactionOf:reactionOf,
   objects:function(){return objects;},vocab:VOCAB,vocabList:VOCAB_LIST,
   dexLoad:dexLoad,soloSpeech:soloSpeech,voiceBoxes:voiceBoxes,
   feedVoice:function(id,text){if(voiceBoxes[id])voiceBoxes[id].feed(text);},
