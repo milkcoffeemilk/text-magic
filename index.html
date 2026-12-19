@@ -12,12 +12,14 @@
 :root{
   --bg:#eef4ff; --panel:#ffffff; --ink:#1d2740; --muted:#68738f; --line:#dbe4f5;
   --accent:#6c4cf1; --accent2:#ff7a45; --chip:#f1f4fd; --chip-on:#6c4cf1;
-  --sky1:#aee3ff; --sky2:#e8f7ff; --ground:#7ed491; --ground2:#57b96e;
+  --sky1:#aee3ff; --sky2:#e8f7ff; --sea1:#4db8e8; --sea2:#1d7fc4;
+  --ground:#7ed491; --ground2:#57b96e;
   --shadow:0 10px 30px rgba(40,60,120,.14);
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#12172a; --panel:#1c2340; --ink:#eef1ff; --muted:#a5aed0; --line:#313c63;
-    --chip:#262f52; --sky1:#2b3f74; --sky2:#46609c; --ground:#3f7d55; --ground2:#2f6243;
+    --chip:#262f52; --sky1:#2b3f74; --sky2:#46609c; --sea1:#1d5f8f; --sea2:#123f66;
+    --ground:#3f7d55; --ground2:#2f6243;
     --shadow:0 10px 30px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -33,10 +35,32 @@ button,input{font-size:16px}
   .panel{width:400px;flex:none}
 }
 /* ---------- scene ---------- */
-.stage-wrap{display:flex;flex-direction:column;gap:8px}
+.stage-wrap{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
 #scene{position:relative;height:52dvh;min-height:340px;border-radius:22px;overflow:hidden;
-  background:linear-gradient(180deg,var(--sky1),var(--sky2) 68%,var(--ground) 68.2%,var(--ground2));
+  /* 陸海空三跑道：上空（0–34%）／中海（34–66%）／下陸（66–100%） */
+  background:linear-gradient(180deg,var(--sky1),var(--sky2) 34%,
+    var(--sea1) 34.2%,var(--sea2) 66%,var(--ground) 66.2%,var(--ground2));
   box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
+.lane-band{position:absolute;left:0;right:0;z-index:0;pointer-events:none}
+.lane-band.sea{top:34%;height:32%;
+  background:
+    radial-gradient(circle at 18px -6px,transparent 15px,rgba(255,255,255,.4) 16px,transparent 18px),
+    radial-gradient(circle at 58px -6px,transparent 15px,rgba(255,255,255,.3) 16px,transparent 18px);
+  background-size:80px 26px;background-repeat:repeat-x;
+  border-top:3px solid rgba(255,255,255,.75);border-bottom:4px solid rgba(255,244,190,.85)}
+.lane-band.land{top:66%;height:34%;
+  background:
+    radial-gradient(circle at 24px 18px,rgba(20,90,40,.18) 5px,transparent 6px),
+    radial-gradient(circle at 74px 42px,rgba(20,90,40,.14) 4px,transparent 5px);
+  background-size:110px 64px}
+.lane-tag{position:absolute;left:8px;z-index:1;pointer-events:none;
+  padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:900;color:#fff;
+  background:rgba(20,26,48,.45);text-shadow:0 1px 3px rgba(0,0,0,.5);letter-spacing:1px}
+.lane-tag.air{top:8px}.lane-tag.sea{top:calc(34% + 8px)}.lane-tag.land{top:calc(66% + 8px)}
+body.vs-playing .lane-tag{left:84px}
+body.vs-playing .lane-tag.air{top:112px}
+@media(max-width:700px){body.vs-playing .lane-tag{left:64px}body.vs-playing .lane-tag.air{top:104px}
+  .lane-tag{font-size:11.5px;padding:1px 8px;left:5px}}
 @media(min-width:960px){#scene{height:calc(100dvh - 170px);min-height:480px}}
 #scene.shake{animation:shake .45s}
 @keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-5px,-2px)}80%{transform:translate(4px,3px)}}
@@ -225,14 +249,25 @@ body.vs-playing #msg{top:106px}
 #vsTimer{flex:none;min-width:74px;text-align:center;background:rgba(20,26,48,.85);color:#fff;
   font-weight:900;font-size:24px;border-radius:16px;padding:5px 10px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 #vsTimer.low{color:#ff8a7a;animation:pop .5s infinite alternate}
-.base{position:absolute;bottom:4%;z-index:3;width:86px;text-align:center;pointer-events:none;
-  display:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+/* 基地跨三條跑道：直條 + 空/海/陸三個入口，守方要顧三路 */
+.base{position:absolute;top:13%;bottom:2%;z-index:1;width:74px;text-align:center;pointer-events:none;
+  display:none;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 45%,rgba(0,0,0,.08));
+  border:2.5px dashed rgba(255,255,255,.65)}
 body.vs-playing .base{display:block}
-.base.left{left:2px}.base.right{right:2px}
-.base .tower{font-size:58px;line-height:1}
-.base .wizard{font-size:40px;line-height:1;margin-top:-16px}
-.base .base-tag{display:inline-block;margin-top:2px;padding:1px 10px;border-radius:999px;color:#fff;
-  font-weight:900;font-size:12.5px}
+.base.left{left:2px;border-color:rgba(232,67,63,.75)}
+.base.right{right:2px;border-color:rgba(36,112,201,.75)}
+.base .gate{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:21px;line-height:1;
+  width:38px;height:38px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(255,255,255,.82);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.base .gate.air{top:12%}.base .gate.sea{top:44%}.base .gate.land{top:76%}
+.base .tower{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+  font-size:44px;line-height:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.base .wizard{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);
+  font-size:30px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.base .base-tag{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  display:inline-block;padding:1px 9px;border-radius:999px;color:#fff;white-space:nowrap;
+  font-weight:900;font-size:12px}
 .base.left .base-tag{background:var(--team0)} .base.right .base-tag{background:var(--team1)}
 .base.hit{animation:baseHit .45s}
 @keyframes baseHit{25%{transform:translateX(-6px) rotate(-4deg)}55%{transform:translateX(6px) rotate(3deg)}}
@@ -255,7 +290,8 @@ body.vs-playing .panel{display:none}
 body.vs-playing #scene{height:calc(100dvh - 150px);min-height:430px}
 @media(max-width:700px){
   body.vs-playing #scene{height:calc(100dvh - 190px);min-height:380px}
-  .base{width:62px}.base .tower{font-size:42px}.base .wizard{font-size:30px}
+  .base{width:56px}.base .tower{font-size:34px;bottom:26px}.base .wizard{font-size:24px;bottom:44px}
+  .base .gate{width:31px;height:31px;font-size:17px}.base .base-tag{font-size:10.5px;padding:1px 6px}
   #vsTimer{font-size:19px;min-width:60px}.hp-name{font-size:13px}
 }
 /* 同裝置雙人輸入列 */
@@ -388,7 +424,7 @@ body.vs-local #scene{height:calc(100dvh - 430px);min-height:330px}
 
 /* ================= 召喚紀錄 + 長按環狀選單 ================= */
 #histStrip{display:none;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);
-  padding:8px 10px}
+  padding:8px 10px;min-width:0;max-width:100%}
 body.vs-playing #histStrip{display:block}
 body.vs-playing #scene{height:calc(100dvh - 228px)}
 body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
@@ -400,7 +436,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
 .hist-head .sp{flex:1}
 .hist-clear{min-height:32px;padding:3px 12px;border-radius:999px;background:var(--chip);
   font-weight:900;font-size:12.5px;border:1.5px solid var(--line)}
-.hist-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.hist-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;min-width:0;max-width:100%}
 .hist-list.vertical{flex-direction:column;overflow-x:visible;overflow-y:auto;max-height:300px}
 .hist-empty{color:var(--muted);font-weight:800;font-size:13px;padding:8px 2px}
 .hist-item{position:relative;flex:none;display:flex;align-items:center;gap:8px;text-align:left;
@@ -502,6 +538,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
       <li>召喚花<b>五行靈力（金木水火土）</b>，靈力定時隨機補充；越強越貴、最強的要存多種靈力，不能一直召喚最強的。</li>
       <li><b>說兩個詞＝組合召喚</b>成新創造物，相生變強、相剋爆發，組合結果自己想像，發現的組合會記進<b>圖鑑</b>。</li>
       <li>五行相剋：<b>木剋土、土剋水、水剋火、火剋金、金剋木</b>，用對屬性打得更痛。</li>
+      <li>戰場分<b>陸海空三條跑道</b>：鳥和飛機在空中飛、魚和船在海上游、狗和樹在陸地跑，不同跑道互不干擾；青蛙、烏龜等兩棲可以攔截兩路，三路都要守！</li>
     </ul>
   </div>
 </section>
@@ -541,6 +578,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
     <ul class="vs-rules">
       <li><b>想像組合</b>：一句話說兩個詞，會組合成一個新創造物。相生會成長強化，相剋會不穩定爆發或中和成新東西。例如水＋樹＝開花巨樹。其他組合……自己想像，說說看就知道！發現的組合會記進上方「📖 圖鑑」。</li>
       <li><b>對戰</b>：平板開房間、兩支手機掃 QR 加入；創造物往對方基地推進，碰在一起自動複合（火燒衣服、狗吃骨頭…），衝進基地扣血，血量 100、一局 2 分鐘。</li>
+      <li><b>陸海空三跑道</b>：✈️ 空中（鳥、飛機、雲、龍）、🌊 海上（魚、船、海浪）、🌱 陸地（狗、樹、石頭）各走各的，不同跑道擦身而過不打架；青蛙、烏龜、企鵝等兩棲能攔截海＋陸兩路，爆炸等範圍效果會波及相鄰跑道（傷害減半）。三路都能衝進基地，守方要顧好三路！</li>
       <li><b>單人練習</b>：靈力無限，自由用語音試各種想像組合，圖鑑照樣記錄。</li>
       <li><b>召喚紀錄＋長按調整</b>：召喚過的東西會即時出現在「召喚紀錄」，點一下定位場上物件；<b>長按</b>場上物件或紀錄，會跳出環狀選單看詳細、暫停/繼續、標記追蹤或刪除（對戰中只能刪自己隊伍的物件，不退靈力）。</li>
       <li><b>隱私</b>：遊戲本身不錄音、不上傳；語音辨識由你的瀏覽器服務處理。</li>
@@ -565,6 +603,10 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
 <div class="layout" id="gameLayout">
   <div class="stage-wrap">
     <div id="scene" aria-label="魔法場景">
+      <div class="lane-band sea"></div><div class="lane-band land"></div>
+      <div class="lane-tag air">✈️ 空</div>
+      <div class="lane-tag sea">🌊 海</div>
+      <div class="lane-tag land">🌱 陸</div>
       <div class="sun">☀️</div>
       <div id="rainbowArc"></div>
       <div id="flash"></div>
@@ -711,6 +753,89 @@ function lookupWord(w){
   return {name:w,icon:w.charAt(0),cat:-1,attrs:inferAttrs(w),guessed:true,letter:true};
 }
 
+/* ================= 陸海空跑道分類 =================
+   每個詞歸一條主跑道（air 空／sea 海／land 陸），兩棲/跨界可攔截多條。
+   明確名單優先，其次用既有屬性標籤（flyer/swimmer）推導，其餘預設陸地。
+   注意：水屬性不等於海上（雨在空中、冰浮在海面、火在陸地）。 */
+var LANE_NAME={air:"空中",sea:"海上",land:"陸地"};
+var LANE_ICON={air:"✈️",sea:"🌊",land:"🌱"};
+var LANE_ORDER={air:0,sea:1,land:2};
+var LANE_OVERRIDE={};
+function defLane(names,spec){
+  names.split(" ").forEach(function(n){if(n)LANE_OVERRIDE[n]=spec;});
+}
+/* 空中：鳥蟲、飛行器、天氣、天體、會飛的幻想生物 */
+defLane("小鳥 貓頭鷹 蝙蝠 蝴蝶 蜜蜂 瓢蟲 蒼蠅 蚊子 飛機 直升機 火箭 熱氣球 飛碟 纜車 "+
+  "氣球 風箏 雲 雨 雪 閃電 雷 電 風 龍捲風 霧 彩虹 太陽 月亮 星星 彗星 土星 地球 衛星 "+
+  "天使 精靈 鳳凰 飛毯 葉子 落葉 太空人","air");
+/* 海上：水生生物、船隻、海面現象（冰浮在海面） */
+defLane("魚 鯊魚 章魚 海豚 鯨魚 龍蝦 海怪 美人魚 船 帆船 快艇 救生圈 錨 海浪 水 冰 "+
+  "衝浪板","sea");
+/* 海陸兩棲：主跑道在海（岸邊行進），可攔截海＋陸 */
+defLane("螃蟹 河馬 水獺 企鵝 鴨子 鵝 海盜 島 泳衣 比基尼","sea+land");
+/* 海陸兩棲：主跑道在陸（岸邊行進），可攔截海＋陸 */
+defLane("青蛙 烏龜 蛇 燈塔 港口","land+sea");
+/* 空陸跨界：主跑道在空（低空飛行），可攔截空＋陸 */
+defLane("龍 超人 惡魔 幽靈 吸血鬼 女巫 飛行員","air+land");
+/* 明確陸地（避免被 flyer 標籤誤判上天） */
+defLane("巫師 雞 火 油 油桶 雪人 浴缸 傘 扇子 釣竿 釣魚竿 望遠鏡 滑雪板 方向盤 輪胎 雪橇 "+
+  "恐龍 蝴蝶結 麥克風 電風扇 薩克斯風 手風琴 羽毛球 章魚燒 雲霄飛車","land");
+function laneInfo(lane,lanes){
+  var ls=(lanes||[lane]).slice();
+  ls.sort(function(a,b){return LANE_ORDER[a]-LANE_ORDER[b];});
+  var label=ls.length===3?"三路全通":
+    ls.length===2?LANE_NAME[ls[0]].charAt(0)+LANE_NAME[ls[1]].charAt(0)+"兩棲":
+    LANE_NAME[lane];
+  var icon=ls.map(function(l){return LANE_ICON[l];}).join("");
+  return {lane:lane,lanes:ls,label:label,icon:icon,
+    text:icon+" "+label+"跑道"};
+}
+function laneOfItem(item){
+  if(!item)return laneInfo("land");
+  if(item.lane&&item.lanes)return laneInfo(item.lane,item.lanes);
+  var spec=LANE_OVERRIDE[item.name];
+  if(spec){
+    var parts=spec.split("+");
+    return laneInfo(parts[0],parts);
+  }
+  var a=item.attrs||[];
+  function h(x){return a.indexOf(x)>=0;}
+  if(h("swimmer"))return laneInfo("sea");
+  if(h("flyer")&&!h("living"))return laneInfo("air");
+  if(h("flyer")&&h("magic"))return laneInfo("air");
+  return laneInfo("land");
+}
+/* 兩物件能否互相攔截（跑道有交集）；相鄰跑道（空-海、海-陸）範圍效果打折 */
+function lanesIntersect(a,b){
+  if(!a||!b||!a.lanes||!b.lanes)return true;
+  return a.lanes.some(function(l){return b.lanes.indexOf(l)>=0;});
+}
+function lanesAdjacent(a,b){
+  if(!a||!b||!a.lanes||!b.lanes)return false;
+  if(lanesIntersect(a,b))return false;
+  return a.lanes.some(function(l){
+    return b.lanes.some(function(m){
+      return Math.abs(LANE_ORDER[l]-LANE_ORDER[m])===1;});
+  });
+}
+/* 範圍效果跨跑道係數：同路 1、相鄰 0.5、空陸不相鄰 0；單人（無隊伍）不受限 */
+function laneRangeFactor(src,target){
+  if(!src||!target||src.team==null||target.team==null)return 1;
+  if(lanesIntersect(src,target))return 1;
+  if(lanesAdjacent(src,target))return 0.5;
+  return 0;
+}
+/* 跑道中心高度（場景高度比例）：兩棲在兩路交界附近行進 */
+function laneHomeFrac(info){
+  if(!info)return 0.81;
+  var key=info.lanes.join("+");
+  if(info.lanes.length===3)return 0.42;
+  if(key==="air+sea")return info.lane==="sea"?0.44:0.33;
+  if(key==="sea+land")return info.lane==="sea"?0.60:0.70;
+  if(key==="air+land")return 0.30;
+  return info.lane==="air"?0.21:info.lane==="sea"?0.50:0.81;
+}
+
 /* ================= 魔法 ================= */
 var SPELLS=[
  ["火","🔥","#e63b1e"],["風","💨","#2ea6c9"],["水","💧","#2470e0"],["電","⚡","#e8a812"],
@@ -818,9 +943,12 @@ function summon(item,x,y,quiet){
   iconEl.textContent=item.icon;
   if(item.combo)el.classList.add("combo");
   var elemId=(typeof ELEM_OVERRIDE!=="undefined")?elemOf(item):null;
+  var laneInf=laneOfItem(item);
   labelEl.innerHTML=(elemId?'<span class="elem-dot" style="background:'+
     ELEMS[ELEM_IDX[elemId]].color+'"></span>':"")+
+    '<span class="lane-ic" title="'+laneInf.text+'">'+laneInf.icon+'</span>'+
     String(item.name).replace(/[<>&"]/g,"");
+  el.title=item.name+"・"+laneInf.text;
   if(item.letter){iconEl.style.fontWeight="900";iconEl.style.color="#6c4cf1";
     iconEl.style.textShadow="0 2px 0 #fff,0 0 14px rgba(155,92,246,.55)";}
   scene.appendChild(el);
@@ -831,6 +959,8 @@ function summon(item,x,y,quiet){
     burn:0,burnMax:0,frozen:0,wet:0,fly:0,sleep:0,glow:0,gold:false,invis:false,
     bouncy:false,cooked:false,ash:false,dead:false,dragging:false,hue:0,fxT:0,
     fullUntil:0,wanderT:1.5+Math.random()*3,dir:Math.random()<0.5?-1:1,flag:{},team:null,power:0,objHp:0,maxObjHp:0,laneY:null,
+    lane:laneInf.lane,lanes:laneInf.lanes.slice(),laneLabel:laneInf.label,laneIcon:laneInf.icon,
+    laneJitter:(Math.random()-0.5)*0.05,
     elem:elemId,comboFx:item.fx||null,parts:item.parts||null,comboDesc:item.desc||"",fxT2:0,paused:false,pauseUntil:0,marked:false,histId:0,summoner:"",summonedAt:Date.now()};
   if(has(o,"fire")){o.scale=1.05;}
   if(has(o,"heavy"))o.scale=1.25;
@@ -858,6 +988,7 @@ function select(o){
   if(o){
     o.el.classList.add("sel");
     var tags=o.attrs.map(function(a){return '<span class="attr">'+(ATTR_NAME[a]||a)+'</span>';}).join("");
+    if(o.lanes)tags='<span class="attr">'+laneInfo(o.lane,o.lanes).text+'</span>'+tags;
     if(o.elem)tags='<span class="attr">'+ELEMS[ELEM_IDX[o.elem]].name+'屬性</span>'+tags;
     if(o.comboDesc)tags+='<div style="font-size:12.5px;color:var(--muted)">'+
       String(o.comboDesc).replace(/[<>&"]/g,"")+"</div>";
@@ -895,7 +1026,7 @@ function ignite(o,big){
   spawnParticles(o.x,o.y,["🔥","✨"],big?16:9,220,260);
   tone(180,0.4,"sawtooth",0.05,90);
 }
-function explodeAt(x,y,radius,sourceName){
+function explodeAt(x,y,radius,sourceName,sourceObj){
   var s=sceneSize(), flash=document.getElementById("flash");
   flash.style.setProperty("--fx",(x/s.w*100)+"%");
   flash.style.setProperty("--fy",(y/s.h*100)+"%");
@@ -908,14 +1039,17 @@ function explodeAt(x,y,radius,sourceName){
   objects.slice().forEach(function(o){
     var dx=o.x-x, dy=o.y-y, d=Math.max(30,Math.hypot(dx,dy));
     if(d<radius){
-      var f=(1-d/radius)*950/(has(o,"heavy")?2.4:1);
-      o.vx+=dx/d*f; o.vy+=dy/d*f-260; o.va+=(Math.random()-0.5)*720; o.sleep=0;
-      if((has(o,"explosive")||has(o,"oil"))&&d>40){
-        (function(q){setTimeout(function(){if(!q.dead){explodeAt(q.x,q.y,320,q.name);
+      /* 對戰爆炸波及相鄰跑道打折、空陸不相鄰不受影響 */
+      var lf=sourceObj?laneRangeFactor(sourceObj,o):1;
+      if(lf<=0)return;
+      var f=(1-d/radius)*950*lf/(has(o,"heavy")?2.4:1);
+      o.vx+=dx/d*f; o.vy+=dy/d*f-260*lf; o.va+=(Math.random()-0.5)*720*lf; o.sleep=0;
+      if((has(o,"explosive")||has(o,"oil"))&&d>40&&lf>=1){
+        (function(q){setTimeout(function(){if(!q.dead){explodeAt(q.x,q.y,320,q.name,q);
           removeObj(q,true);}},260);})(o);
       }
-      else if(has(o,"flam")&&Math.random()<0.55)ignite(o);
-      if(has(o,"fragile")&&d<radius*0.55&&Math.random()<0.7)breakObj(o);
+      else if(has(o,"flam")&&Math.random()<0.55*lf)ignite(o);
+      if(has(o,"fragile")&&d<radius*0.55&&Math.random()<0.7*lf)breakObj(o);
     }
   });
   completeTask("explode");
@@ -931,7 +1065,8 @@ function shoot(o){
   o.vx-=dir*160; o.angle=-dir*8;
   spawnParticles(o.x+dir*36,o.y-8,["💥","✨"],6,160,120);
   var b=document.createElement("div"); b.className="bullet"; scene.appendChild(b);
-  bullets.push({el:b,x:o.x+dir*40,y:o.y-8,vx:dir*980,from:o});
+  bullets.push({el:b,x:o.x+dir*40,y:o.y-8,vx:dir*980,from:o,
+    lane:o.lane,lanes:o.lanes?o.lanes.slice():null});
   noiseBurst(0.16,0.3); tone(1400,0.1,"square",0.06,300);
   say("🔫 砰！「"+o.name+"」開火了，子彈飛出去！");
   completeTask("shoot");
@@ -952,6 +1087,7 @@ function shock(o,chain){
   if(!chain){
     objects.forEach(function(q){
       if(q!==o&&Math.hypot(q.x-o.x,q.y-o.y)<190&&
+        laneRangeFactor(o,q)>0&&
         (has(q,"metal")||has(q,"electronic")||q.wet>0)){
         setTimeout(function(){if(!q.dead)shock(q,true);},160);
       }
@@ -974,7 +1110,7 @@ function applySpell(spell,target){
   var s=sceneSize();
   switch(spell){
   case "爆炸":
-    explodeAt(target?target.x:s.w/2,target?target.y:s.h*0.55,300,target?target.name:null);
+    explodeAt(target?target.x:s.w/2,target?target.y:s.h*0.55,300,target?target.name:null,target);
     if(target&&(has(target,"explosive")||target.name==="炸彈"))removeObj(target,true);
     return;
   case "雨": case "雪": {
@@ -1021,7 +1157,7 @@ function applySpell(spell,target){
     case "火":
       if(o.name==="槍"||(has(o,"weapon")&&/槍|砲|炮/.test(o.name)))shoot(o);
       else if(has(o,"explosive")||o.name==="炸彈"||o.name==="油桶"){
-        explodeAt(o.x,o.y,320,o.name);removeObj(o,true);}
+        explodeAt(o.x,o.y,320,o.name,o);removeObj(o,true);}
       else if(has(o,"fire")){o.scale=Math.min(2.6,o.scale*1.45);
         spawnParticles(o.x,o.y,["🔥","🔥","✨"],14,240,300);
         msgs.push("🔥 火上加火，火焰變得更大更旺！");}
@@ -1326,7 +1462,7 @@ function react(a,b,dist){
   p=pick(a,b,function(o){return has(o,"explosive")||has(o,"oil");},
     function(o){return isFire(o)||isBurning(o);});
   if(p&&dist<=115){
-    if(gate(a,b,"boom",2)){explodeAt(p[0].x,p[0].y,330,p[0].name);
+    if(gate(a,b,"boom",2)){explodeAt(p[0].x,p[0].y,330,p[0].name,p[0]);
       floatText(p[0].x,p[0].y,"💥 大爆炸！");removeObj(p[0],true);}
     return;
   }
@@ -1884,6 +2020,10 @@ function checkProximity(now){
       if(a.dead||b.dead)continue;
       var dist=Math.hypot(a.x-b.x,a.y-b.y);
       var vsPair=a.team!=null&&b.team!=null&&a.team!==b.team;
+      var bothVs=a.team!=null&&b.team!=null;
+      /* 陸海空互不干擾：對戰物件不同跑道擦身而過不碰撞、不觸發複合效果。
+         兩棲/跨界（跑道有交集）才攔截；相鄰跑道的範圍效果由光環/爆炸/連鎖打折處理。 */
+      if(bothVs&&!lanesIntersect(a,b))continue;
       /* 對戰接觸半徑比單人小一點：雙方看得見彼此接近、來得及反應再開打 */
       var touch=vsPair?30*a.scale+30*b.scale+8:36*a.scale+36*b.scale+16, maxD=touch;
       if(has(a,"storm")||has(b,"storm"))maxD=Math.max(maxD,vsPair?170:220);
@@ -1893,7 +2033,11 @@ function checkProximity(now){
       if(has(a,"sun")||has(b,"sun"))maxD=Math.max(maxD,vsPair?140:180);
       if(has(a,"electric")||has(b,"electric"))maxD=Math.max(maxD,vsPair?110:135);
       if(has(a,"fire")||has(b,"fire"))maxD=Math.max(maxD,vsPair?88:112);
-      if(dist<=maxD){react(a,b,dist); if(window.__vs)vsCombat(a,b);}
+      /* 兩棲攔截另一路時會俯衝/上岸迎擊：以水平距離判定接觸，垂直距離打折 */
+      var effDist=dist;
+      if(vsPair&&(a.lanes.length>1||b.lanes.length>1))
+        effDist=Math.abs(a.x-b.x)+Math.abs(a.y-b.y)*0.35;
+      if(effDist<=maxD){react(a,b,effDist); if(window.__vs)vsCombat(a,b);}
     }
   }
 }
@@ -1908,6 +2052,16 @@ function loop(now){
     if(o.dead)return;
     if(o.paused&&o.pauseUntil&&Date.now()>o.pauseUntil&&typeof setObjPaused==="function")setObjPaused(o,false,true);
     if(!o.dragging&&!o.paused){
+      if(o.team!=null){
+        /* 對戰物件沿自己的跑道推進（vsTick 決定速度與 laneY）：
+           不受重力/漫遊干擾，兩棲攔截另一路時 laneY 會移向敵人（俯衝/上岸） */
+        if(o.fly>0)o.fly-=dt;
+        var laneTarget=(o.laneY!=null?o.laneY:s.h*laneHomeFrac(laneInfo(o.lane,o.lanes)));
+        o.vy+=(laneTarget-o.y)*dt*(o.lanes&&o.lanes.length>1?5.2:3.4);
+        o.vy*=Math.pow(0.02,dt);
+        o.vx+=Math.sin(now/900+o.id*1.3)*14*dt;
+        o.angle*=Math.pow(0.05,dt);
+      }else{
       var floating=has(o,"flyer")&&!o.ash&&o.frozen<=0&&o.sleep<=0;
       var hover=isHover(o)&&!o.ash;
       if(o.fly>0){o.fly-=dt;o.vy-=GRAV*dt*1.55;o.vy*=0.94;
@@ -1946,18 +2100,22 @@ function loop(now){
           if(o.x<56)o.dir=1; if(o.x>s.w-56)o.dir=-1;
         }
       }
+      }
       if(o.sleep>0){o.sleep-=dt;o.vx*=0.9;if(Math.random()<dt*0.7)setFx(o,"💤",1.4);}
       o.x+=o.vx*dt; o.y+=o.vy*dt; o.angle+=o.va*dt;
       o.va*=Math.pow(0.4,dt);
       var r=30*o.scale;
       if(o.y>gy-r*0.4){
         o.y=gy-r*0.4;
-        if(o.bouncy&&Math.abs(o.vy)>160){o.vy=-Math.abs(o.vy)*0.72;tone(240,0.12,"sine",0.06,420);}
-        else if(Math.abs(o.vy)>420&&has(o,"fragile")&&Math.random()<0.5){breakObj(o);return;}
-        else o.vy=0;
-        o.vx*=Math.pow(has(o,"living")?0.55:0.12,dt);
-        if(Math.abs(o.vx)<4&&!has(o,"living"))o.vx=0;
-        o.angle*=Math.pow(0.05,dt);
+        if(o.team!=null){ if(o.vy>0)o.vy=0; }
+        else{
+          if(o.bouncy&&Math.abs(o.vy)>160){o.vy=-Math.abs(o.vy)*0.72;tone(240,0.12,"sine",0.06,420);}
+          else if(Math.abs(o.vy)>420&&has(o,"fragile")&&Math.random()<0.5){breakObj(o);return;}
+          else o.vy=0;
+          o.vx*=Math.pow(has(o,"living")?0.55:0.12,dt);
+          if(Math.abs(o.vx)<4&&!has(o,"living"))o.vx=0;
+          o.angle*=Math.pow(0.05,dt);
+        }
       }
       if(o.y<r){o.y=r;o.vy=Math.abs(o.vy)*0.4;}
       if(o.x<r*0.7){o.x=r*0.7;o.vx=Math.abs(o.vx)*0.72;if(has(o,"storm"))o.dir=1;}
@@ -1994,7 +2152,8 @@ function loop(now){
       objects.forEach(function(q){
         if(q===o||q.dead||q.dragging||!has(q,"metal")||has(q,"magnet"))return;
         var dx=o.x-q.x,dy=o.y-q.y,d=Math.hypot(dx,dy);
-        if(d>36&&d<245){var f=(220+(1-d/245)*2100)*dt/(has(q,"heavy")?2.2:1);
+        var lf=laneRangeFactor(o,q);
+        if(lf>0&&d>36&&d<245){var f=(220+(1-d/245)*2100)*dt*lf/(has(q,"heavy")?2.2:1);
           q.vx+=dx/d*f;q.vy+=dy/d*f;}
       });
     }
@@ -2002,8 +2161,9 @@ function loop(now){
       objects.forEach(function(q){
         if(q===o||q.dead||q.dragging||has(q,"storm"))return;
         var dx=o.x-q.x,dy=o.y-q.y,d=Math.hypot(dx,dy);
-        if(d>30&&d<220){var f=(1-d/220)*(has(q,"heavy")?500:1250)*dt;
-          q.vx+=dx/d*f;q.vy+=dy/d*f-320*dt;q.va+=260*dt;}
+        var lf=laneRangeFactor(o,q);
+        if(lf>0&&d>30&&d<220){var f=(1-d/220)*(has(q,"heavy")?500:1250)*dt*lf;
+          q.vx+=dx/d*f;q.vy+=dy/d*f-320*dt*lf;q.va+=260*dt*lf;}
       });
       if(Math.random()<dt*9)spawnParticles(o.x+(Math.random()-0.5)*70,o.y+26,["💨","🍃"],1,150,190);
     }
@@ -2011,8 +2171,9 @@ function loop(now){
       objects.forEach(function(q){
         if(q===o||q.dead||q.dragging||has(q,"wind"))return;
         var d=Math.hypot(q.x-o.x,q.y-o.y);
-        if(d<175&&(has(q,"light")||has(q,"cloth")||has(q,"paper"))&&!has(q,"heavy")){
-          q.vx+=(q.x<o.x?-1:1)*300*dt;q.vy-=150*dt;
+        var lf=laneRangeFactor(o,q);
+        if(lf>0&&d<175&&(has(q,"light")||has(q,"cloth")||has(q,"paper"))&&!has(q,"heavy")){
+          q.vx+=(q.x<o.x?-1:1)*300*dt*lf;q.vy-=150*dt*lf;
         }
       });
       if(Math.random()<dt*5)spawnParticles(o.x,o.y,["💨"],1,230,60);
@@ -2037,6 +2198,7 @@ function loop(now){
     b.x+=b.vx*dt;
     b.el.style.transform="translate("+b.x+"px,"+b.y+"px)";
     var hit=objects.find(function(o){return o!==b.from&&!o.dead&&!(b.from.team!=null&&o.team===b.from.team)&&
+      (b.from.team==null||lanesIntersect(b,o))&&
       Math.hypot(o.x-b.x,o.y-b.y)<34*o.scale+8;});
     if(hit){
       spawnParticles(hit.x,hit.y,["💥","✨"],9,240,200);
@@ -2138,7 +2300,9 @@ function soloSpeech(text,box){
   }
   var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
   var sc=sceneSize();
-  var o=summon(item,sc.w*(0.3+Math.random()*0.4),sc.h*0.4);
+  /* 單人練習落點依跑道（空中/海面/陸地），之後仍可自由拖曳創作 */
+  var o=summon(item,sc.w*(0.3+Math.random()*0.4),
+    sc.h*laneHomeFrac(laneOfItem(item)));
   o.power=vsPower(item); o.summoner="你（單人練習）";
   if(typeof histAdd==="function")histAdd(o,item,null,"你（單人練習）");
   select(o);
@@ -2173,7 +2337,8 @@ document.getElementById("soundBtn").onclick=function(){
   }
   var s=sceneSize();
   ["衣服","火","狗","骨頭"].forEach(function(name,i){
-    var o=summon(VOCAB[name],s.w*(0.14+i*0.24),s.h*(name==="火"?0.26:0.55),true);
+    var o=summon(VOCAB[name],s.w*(0.14+i*0.24),
+      s.h*laneHomeFrac(laneOfItem(VOCAB[name])),true);
     o.vy=0; o.wanderT=6+i*2;
   });
   say("👋 把「火」拖到「衣服」旁邊，或把「骨頭」拖給「狗」試試！");
@@ -2435,11 +2600,24 @@ function combineItems(a,b){
   ELEMS.forEach(function(e){if(cost[e.id]&&(!maxId||cost[e.id]>cost[maxId]))maxId=e.id;});
   if(maxId&&cost[maxId]>1)cost[maxId]--;
   ELEMS.forEach(function(e){if(!cost[e.id])delete cost[e.id];});
+  /* 組合跑道由成分決定：同路→該路；空+陸→低空飛行可攔兩路（樹+鳥=會飛的樹）；
+     海+陸→岸邊兩棲；空+海→風暴型可攔空+海。特定組合再微調主跑道。 */
+  var la=laneOfItem(a), lb=laneOfItem(b);
+  var laneSet={};
+  la.lanes.concat(lb.lanes).forEach(function(l){laneSet[l]=1;});
+  var comboLanes=Object.keys(laneSet).sort(function(x,y){return LANE_ORDER[x]-LANE_ORDER[y];});
+  var comboLane=la.lane===lb.lane?la.lane:
+    comboLanes.indexOf("air")>=0?"air":"sea";
+  var COMBO_LANE_MAIN={"乘風帆船":"sea","蒸氣雲":"air","開花巨樹":"land",
+    "靈泉古樹":"land","森林堡壘":"land","海龍王":"air"};
+  if(COMBO_LANE_MAIN[name])comboLane=COMBO_LANE_MAIN[name];
+  var comboLaneInfo=laneInfo(comboLane,comboLanes);
   return {
     name:name, icon:a.icon+b.icon, cat:-2, attrs:Object.keys(attrs),
     elem:ea, subElem:eb===ea?subElemOf(a):eb, cost:cost, combo:true,
     parts:[a.name,b.name], fx:fx, desc:desc, power:power,
-    relation:rel
+    relation:rel, lane:comboLane, lanes:comboLanes,
+    laneLabel:comboLaneInfo.label, laneIcon:comboLaneInfo.icon
   };
 }
 function has2(item,attr){return (item.attrs||[]).indexOf(attr)>=0;}
@@ -2460,7 +2638,8 @@ function dexRecord(combo){
   var dex=dexLoad();
   if(dex[key])return false;
   dex[key]={name:combo.name,icon:combo.icon,parts:combo.parts,
-    fx:combo.fx,desc:combo.desc,at:Date.now()};
+    fx:combo.fx,desc:combo.desc,at:Date.now(),
+    lane:combo.lane||null,lanes:combo.lanes||null};
   try{localStorage.setItem(DEX_KEY,JSON.stringify(dex));}catch(e){}
   return true;
 }
@@ -2475,7 +2654,9 @@ function dexRender(){
     var d=dex[k];
     return '<div class="dex-item"><span class="dic">'+escHtml(d.icon)+'</span><span>'+
       '<span class="dname">✨ '+escHtml(d.name)+'</span><br>'+
-      '<span class="dsub">'+escHtml(d.parts.join(" ＋ "))+"｜"+escHtml(d.desc||"")+"</span></span></div>";
+      '<span class="dsub">'+escHtml(d.parts.join(" ＋ "))+
+      (d.lanes?"｜"+laneInfo(d.lane,d.lanes).text:"")+
+      "｜"+escHtml(d.desc||"")+"</span></span></div>";
   }).join("");
 }
 
@@ -2605,7 +2786,11 @@ function createVoiceBox(id,title,onFinal){
    QR 編碼公開網址 + ?room=房間碼，絕不用目前頁面位址。 */
 var VS_PUBLIC_URL="https://milkcoffeemilk.github.io/text-magic/";
 var VS_PEER_PREFIX="text-magic-vs-";
-var VS_AI_POOL=["火","水","風","電","冰","狗","樹","石頭","衣服","紙","車","槍","磁鐵","雨","機器人","骨頭","貓","劍","盾牌","花","雪","太陽","船","巫師","龍","恐龍","炸彈","油"];
+var VS_AI_POOL=["火","水","風","電","冰","狗","樹","石頭","衣服","紙","車","槍","磁鐵","雨","機器人","骨頭","貓","劍","盾牌","花","雪","太陽","船","巫師","龍","恐龍","炸彈","油",
+  /* 陸海空三路都要有兵：空中、海上、兩棲 */
+  "小鳥","蝴蝶","蜜蜂","飛機","氣球","雲","龍捲風","鳳凰",
+  "魚","鯊魚","章魚","鯨魚","海浪","帆船","快艇",
+  "青蛙","烏龜","鴨子","企鵝","螃蟹","河馬"];
 var VS={
   mode:"lobby", /* lobby | host | local | ai | guest | solo */
   phase:"lobby", /* lobby | playing | ended */
@@ -2707,6 +2892,7 @@ function vsResetMatch(){
   if(typeof renderHistory==="function")renderHistory();
   VS.hp=[100,100]; VS.res=[freshRes(),freshRes()]; VS.resT=1.2; VS.cd=[0,0];
   VS.timeLeft=120; VS.winner=-1; VS.phase="playing"; VS.aiT=2.6;
+  VS.aiLaneCount=[{air:0,sea:0,land:0},{air:0,sea:0,land:0}];
   VS.log=[];
   $("vsBanner").classList.remove("on");
   vsLog("⚔️ 對戰開始！按麥克風說出想召喚的東西，說兩個詞可以組合！");
@@ -2752,22 +2938,22 @@ function vsSummonItem(team,item,quiet){
     "，還缺 "+costText(miss)+"。等靈力補充，或換便宜的組合。"};
   payRes(VS.res[team],cost); VS.cd[team]=1.0;
   var s=sceneSize(), dir=team===0?1:-1;
-  var hover=isHover({name:item.name,attrs:item.attrs})||
-    item.attrs.indexOf("flyer")>=0;
-  var laneY=hover?s.h*(0.26+Math.random()*0.2):s.h*(0.62+Math.random()*0.2);
+  var laneInf=laneOfItem(item);
+  var laneY=s.h*(laneHomeFrac(laneInf)+(Math.random()-0.5)*0.05);
   var x=team===0?Math.max(44,s.w*0.10):Math.min(s.w-44,s.w*0.90);
   var o=summon(item,x,laneY,true);
   o.team=team; o.power=vsPower(item);
   o.objHp=o.maxObjHp=16+o.power*1.7;
-  o.laneY=laneY; o.vx=dir*70*vsSpeedScale(); o.vy=0; o.dir=dir; o.wanderT=999;
+  o.laneY=laneY; o.vx=dir*46*vsSpeedScale(); o.vy=0; o.dir=dir; o.wanderT=999;
   o.summoner=VS.names[team];
+  if(VS.ai[team]&&VS.aiLaneCount)VS.aiLaneCount[team][o.lane]++;
   if(typeof histAdd==="function")histAdd(o,item,team,VS.names[team]);
   o.el.classList.add(team===0?"team0":"team1");
   spawnParticles(o.x,o.y,["✨","⭐"],item.combo?16:8,220,190);
   tone(team===0?660:550,0.16,"sine",0.09,990);
   var isNew=dexRecord(item);
   if(!quiet)vsLog((team===0?"🔴 ":"🔵 ")+VS.names[team]+" 召喚了「"+item.name+"」"+
-    (item.combo?"（"+item.parts.join("＋")+"）":"")+"！");
+    (item.combo?"（"+item.parts.join("＋")+"）":"")+" "+laneInf.icon+laneInf.label+"！");
   if(isNew){
     vsLog("✨ 新發現："+item.name+"！已記入圖鑑");
     floatText(o.x,o.y-52,"✨ 新發現："+item.name+"！");
@@ -2831,10 +3017,13 @@ function vsHurtObject(o,dmg,fromTeam){
   if(o.objHp<=0){
     spawnParticles(o.x,o.y,["💥","✨","💨"],14,300,260);
     if(o.attrs.indexOf("explosive")>=0||o.attrs.indexOf("oil")>=0){
-      explodeAt(o.x,o.y,280,o.name);
+      explodeAt(o.x,o.y,280,o.name,o);
       objects.slice().forEach(function(q){
         if(q!==o&&q.team!=null&&q.team!==o.team&&
-           Math.hypot(q.x-o.x,q.y-o.y)<240)vsHurtObject(q,16,o.team);
+           Math.hypot(q.x-o.x,q.y-o.y)<240){
+          var lf=laneRangeFactor(o,q); /* 相鄰跑道半傷、空陸不波及 */
+          if(lf>0)vsHurtObject(q,16*lf,o.team);
+        }
       });
       var s=sceneSize();
       if(o.team===0&&o.x>s.w-220)vsDamageBase(1,10,o.name);
@@ -2846,6 +3035,7 @@ function vsHurtObject(o,dmg,fromTeam){
 }
 function vsCombat(a,b){
   if(VS.phase!=="playing"||a.team==null||b.team==null||a.team===b.team)return;
+  if(!lanesIntersect(a,b))return; /* 不同跑道互不干擾 */
   if(!gate(a,b,"vsfight",0.8))return;
   var ab=vsCounterMult(a,b), ba=vsCounterMult(b,a);
   var dmgB=a.power*0.55*ab.m, dmgA=b.power*0.55*ba.m;
@@ -2863,41 +3053,95 @@ function vsCombat(a,b){
   vsHurtObject(a,dmgA,b.team);
   [a,b].forEach(function(src){
     if(src.dead||src.comboFx!=="chain")return;
-    var other=objects.find(function(q){
+    /* 連鎖優先同跑道；相鄰跑道半傷；空陸不相鄰跳不到 */
+    var cands=objects.filter(function(q){
       return q!==src&&q!==a&&q!==b&&!q.dead&&q.team!=null&&q.team!==src.team&&
+        laneRangeFactor(src,q)>0&&
         Math.hypot(q.x-src.x,q.y-src.y)<260;});
+    cands.sort(function(x,y){return laneRangeFactor(src,y)-laneRangeFactor(src,x);});
+    var other=cands[0];
     if(other){
-      floatText(other.x,other.y-36,"⚡ 連鎖！");
+      var lf=laneRangeFactor(src,other);
+      floatText(other.x,other.y-36,"⚡ 連鎖！"+(lf<1?"（跨跑道減半）":""));
       spawnParticles(other.x,other.y,["⚡","✨"],8,200,180);
-      vsHurtObject(other,src.power*0.4,src.team);
+      vsHurtObject(other,src.power*0.4*lf,src.team);
     }
   });
   vsBroadcast();
 }
-/* AI 同樣受五行靈力限制：依手上資源選召喚，偶爾組合，接近龍的費用會存 */
+/* AI 陸海空意識：看哪一路有敵人推進就優先補該路攔截，
+   沒威脅時分散進攻敵方防守最弱的一路，不要只堆一條。
+   同樣受五行靈力限制，偶爾組合，接近龍的費用會存。 */
+function vsLaneThreat(team){
+  var s=sceneSize(), threat={air:0,sea:0,land:0},
+      defense={air:0,sea:0,land:0}, enemyDef={air:0,sea:0,land:0};
+  objects.forEach(function(o){
+    if(o.dead||o.team==null||!o.lanes)return;
+    /* 推進進度：越靠近 team 的基地威脅越大 */
+    var prog=team===0?1-o.x/Math.max(1,s.w):o.x/Math.max(1,s.w);
+    var bridgeW=o.lanes.length>1?0.65:1;
+    o.lanes.forEach(function(l){
+      if(o.team!==team){
+        threat[l]+=o.power*(0.35+prog)*bridgeW;
+        enemyDef[l]+=o.power*0.6*bridgeW;
+      }else defense[l]+=o.power*bridgeW;
+    });
+  });
+  return {threat:threat,defense:defense,enemyDef:enemyDef};
+}
+function vsAiDesiredLane(team){
+  var t=vsLaneThreat(team), lanes=["air","sea","land"];
+  var urgent=lanes.map(function(l){
+    return {lane:l,score:t.threat[l]-t.defense[l]*0.75+Math.random()*2.5};
+  }).sort(function(a,b){return b.score-a.score;});
+  if(urgent[0].score>4)return {lane:urgent[0].lane,defend:true,info:t};
+  /* 進攻：挑敵方防守最弱、自己也沒堆太多的一路（加隨機分散） */
+  var counts=(VS.aiLaneCount&&VS.aiLaneCount[team])||{air:0,sea:0,land:0};
+  var attack=lanes.map(function(l){
+    return {lane:l,score:t.enemyDef[l]+t.defense[l]*0.45+(counts[l]||0)*4+Math.random()*7};
+  }).sort(function(a,b){return a.score-b.score;});
+  return {lane:attack[0].lane,defend:false,info:t};
+}
 function vsAiAct(team){
   var res=VS.res[team];
   var affordable=VS_AI_POOL.map(function(w){return VOCAB[w];})
     .filter(function(it){return it&&!missingRes(res,costOf(it));});
   if(!affordable.length)return;
+  var want=vsAiDesiredLane(team);
+  VS.lastAiLane={team:team,lane:want.lane,defend:want.defend};
   var dragonCost=costOf(VOCAB["龍"]);
   var dragonMiss=missingRes(res,dragonCost);
   var dragonMissing=dragonMiss?Object.keys(dragonMiss).reduce(function(a,k){return a+dragonMiss[k];},0):0;
-  if(dragonMissing>0&&dragonMissing<=1&&Math.random()<0.65)return; /* 存靈力等龍 */
-  if(!dragonMissing&&Math.random()<0.8){vsSummonItem(team,VOCAB["龍"]);return;}
-  /* 35% 嘗試組合兩個便宜的 */
+  /* 有緊急威脅時不存龍，先補路 */
+  if(dragonMissing>0&&dragonMissing<=1&&!want.defend&&Math.random()<0.35)return;
+  var myCounts=(VS.aiLaneCount&&VS.aiLaneCount[team])||{air:0,sea:0,land:0};
+  if(!dragonMissing&&want.lane!=="sea"&&myCounts.air<=myCounts.sea+myCounts.land+1&&
+     Math.random()<0.45){
+    vsSummonItem(team,VOCAB["龍"]);return;}
+  function laneScore(item){
+    var inf=laneOfItem(item);
+    if(inf.lanes.indexOf(want.lane)>=0)
+      return inf.lane===want.lane?3:2.2; /* 主跑道吻合最好，兩棲橋接次之 */
+    return 0;
+  }
+  /* 35% 嘗試組合兩個便宜的，組合跑道也要能攔/攻目標路 */
   if(Math.random()<0.35){
     var cheap=affordable.filter(function(it){return vsPower(it)<=13;});
-    for(var tries=0;tries<6&&cheap.length>=2;tries++){
+    for(var tries=0;tries<10&&cheap.length>=2;tries++){
       var a=cheap[Math.floor(Math.random()*cheap.length)];
       var b=cheap[Math.floor(Math.random()*cheap.length)];
       if(a===b)continue;
       var combo=combineItems(a,b);
-      if(!missingRes(res,costOf(combo))){vsSummonItem(team,combo);return;}
+      if(laneScore(combo)>0&&!missingRes(res,costOf(combo))){
+        vsSummonItem(team,combo);return;
+      }
     }
   }
-  affordable.sort(function(x,y){return vsPower(y)-vsPower(x);});
-  var pick=affordable[Math.floor(Math.random()*Math.min(4,affordable.length))];
+  /* 依目標跑道 + 強度 + 隨機挑選；買得起的裡面優先能走目標路的 */
+  var scored=affordable.map(function(it){
+    return {it:it,score:laneScore(it)*14+vsPower(it)+Math.random()*6};
+  }).sort(function(x,y){return y.score-x.score;});
+  var pick=scored[Math.floor(Math.random()*Math.min(3,scored.length))].it;
   vsSummonItem(team,pick);
 }
 function vsTick(dt){
@@ -2926,16 +3170,40 @@ function vsTick(dt){
     if(o.dead||o.team==null)return;
     if(o.paused)return; /* 暫停移動：不推進、組合持續效果也暫停，避免停在基地刷回復 */
     var dir=o.team===0?1:-1;
-    var speed=has(o,"heavy")?62:has(o,"light")?118:has(o,"vehicle")?132:92;
-    speed=(speed+o.power*0.7)*vsSpeedScale();
+    /* 三路速度大致一致，維持上一版節奏（手機接觸約 2–3 秒、到基地約 5 秒）：
+       對戰物件改沿跑道乾淨推進後重新校準，快速單位仍較快、沉重較慢 */
+    var speed=64+o.power*0.9;
+    if(has(o,"heavy"))speed*=0.74;
+    else if(has(o,"vehicle"))speed*=1.22;
+    else if(has(o,"light"))speed*=1.14;
+    if(has(o,"flyer")||has(o,"wind"))speed*=1.08;
+    if(isAnimal(o))speed*=1.1;
+    speed*=vsSpeedScale();
     if(o.comboFx==="swift")speed*=1.35;
-    /* 沼澤/蒸氣/暴風雪等減速光環 */
-    var slowed=objects.some(function(q){
-      return q!==o&&!q.dead&&q.team!=null&&q.team!==o.team&&q.comboFx==="slow"&&
-        Math.hypot(q.x-o.x,q.y-o.y)<170;});
-    if(slowed)speed*=0.45;
+    /* 沼澤/蒸氣/暴風雪等減速光環：同路全效、相鄰跑道減半、空陸不相鄰無效 */
+    var slowFactor=1;
+    objects.forEach(function(q){
+      if(q===o||q.dead||q.team==null||q.team===o.team||q.comboFx!=="slow")return;
+      if(Math.hypot(q.x-o.x,q.y-o.y)>=170)return;
+      var lf=laneRangeFactor(q,o);
+      if(lf>=1)slowFactor=Math.min(slowFactor,0.45);
+      else if(lf>0)slowFactor=Math.min(slowFactor,0.72);
+    });
+    speed*=slowFactor;
     o.vx+=(dir*speed-o.vx)*Math.min(1,dt*2.6);
-    if(o.laneY!=null)o.vy+=(o.laneY-o.y)*dt*2.2;
+    /* 跑道高度：平時在本路中心；兩棲/跨界接近可攔截的敵人時移向敵人高度迎擊 */
+    var homeY=s.h*(laneHomeFrac(laneInfo(o.lane,o.lanes))+(o.laneJitter||0));
+    o.laneY=homeY;
+    if(o.lanes&&o.lanes.length>1){
+      var prey=null,preyDx=1e9;
+      objects.forEach(function(q){
+        if(q===o||q.dead||q.team==null||q.team===o.team)return;
+        if(!lanesIntersect(o,q))return;
+        var dx=Math.abs(q.x-o.x);
+        if(dx<230*vsSpeedScale()&&dx<preyDx){prey=q;preyDx=dx;}
+      });
+      if(prey)o.laneY=prey.y;
+    }
     o.dir=dir;
     /* 組合持續效果 */
     if(o.comboFx){
@@ -2951,7 +3219,10 @@ function vsTick(dt){
         o.fxT2=0;
         objects.slice().forEach(function(q){
           if(q!==o&&!q.dead&&q.team!=null&&q.team!==o.team&&
-             Math.hypot(q.x-o.x,q.y-o.y)<135)vsHurtObject(q,1.6,o.team);
+             Math.hypot(q.x-o.x,q.y-o.y)<135){
+            var lf=laneRangeFactor(o,q); /* 燃燒光環相鄰跑道半傷 */
+            if(lf>0)vsHurtObject(q,1.6*lf,o.team);
+          }
         });
       }else if(o.comboFx==="grow"&&o.fxT2>=1.5){
         o.fxT2=0;
@@ -3209,9 +3480,9 @@ function vsInit(){
     '<div class="res-row" id="resRow1"></div></div>';
   scene.appendChild(hud);
   var bl=document.createElement("div"); bl.className="base left"; bl.id="baseLeft";
-  bl.innerHTML='<div class="tower">🏰</div><div class="wizard">🧙</div><span class="base-tag">紅隊基地</span>';
+  bl.innerHTML='<div class="gate air" title="空中入口">✈️</div><div class="gate sea" title="海上入口">🌊</div><div class="gate land" title="陸地入口">🌱</div><div class="tower">🏰</div><div class="wizard">🧙</div><span class="base-tag">紅隊基地</span>';
   var br=document.createElement("div"); br.className="base right"; br.id="baseRight";
-  br.innerHTML='<div class="tower">🏰</div><div class="wizard">🧙‍♀️</div><span class="base-tag">藍隊基地</span>';
+  br.innerHTML='<div class="gate air" title="空中入口">✈️</div><div class="gate sea" title="海上入口">🌊</div><div class="gate land" title="陸地入口">🌱</div><div class="tower">🏰</div><div class="wizard">🧙‍♀️</div><span class="base-tag">藍隊基地</span>';
   scene.appendChild(bl); scene.appendChild(br);
   var banner=document.createElement("div"); banner.id="vsBanner";
   banner.innerHTML='<div class="inner"><div class="big" id="vsBannerTitle"></div>'+
@@ -3322,12 +3593,17 @@ function vsInit(){
     VS.names=["小明","小華"];
     VS.res=[[3,1,4,2,0],[1,3,2,4,2]]; vsUpdateHud();
     VS.res[0]=[8,8,8,8,8]; VS.res[1]=[8,8,8,8,8];
-    vsSpeech(0,"水和樹"); VS.cd[0]=0; vsSummon(0,"龍",true); VS.cd[0]=0; vsSummon(0,"狗",true);
-    VS.cd[1]=0; vsSpeech(1,"火和樹"); VS.cd[1]=0; vsSummon(1,"石頭",true); VS.cd[1]=0; vsSummon(1,"衣服",true);
+    /* 三路示範：空（龍/飛機）海（鯨魚/船）陸（狗/石頭）+ 兩棲青蛙 + 組合開花巨樹 */
+    vsSummon(0,"龍",true); VS.cd[0]=0; vsSummon(0,"鯨魚",true); VS.cd[0]=0;
+    vsSummon(0,"狗",true); VS.cd[0]=0; vsSpeech(0,"水和樹");
+    VS.cd[1]=0; vsSummon(1,"飛機",true); VS.cd[1]=0; vsSummon(1,"船",true);
+    VS.cd[1]=0; vsSummon(1,"石頭",true); VS.cd[1]=0; vsSummon(1,"青蛙",true);
     VS.res=[[3,1,4,2,0],[1,3,2,4,2]];
     objects.forEach(function(o,i){
       var s=sceneSize();
-      o.x=s.w*(0.24+i*0.105); o.y=s.h*(i%2?0.66:0.4); o.laneY=o.y; o.vx=0;
+      o.x=s.w*(o.team===0?0.20+ (i%4)*0.09:0.80-(i%4)*0.09);
+      o.y=s.h*laneHomeFrac(laneInfo(o.lane,o.lanes));
+      o.laneY=o.y; o.vx=0; o.laneJitter=0;
     });
     VS.hp=[82,64]; vsUpdateHud();
     vsLog("✨ 小明召喚了「開花巨樹」（水＋樹）！");
@@ -3390,7 +3666,8 @@ function teamLabel(team){
 }
 function histAdd(o,item,team,summoner){
   var entry={hid:++histSeq,objId:o.id,name:o.name,icon:o.icon,team:team,
-    elem:o.elem,parts:item.parts?item.parts.slice():null,
+    elem:o.elem,lane:o.lane||null,lanes:o.lanes?o.lanes.slice():null,
+    parts:item.parts?item.parts.slice():null,
     summoner:summoner||"",at:Date.now(),
     matchT:(VS.phase==="playing"?Math.round(120-VS.timeLeft):null),
     alive:true,paused:false,marked:false,
@@ -3550,7 +3827,8 @@ function histItemHtml(e){
   var state=!e.alive?'<span class="hstate">已倒下</span>':
     e.paused?'<span class="hstate paused">⏸️ 暫停中</span>':
     '<span class="hstate">存活</span>';
-  var sub=(elem?elem.name+"屬性":"")+
+  var sub=(e.lanes?laneInfo(e.lane,e.lanes).icon+laneInfo(e.lane,e.lanes).label+"・":"")+
+    (elem?elem.name+"屬性":"")+
     (e.parts?"・"+e.parts.join("＋"):"")+
     "・"+escHtml(e.summoner||teamLabel(e.team))+
     (e.marked?"・📌":"");
@@ -3705,7 +3983,8 @@ function openRadialForObj(o,x,y){
     {icon:"🗑️",label:"刪除物件",danger:true,
       disabled:!perm.ok,reason:perm.reason,
       fn:function(){confirmDeleteObj(o);}}
-  ],o.icon+" "+o.name+"・"+teamLabel(o.team)+(!perm.ok?"・"+perm.reason:""));
+  ],o.icon+" "+o.name+"・"+(o.lanes?laneInfo(o.lane,o.lanes).text+"・":"")+
+    teamLabel(o.team)+(!perm.ok?"・"+perm.reason:""));
 }
 function openRadialForEntry(entry,x,y){
   var o=histFindObj(entry);
@@ -3745,7 +4024,8 @@ function openRadialForEntry(entry,x,y){
       else deleteRecord(entry);
     }});
   openRadial(x,y,entry.icon,items,
-    entry.icon+" "+entry.name+"・"+teamLabel(entry.team)+
+    entry.icon+" "+entry.name+"・"+
+    (entry.lanes?laneInfo(entry.lane,entry.lanes).text+"・":"")+teamLabel(entry.team)+
     (entry.alive?"":"・已倒下")+(!perm.ok&&entry.alive?"・"+perm.reason:""));
 }
 /* ---- 詳細內容彈窗 + 確認彈窗 ---- */
@@ -3782,7 +4062,8 @@ function elemHint(elem){
 function showDetail(entry,o){
   if(!entry&&o)entry=histEntryOfObj(o);
   if(!entry&&!o)return;
-  var d=entry||{name:o.name,icon:o.icon,team:o.team,elem:o.elem,parts:o.parts,
+  var d=entry||{name:o.name,icon:o.icon,team:o.team,elem:o.elem,
+    lane:o.lane,lanes:o.lanes,parts:o.parts,
     summoner:o.summoner,at:o.summonedAt,alive:true,paused:o.paused,marked:o.marked,
     power:o.power,cost:null,fx:o.comboFx,desc:o.comboDesc,attrs:o.attrs};
   if(!detailOverlay){
@@ -3804,6 +4085,9 @@ function showDetail(entry,o){
       (d.matchT%60<10?"0":"")+(d.matchT%60)):
     new Date(d.at||Date.now()).toLocaleTimeString("zh-TW",{hour12:false});
   var rows=[
+    ["跑道",d.lanes?laneInfo(d.lane,d.lanes).text+
+      (d.lanes.length>1?"（可攔截 "+d.lanes.map(function(l){return LANE_NAME[l];}).join("＋")+"）":
+        "（只跟同跑道敵人交戰）"):"—"],
     ["組合來源",d.parts?d.parts.join(" ＋ "):"單一召喚"],
     ["五行屬性",(d.elem?ELEMS[ELEM_IDX[d.elem]].name+"屬性":"—")+
       (d.elem?"（"+elemHint(d.elem)+"）":"")],
@@ -3873,7 +4157,11 @@ window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   openRadialForObj:openRadialForObj,openRadialForEntry:openRadialForEntry,
   showDetail:showDetail,canControlTeam:canControlTeam,speedScale:vsSpeedScale,
   setPaused:setObjPaused,setMarked:setObjMarked,deleteRecord:deleteRecord,
-  renderHistory:renderHistory,closeRadial:closeRadial};
+  renderHistory:renderHistory,closeRadial:closeRadial,
+  laneOf:laneOfItem,lanesIntersect:lanesIntersect,lanesAdjacent:lanesAdjacent,
+  laneRangeFactor:laneRangeFactor,laneHomeFrac:laneHomeFrac,
+  laneThreat:vsLaneThreat,aiDesiredLane:vsAiDesiredLane,
+  hurtObject:vsHurtObject,combat:vsCombat,sceneSize:sceneSize};
 vsInit();
 
 requestAnimationFrame(loop);
