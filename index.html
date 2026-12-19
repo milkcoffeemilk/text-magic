@@ -385,6 +385,75 @@ body.vs-local #scene{height:calc(100dvh - 430px);min-height:330px}
   body.vs-local #scene{height:calc(100dvh - 470px);min-height:300px}
 }
 
+
+/* ================= 召喚紀錄 + 長按環狀選單 ================= */
+#histStrip{display:none;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);
+  padding:8px 10px}
+body.vs-playing #histStrip{display:block}
+body.vs-playing #scene{height:calc(100dvh - 228px)}
+body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
+@media(max-width:700px){
+  body.vs-playing #scene{height:calc(100dvh - 268px);min-height:340px}
+  body.vs-local #scene{height:calc(100dvh - 548px);min-height:280px}
+}
+.hist-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px;margin-bottom:6px}
+.hist-head .sp{flex:1}
+.hist-clear{min-height:32px;padding:3px 12px;border-radius:999px;background:var(--chip);
+  font-weight:900;font-size:12.5px;border:1.5px solid var(--line)}
+.hist-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.hist-list.vertical{flex-direction:column;overflow-x:visible;overflow-y:auto;max-height:300px}
+.hist-empty{color:var(--muted);font-weight:800;font-size:13px;padding:8px 2px}
+.hist-item{position:relative;flex:none;display:flex;align-items:center;gap:8px;text-align:left;
+  background:var(--chip);border:2.5px solid var(--line);border-radius:14px;padding:6px 26px 6px 9px;
+  min-height:54px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y}
+.hist-list.vertical .hist-item{width:100%}
+.hist-item.t0{border-color:var(--team0)} .hist-item.t1{border-color:var(--team1)}
+.hist-item.dead{opacity:.52}
+.hist-item .hic{font-size:28px;line-height:1;flex:none}
+.hist-item .hname{font-weight:900;font-size:14px;line-height:1.25;white-space:nowrap}
+.hist-item .hsub{font-size:11.5px;color:var(--muted);font-weight:800;line-height:1.35;white-space:nowrap}
+.hist-item .hdel{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;
+  font-size:12px;font-weight:900;color:var(--muted);background:rgba(127,140,170,.16);line-height:1}
+.hist-item .hstate{font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px;background:#37d67a;color:#fff}
+.hist-item.dead .hstate{background:#8a93a8}
+.hist-item .hstate.paused{background:#f59e0b}
+#guestHist{margin-top:14px;text-align:left}
+#soloHist{margin-top:4px}
+.obj.marked .label{background:#ffc93c!important;color:#5b4300!important}
+.obj .mark-badge{display:none;position:absolute;top:-14px;right:2px;font-size:17px;z-index:3;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.obj.marked .mark-badge{display:block}
+.obj.paused-obj .icon{opacity:.62;filter:grayscale(.5) drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.obj .pause-badge{display:none;position:absolute;top:-14px;left:2px;font-size:16px;z-index:3}
+.obj.paused-obj .pause-badge{display:block}
+.obj.locate-flash{animation:locateFlash .45s ease-in-out 4}
+@keyframes locateFlash{0%,100%{filter:none}50%{filter:drop-shadow(0 0 18px #ffc93c) brightness(1.35)}}
+#radialOverlay{position:fixed;inset:0;z-index:90;display:none;background:rgba(14,18,38,.28)}
+#radialOverlay.on{display:block}
+.radial-center{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;
+  background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center;font-size:32px;
+  border:3px solid #ffc93c;pointer-events:none}
+.radial-btn{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;
+  background:var(--panel);box-shadow:0 10px 24px rgba(20,30,70,.35);border:2.5px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  font-weight:900;opacity:0;transition:transform .22s cubic-bezier(.2,1.4,.4,1),opacity .16s}
+.radial-btn .ric{font-size:24px;line-height:1.1}
+.radial-btn .rlab{font-size:11.5px;line-height:1.2;color:var(--ink)}
+.radial-btn.danger{border-color:#e8433f}.radial-btn.danger .rlab{color:#d63a2f}
+.radial-btn:disabled{opacity:.45!important;filter:grayscale(.7)}
+.radial-note{position:absolute;transform:translate(-50%,0);background:rgba(20,26,48,.92);color:#fff;
+  font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;white-space:nowrap;pointer-events:none}
+#detailOverlay,#confirmOverlay{position:fixed;inset:0;z-index:95;display:none;place-items:center;
+  background:rgba(14,18,38,.55);padding:16px}
+#detailOverlay.on,#confirmOverlay.on{display:grid}
+#detailOverlay .inner,#confirmOverlay .inner{background:var(--panel);border-radius:22px;
+  box-shadow:var(--shadow);max-width:480px;width:100%;max-height:88dvh;overflow-y:auto;padding:20px 22px}
+.detail-head{display:flex;gap:12px;align-items:center}
+.detail-head .dic{font-size:52px;line-height:1}
+.detail-head h2{margin:0;font-size:24px}
+.detail-rows{margin-top:12px;display:flex;flex-direction:column;gap:7px;font-weight:700;line-height:1.55}
+.detail-rows .row{display:flex;gap:8px}.detail-rows .k{flex:none;width:86px;color:var(--muted);font-weight:900}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:center}
 </style>
 </head>
 <body>
@@ -473,6 +542,7 @@ body.vs-local #scene{height:calc(100dvh - 430px);min-height:330px}
       <li><b>想像組合</b>：一句話說兩個詞，會組合成一個新創造物。相生會成長強化，相剋會不穩定爆發或中和成新東西。例如水＋樹＝開花巨樹。其他組合……自己想像，說說看就知道！發現的組合會記進上方「📖 圖鑑」。</li>
       <li><b>對戰</b>：平板開房間、兩支手機掃 QR 加入；創造物往對方基地推進，碰在一起自動複合（火燒衣服、狗吃骨頭…），衝進基地扣血，血量 100、一局 2 分鐘。</li>
       <li><b>單人練習</b>：靈力無限，自由用語音試各種想像組合，圖鑑照樣記錄。</li>
+      <li><b>召喚紀錄＋長按調整</b>：召喚過的東西會即時出現在「召喚紀錄」，點一下定位場上物件；<b>長按</b>場上物件或紀錄，會跳出環狀選單看詳細、暫停/繼續、標記追蹤或刪除（對戰中只能刪自己隊伍的物件，不退靈力）。</li>
       <li><b>隱私</b>：遊戲本身不錄音、不上傳；語音辨識由你的瀏覽器服務處理。</li>
     </ul>
     <div style="text-align:center;margin-top:14px">
@@ -741,7 +811,7 @@ function summon(item,x,y,quiet){
   var s=sceneSize();
   var el=document.createElement("div"); el.className="obj"; el.setAttribute("role","button");
   el.setAttribute("aria-label",item.name);
-  el.innerHTML='<span class="aura" style="display:none"></span><span class="fx"></span><span class="icon"></span><span class="label"></span><span class="objhp"><i></i></span>';
+  el.innerHTML='<span class="aura" style="display:none"></span><span class="fx"></span><span class="mark-badge">📌</span><span class="pause-badge">⏸️</span><span class="icon"></span><span class="label"></span><span class="objhp"><i></i></span>';
   var auraEl=el.querySelector(".aura"), auraCls=auraClass(item.attrs,item.name);
   if(auraCls){auraEl.className="aura "+auraCls;auraEl.style.display="block";}
   var iconEl=el.querySelector(".icon"), labelEl=el.querySelector(".label");
@@ -761,7 +831,7 @@ function summon(item,x,y,quiet){
     burn:0,burnMax:0,frozen:0,wet:0,fly:0,sleep:0,glow:0,gold:false,invis:false,
     bouncy:false,cooked:false,ash:false,dead:false,dragging:false,hue:0,fxT:0,
     fullUntil:0,wanderT:1.5+Math.random()*3,dir:Math.random()<0.5?-1:1,flag:{},team:null,power:0,objHp:0,maxObjHp:0,laneY:null,
-    elem:elemId,comboFx:item.fx||null,parts:item.parts||null,comboDesc:item.desc||"",fxT2:0};
+    elem:elemId,comboFx:item.fx||null,parts:item.parts||null,comboDesc:item.desc||"",fxT2:0,paused:false,pauseUntil:0,marked:false,histId:0,summoner:"",summonedAt:Date.now()};
   if(has(o,"fire")){o.scale=1.05;}
   if(has(o,"heavy"))o.scale=1.25;
   if(item.combo)o.scale=1.28;
@@ -777,6 +847,7 @@ function summon(item,x,y,quiet){
 }
 function removeObj(o,silent){
   o.dead=true; o.el.remove();
+  if(typeof histOnObjRemoved==="function")histOnObjRemoved(o);
   objects=objects.filter(function(q){return q!==o;});
   if(selected===o)select(null);
   if(!silent)spawnParticles(o.x,o.y,["💨","✨"],6,160,120);
@@ -790,9 +861,14 @@ function select(o){
     if(o.elem)tags='<span class="attr">'+ELEMS[ELEM_IDX[o.elem]].name+'屬性</span>'+tags;
     if(o.comboDesc)tags+='<div style="font-size:12.5px;color:var(--muted)">'+
       String(o.comboDesc).replace(/[<>&"]/g,"")+"</div>";
+    var canDel=(typeof canControlObj!=="function")||canControlObj(o).ok;
     selInfo.innerHTML="已選取 <b>"+o.icon+" "+o.name+"</b> "+tags+
-      ' <button class="tool-btn" id="delBtn" style="min-height:32px;padding:2px 10px">移除</button>';
-    document.getElementById("delBtn").onclick=function(){say("「"+o.name+"」消失了。");removeObj(o);};
+      (canDel?' <button class="tool-btn" id="delBtn" style="min-height:32px;padding:2px 10px">移除</button>':"");
+    var delBtn=document.getElementById("delBtn");
+    if(delBtn)delBtn.onclick=function(){
+      if(typeof confirmDeleteObj==="function")confirmDeleteObj(o);
+      else{say("「"+o.name+"」消失了。");removeObj(o);}
+    };
   }else{
     selInfo.textContent="把兩個物件拖到靠在一起就會自動互動：火點燃衣服、風吹飛紙、狗吃骨頭…動物和元素也會自己移動去碰別的東西。";
   }
@@ -1807,14 +1883,16 @@ function checkProximity(now){
       var a=list[i],b=list[j];
       if(a.dead||b.dead)continue;
       var dist=Math.hypot(a.x-b.x,a.y-b.y);
-      var touch=36*a.scale+36*b.scale+16, maxD=touch;
-      if(has(a,"storm")||has(b,"storm"))maxD=Math.max(maxD,220);
-      if(has(a,"magnet")||has(b,"magnet"))maxD=Math.max(maxD,245);
-      if(has(a,"wind")||has(b,"wind"))maxD=Math.max(maxD,180);
-      if(has(a,"rain")||has(b,"rain"))maxD=Math.max(maxD,175);
-      if(has(a,"sun")||has(b,"sun"))maxD=Math.max(maxD,180);
-      if(has(a,"electric")||has(b,"electric"))maxD=Math.max(maxD,135);
-      if(has(a,"fire")||has(b,"fire"))maxD=Math.max(maxD,112);
+      var vsPair=a.team!=null&&b.team!=null&&a.team!==b.team;
+      /* 對戰接觸半徑比單人小一點：雙方看得見彼此接近、來得及反應再開打 */
+      var touch=vsPair?30*a.scale+30*b.scale+8:36*a.scale+36*b.scale+16, maxD=touch;
+      if(has(a,"storm")||has(b,"storm"))maxD=Math.max(maxD,vsPair?170:220);
+      if(has(a,"magnet")||has(b,"magnet"))maxD=Math.max(maxD,vsPair?180:245);
+      if(has(a,"wind")||has(b,"wind"))maxD=Math.max(maxD,vsPair?140:180);
+      if(has(a,"rain")||has(b,"rain"))maxD=Math.max(maxD,vsPair?140:175);
+      if(has(a,"sun")||has(b,"sun"))maxD=Math.max(maxD,vsPair?140:180);
+      if(has(a,"electric")||has(b,"electric"))maxD=Math.max(maxD,vsPair?110:135);
+      if(has(a,"fire")||has(b,"fire"))maxD=Math.max(maxD,vsPair?88:112);
       if(dist<=maxD){react(a,b,dist); if(window.__vs)vsCombat(a,b);}
     }
   }
@@ -1828,7 +1906,8 @@ function loop(now){
   var s=sceneSize(), gy=groundY();
   objects.slice().forEach(function(o){
     if(o.dead)return;
-    if(!o.dragging){
+    if(o.paused&&o.pauseUntil&&Date.now()>o.pauseUntil&&typeof setObjPaused==="function")setObjPaused(o,false,true);
+    if(!o.dragging&&!o.paused){
       var floating=has(o,"flyer")&&!o.ash&&o.frozen<=0&&o.sleep<=0;
       var hover=isHover(o)&&!o.ash;
       if(o.fly>0){o.fly-=dt;o.vy-=GRAV*dt*1.55;o.vy*=0.94;
@@ -1837,7 +1916,7 @@ function loop(now){
         /* 元素物件懸浮在場景中，緩緩移動，碰到別的東西就觸發效果 */
         o.vy*=Math.pow(0.25,dt); o.vx*=Math.pow(0.4,dt);
         o.vy+=Math.sin(now/620+o.id*1.7)*46*dt;
-        if(has(o,"storm")){o.vx=o.dir*98;o.vy+=Math.sin(now/300+o.id)*60*dt;}
+        if(has(o,"storm")){o.vx=o.dir*98*(o.team!=null&&typeof vsSpeedScale==="function"?vsSpeedScale():1);o.vy+=Math.sin(now/300+o.id)*60*dt;}
         else if(has(o,"wind"))o.vx+=Math.sin(now/950+o.id)*150*dt;
         else if(has(o,"rain")||has(o,"snow"))o.vx+=Math.sin(now/1300+o.id)*55*dt;
         else if(has(o,"fire"))o.vx+=Math.sin(now/480+o.id)*36*dt;
@@ -1862,7 +1941,7 @@ function loop(now){
           }
         }
         if(onGround&&!has(o,"flyer")&&!has(o,"swimmer")){
-          var speed=isAnimal(o)?52:34;
+          var speed=(isAnimal(o)?52:34)*(o.team!=null&&typeof vsSpeedScale==="function"?vsSpeedScale():1);
           o.vx+=(o.dir*speed-o.vx)*Math.min(1,dt*2.2);
           if(o.x<56)o.dir=1; if(o.x>s.w-56)o.dir=-1;
         }
@@ -1985,26 +2064,38 @@ function loop(now){
 
 /* ================= 拖曳物件 ================= */
 function attachDrag(o){
+  o.el.addEventListener("contextmenu",function(e){e.preventDefault();});
   o.el.addEventListener("pointerdown",function(e){
     e.preventDefault();
-    o.el.setPointerCapture(e.pointerId);
+    try{o.el.setPointerCapture(e.pointerId);}catch(err){}
     var rect=scene.getBoundingClientRect();
-    var startX=e.clientX,startY=e.clientY,moved=false;
+    var startX=e.clientX,startY=e.clientY,moved=false,longPressed=false;
     o.dragging=true;o.vx=0;o.vy=0;
     var lastX=e.clientX,lastY=e.clientY,lastMoveT=performance.now();
+    /* 長按 520ms（沒移動）→ 環狀選單；移動超過門檻就取消、照常拖曳 */
+    var pressTimer=setTimeout(function(){
+      if(moved||o.dead)return;
+      longPressed=true; o.dragging=false;
+      if(typeof openRadialForObj==="function")openRadialForObj(o,startX,startY);
+    },520);
     function move(ev){
-      if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>7)moved=true;
-      if(!moved)return;
+      if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>10){
+        if(!moved)clearTimeout(pressTimer);
+        moved=true;
+      }
+      if(!moved||longPressed)return;
       var now=performance.now(),dtt=Math.max(1,now-lastMoveT)/1000;
       o.vx=(ev.clientX-lastX)/dtt;o.vy=(ev.clientY-lastY)/dtt;
       lastX=ev.clientX;lastY=ev.clientY;lastMoveT=now;
       o.x=ev.clientX-rect.left;o.y=ev.clientY-rect.top;
     }
     function up(ev){
+      clearTimeout(pressTimer);
       o.el.removeEventListener("pointermove",move);
       o.el.removeEventListener("pointerup",up);
       o.el.removeEventListener("pointercancel",up);
       o.dragging=false;
+      if(longPressed){o.vx=0;o.vy=0;return;}
       if(!moved){select(selected===o?null:o);o.vx=0;o.vy=0;}
       else{
         o.vx=Math.max(-900,Math.min(900,o.vx));
@@ -2048,6 +2139,8 @@ function soloSpeech(text,box){
   var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
   var sc=sceneSize();
   var o=summon(item,sc.w*(0.3+Math.random()*0.4),sc.h*0.4);
+  o.power=vsPower(item); o.summoner="你（單人練習）";
+  if(typeof histAdd==="function")histAdd(o,item,null,"你（單人練習）");
   select(o);
   var isNew=dexRecord(item);
   if(item.combo){
@@ -2520,7 +2613,7 @@ var VS={
   names:["紅隊","藍隊"], timeLeft:120, winner:-1,
   code:"", peer:null, conns:[null,null], tokens:[null,null], ai:[false,false],
   aiT:2.5, log:[], lastBroadcast:0, guestTeam:-1, guestConn:null, guestPeer:null,
-  guestToken:"", startedAt:0
+  guestToken:"", startedAt:0, history:[]
 };
 try{ VS.guestToken=localStorage.getItem("textMagicVsToken")||""; }catch(e){}
 if(!VS.guestToken){
@@ -2562,10 +2655,17 @@ function vsLog(text){
   VS.log.unshift(text); VS.log=VS.log.slice(0,6);
   say(text);
 }
+/* 推進速度依對戰板寬度縮放：固定 px 速度在手機板接觸只要 0.5~0.8 秒（措手不及）、
+   平板卻要 4~7 秒。縮放後各裝置節奏一致，手機接觸約多 2 秒反應時間。 */
+function vsSpeedScale(){
+  var w=sceneSize().w||520;
+  return Math.max(0.72,Math.min(2.1,w/520));
+}
 function vsStatePayload(){
   return {t:"state",phase:VS.phase,hp:VS.hp,res:VS.res,
     cd:VS.cd,timeLeft:Math.ceil(VS.timeLeft),names:VS.names,
-    winner:VS.winner,log:VS.log,ai:VS.ai};
+    winner:VS.winner,log:VS.log,ai:VS.ai,
+    history:(typeof histSnapshot==="function"?histSnapshot():VS.history)};
 }
 function vsBroadcast(){
   if(VS.mode!=="host")return;
@@ -2602,7 +2702,9 @@ function vsShowBoard(local){
   $("tabVersus").classList.add("on"); $("tabSolo").classList.remove("on");
 }
 function vsResetMatch(){
+  VS.history=[];
   vsClearBoard();
+  if(typeof renderHistory==="function")renderHistory();
   VS.hp=[100,100]; VS.res=[freshRes(),freshRes()]; VS.resT=1.2; VS.cd=[0,0];
   VS.timeLeft=120; VS.winner=-1; VS.phase="playing"; VS.aiT=2.6;
   VS.log=[];
@@ -2653,11 +2755,13 @@ function vsSummonItem(team,item,quiet){
   var hover=isHover({name:item.name,attrs:item.attrs})||
     item.attrs.indexOf("flyer")>=0;
   var laneY=hover?s.h*(0.26+Math.random()*0.2):s.h*(0.62+Math.random()*0.2);
-  var x=team===0?Math.max(96,s.w*0.13):Math.min(s.w-96,s.w*0.87);
+  var x=team===0?Math.max(44,s.w*0.10):Math.min(s.w-44,s.w*0.90);
   var o=summon(item,x,laneY,true);
   o.team=team; o.power=vsPower(item);
   o.objHp=o.maxObjHp=16+o.power*1.7;
-  o.laneY=laneY; o.vx=dir*70; o.vy=0; o.dir=dir; o.wanderT=999;
+  o.laneY=laneY; o.vx=dir*70*vsSpeedScale(); o.vy=0; o.dir=dir; o.wanderT=999;
+  o.summoner=VS.names[team];
+  if(typeof histAdd==="function")histAdd(o,item,team,VS.names[team]);
   o.el.classList.add(team===0?"team0":"team1");
   spawnParticles(o.x,o.y,["✨","⭐"],item.combo?16:8,220,190);
   tone(team===0?660:550,0.16,"sine",0.09,990);
@@ -2750,8 +2854,9 @@ function vsCombat(a,b){
     " -"+Math.round(dmgB)+" / -"+Math.round(dmgA));
   spawnParticles(midX,(a.y+b.y)/2,["💥","✨","⚡"],9,260,220);
   /* 擊退：往自己基地方向退，相剋方退得少 */
-  a.vx-= (a.team===0?1:-1)*(90+dmgA*7);
-  b.vx-= (b.team===0?1:-1)*(90+dmgB*7);
+  var kb=Math.max(0.7,Math.min(1.35,vsSpeedScale()));
+  a.vx-= (a.team===0?1:-1)*(90+dmgA*7)*kb;
+  b.vx-= (b.team===0?1:-1)*(90+dmgB*7)*kb;
   a.vy-=120; b.vy-=120;
   noiseBurst(0.14,0.16);
   vsHurtObject(b,dmgB,a.team);
@@ -2819,9 +2924,10 @@ function vsTick(dt){
   var s=sceneSize();
   objects.slice().forEach(function(o){
     if(o.dead||o.team==null)return;
+    if(o.paused)return; /* 暫停移動：不推進、組合持續效果也暫停，避免停在基地刷回復 */
     var dir=o.team===0?1:-1;
     var speed=has(o,"heavy")?62:has(o,"light")?118:has(o,"vehicle")?132:92;
-    speed+=o.power*0.7;
+    speed=(speed+o.power*0.7)*vsSpeedScale();
     if(o.comboFx==="swift")speed*=1.35;
     /* 沼澤/蒸氣/暴風雪等減速光環 */
     var slowed=objects.some(function(q){
@@ -2953,6 +3059,12 @@ function vsHostOnData(conn,data){
     vsSend(myTeam,{t:"ack",ok:res.ok,msg:res.ok?
       "✨ 已召喚「"+res.item.name+"」（靈力 -"+costText(res.cost)+"）"+
       (res.discovery?"，新發現已記入圖鑑！":""):res.msg});
+  }else if(data.t==="histAction"){
+    var hres=(typeof histGuestAction==="function")?
+      histGuestAction(myTeam,String(data.action||""),data.hid):
+      {ok:false,msg:"不支援的操作。"};
+    vsSend(myTeam,{t:"ack",ok:hres.ok,msg:hres.msg});
+    vsBroadcast();
   }else if(data.t==="rematch"){
     if(VS.phase==="ended"){ vsResetMatch(); }
   }
@@ -2966,6 +3078,8 @@ function vsGuestLog(text){
 }
 function vsGuestApplyState(st){
   VS.phase=st.phase; VS.hp=st.hp; VS.res=st.res||VS.res; VS.cd=st.cd;
+  if(st.history)VS.history=st.history;
+  if(typeof renderHistory==="function")renderHistory();
   VS.timeLeft=st.timeLeft; VS.names=st.names; VS.winner=st.winner;
   for(var i=0;i<2;i++){
     $("gHp"+i).style.width=Math.max(0,st.hp[i])+"%";
@@ -3064,7 +3178,8 @@ function vsToLobby(){
   $("gameLayout").style.display="none";
   $("vsLobby").style.display="";
   $("tabVersus").classList.add("on"); $("tabSolo").classList.remove("on");
-  vsClearBoard();
+  VS.history=[]; vsClearBoard();
+  if(typeof renderHistory==="function")renderHistory();
 }
 function vsToSolo(){
   VS.mode="solo"; VS.phase="lobby";
@@ -3072,7 +3187,8 @@ function vsToSolo(){
   $("vsLobby").style.display="none";
   $("gameLayout").style.display="";
   $("tabSolo").classList.add("on"); $("tabVersus").classList.remove("on");
-  vsClearBoard();
+  VS.history=[]; vsClearBoard();
+  if(typeof renderHistory==="function")renderHistory();
   var s=sceneSize();
   ["衣服","火","狗","骨頭"].forEach(function(name,i){
     var o=summon(VOCAB[name],s.w*(0.14+i*0.24),s.h*(name==="火"?0.26:0.55),true);
@@ -3260,6 +3376,491 @@ function vsRenderSlotsDemo(){
   var slot1=$("slot1");
   slot1.innerHTML='<div class="who">🧙‍♀️ 藍隊</div><div class="st">等待玩家加入…</div>';
 }
+
+/* ================= 召喚紀錄 + 長按環狀選單 + 詳細內容 =================
+   紀錄由主畫面權威維護並廣播到手機；刪物件/暫停只能操作自己隊伍
+   （同裝置雙人兩位都在場，以隊伍標明並確認；主畫面裁判台不刪玩家物件，
+   玩家用自己手機刪自己的）。刪紀錄與刪場上物件分開，不會誤刪。 */
+var histSeq=0, histSig="";
+var FX_NAME={heal:"💚 回復基地",burn:"🔥 燃燒光環",slow:"🐌 減速光環",
+  chain:"⚡ 連鎖攻擊",shield:"🛡️ 護盾減傷",swift:"💨 加速推進",grow:"🌱 成長變強"};
+function teamLabel(team){
+  if(team==null)return "單人練習";
+  return (team===0?"🔴 紅隊":"🔵 藍隊")+"（"+(VS.names[team]||"")+"）";
+}
+function histAdd(o,item,team,summoner){
+  var entry={hid:++histSeq,objId:o.id,name:o.name,icon:o.icon,team:team,
+    elem:o.elem,parts:item.parts?item.parts.slice():null,
+    summoner:summoner||"",at:Date.now(),
+    matchT:(VS.phase==="playing"?Math.round(120-VS.timeLeft):null),
+    alive:true,paused:false,marked:false,
+    power:o.power||vsPower(item),cost:costOf(item),
+    fx:item.fx||null,desc:item.desc||"",attrs:(item.attrs||[]).slice(),
+    hp:o.maxObjHp?Math.ceil(o.objHp):null,maxHp:o.maxObjHp?Math.ceil(o.maxObjHp):null};
+  o.histId=entry.hid;
+  VS.history.unshift(entry);
+  if(VS.history.length>60)VS.history.length=60;
+  renderHistory();
+  return entry;
+}
+function histEntryOfObj(o){
+  return VS.history.find(function(e){return e.hid===o.histId||e.objId===o.id;})||null;
+}
+function histFindObj(entry){
+  if(!entry)return null;
+  return objects.find(function(o){return o.id===entry.objId&&!o.dead;})||null;
+}
+function histOnObjRemoved(o){
+  var e=histEntryOfObj(o);
+  if(e&&e.alive){e.alive=false;e.paused=false;renderHistory();
+    if(VS.mode==="host")vsBroadcast();}
+}
+function histSnapshot(){
+  return VS.history.map(function(e){
+    var o=histFindObj(e), c={};
+    for(var k in e)c[k]=e[k];
+    c.alive=!!o;
+    if(o){c.paused=!!o.paused;c.marked=!!o.marked;
+      c.hp=o.maxObjHp?Math.max(0,Math.ceil(o.objHp)):null;
+      c.maxHp=o.maxObjHp?Math.ceil(o.maxObjHp):null;}
+    return c;
+  });
+}
+function canControlTeam(team){
+  if(team==null)return {ok:true,reason:""};
+  if(VS.mode==="solo"||VS.mode==="lobby")return {ok:true,reason:""};
+  if(VS.mode==="local")return {ok:true,reason:"同裝置雙人：這是"+teamLabel(team)+"的物件"};
+  if(VS.mode==="ai")return team===0?{ok:true,reason:""}:
+    {ok:false,reason:"這是電腦隊伍的物件，不能刪除或暫停，只能看詳細與標記"};
+  if(VS.mode==="host")return {ok:false,
+    reason:"主畫面是裁判台，不能刪玩家物件；請玩家用自己手機操作自己的物件"};
+  if(VS.mode==="guest")return team===VS.guestTeam?{ok:true,reason:""}:
+    {ok:false,reason:"這是對手的物件，不能刪除或暫停，只能看詳細與標記"};
+  return {ok:true,reason:""};
+}
+function canControlObj(o){ return canControlTeam(o?o.team:null); }
+function setObjPaused(o,paused,auto){
+  if(!o||o.dead)return;
+  o.paused=!!paused;
+  o.pauseUntil=paused?Date.now()+12000:0;
+  o.el.classList.toggle("paused-obj",o.paused);
+  var e=histEntryOfObj(o); if(e)e.paused=o.paused;
+  renderHistory();
+  var msg=(paused?"⏸️「"+o.name+"」暫停移動（12 秒後自動繼續）":
+    (auto?"▶️「"+o.name+"」自動繼續移動":"▶️「"+o.name+"」繼續移動"));
+  if(VS.phase==="playing")vsLog(msg); else say(msg);
+  if(VS.mode==="host")vsBroadcast();
+}
+function setObjMarked(o,marked){
+  if(!o||o.dead)return;
+  o.marked=!!marked;
+  o.el.classList.toggle("marked",o.marked);
+  var e=histEntryOfObj(o); if(e)e.marked=o.marked;
+  renderHistory();
+  say(marked?"📌 已標記「"+o.name+"」，方便追蹤":"已取消標記「"+o.name+"」");
+  if(VS.mode==="host")vsBroadcast();
+}
+function confirmDeleteObj(o){
+  var perm=canControlObj(o);
+  if(!perm.ok){say("⚠️ "+perm.reason);return false;}
+  showConfirm("🗑️ 刪除場上物件「"+o.icon+" "+o.name+"」？"+
+    (o.team!=null?"這是"+teamLabel(o.team)+"的物件，":"")+
+    "刪除不退靈力，召喚紀錄會保留並標示已倒下。",
+    function(){
+      removeObj(o);
+      var msg="🗑️「"+o.name+"」已被刪除（不退靈力）";
+      if(VS.phase==="playing")vsLog(msg); else say(msg);
+      if(VS.mode==="host")vsBroadcast();
+    });
+  return true;
+}
+function deleteRecord(entry){
+  VS.history=VS.history.filter(function(e){return e.hid!==entry.hid;});
+  renderHistory();
+  say("🧾 已刪除「"+entry.name+"」的召喚紀錄（場上物件不受影響）");
+  if(VS.mode==="host")vsBroadcast();
+}
+function clearRecords(){
+  if(VS.mode==="guest"){guestSendHist("clearRecords",0);return;}
+  if(!VS.history.length)return;
+  showConfirm("🧾 清除全部召喚紀錄？只刪紀錄，場上物件不會消失。",
+    function(){VS.history=[];renderHistory();say("🧾 召喚紀錄已清除（場上物件不受影響）");
+      if(VS.mode==="host")vsBroadcast();});
+}
+function locateEntry(entry){
+  if(VS.mode==="guest"){guestSendHist("locate",entry.hid);return;}
+  var o=histFindObj(entry);
+  if(!o){say("「"+entry.name+"」已經倒下了，場上找不到它。");return;}
+  scene.scrollIntoView({behavior:"smooth",block:"center"});
+  o.el.classList.remove("locate-flash"); void o.el.offsetWidth;
+  o.el.classList.add("locate-flash");
+  select(o);
+  say("🎯「"+o.name+"」在這裡！（"+teamLabel(o.team)+"）");
+}
+function guestSendHist(action,hid){
+  if(VS.guestConn&&VS.guestConn.open)
+    VS.guestConn.send({t:"histAction",action:action,hid:hid});
+  else vsGuestLog("⚠️ 還沒連上對戰板。");
+}
+/* 主畫面處理手機的紀錄/物件操作請求，驗證隊伍（防作弊） */
+function histGuestAction(team,action,hid){
+  if(action==="clearRecords"){
+    var before=VS.history.length;
+    VS.history=VS.history.filter(function(e){return e.team!==team;});
+    renderHistory();
+    return {ok:true,msg:"🧾 已清除你的召喚紀錄 "+(before-VS.history.length)+" 筆（場上物件不受影響）"};
+  }
+  var entry=VS.history.find(function(e){return e.hid===hid;});
+  if(!entry)return {ok:false,msg:"找不到這筆紀錄。"};
+  var o=histFindObj(entry);
+  if(action==="locate"){
+    if(!o)return {ok:false,msg:"「"+entry.name+"」已經倒下了。"};
+    o.el.classList.remove("locate-flash"); void o.el.offsetWidth;
+    o.el.classList.add("locate-flash");
+    vsLog("🎯 "+VS.names[team]+" 定位了「"+o.name+"」");
+    return {ok:true,msg:"🎯 已在對戰板上高亮「"+o.name+"」"};
+  }
+  if(action==="deleteRecord"){
+    if(entry.team!==team)return {ok:false,msg:"只能刪除自己隊伍的召喚紀錄。"};
+    deleteRecord(entry);
+    return {ok:true,msg:"🧾 已刪除「"+entry.name+"」的紀錄（場上物件不受影響）"};
+  }
+  if(action==="mark"){
+    if(!o)return {ok:false,msg:"「"+entry.name+"」已經倒下了。"};
+    setObjMarked(o,!o.marked);
+    return {ok:true,msg:(o.marked?"📌 已標記「":"已取消標記「")+o.name+"」"};
+  }
+  if(action==="pause"||action==="deleteObject"){
+    if(entry.team!==team)
+      return {ok:false,msg:"這是對手的物件，不能刪除或暫停，只能看詳細與標記。"};
+    if(!o)return {ok:false,msg:"「"+entry.name+"」已經倒下了。"};
+    if(action==="pause"){
+      setObjPaused(o,!o.paused);
+      return {ok:true,msg:(o.paused?"⏸️ 已暫停「":"▶️ 已繼續「")+o.name+"」"};
+    }
+    removeObj(o);
+    vsLog("🗑️ "+VS.names[team]+" 刪除了自己的「"+entry.name+"」（不退靈力）");
+    return {ok:true,msg:"🗑️ 已刪除「"+entry.name+"」（不退靈力）"};
+  }
+  return {ok:false,msg:"不支援的操作。"};
+}
+/* ---- 紀錄列表 UI（對戰板橫條 / 手機控制器 / 單人面板） ---- */
+function histItemHtml(e){
+  var elem=e.elem?ELEMS[ELEM_IDX[e.elem]]:null;
+  var state=!e.alive?'<span class="hstate">已倒下</span>':
+    e.paused?'<span class="hstate paused">⏸️ 暫停中</span>':
+    '<span class="hstate">存活</span>';
+  var sub=(elem?elem.name+"屬性":"")+
+    (e.parts?"・"+e.parts.join("＋"):"")+
+    "・"+escHtml(e.summoner||teamLabel(e.team))+
+    (e.marked?"・📌":"");
+  return '<span class="hic">'+e.icon+'</span><span><span class="hname">'+
+    escHtml(e.name)+' '+state+'</span><br><span class="hsub">'+sub+
+    '</span></span><button type="button" class="hdel" title="刪除這筆紀錄（不刪場上物件）" aria-label="刪除紀錄">✕</button>';
+}
+function renderHistory(){
+  var sig=VS.mode+"|"+VS.guestTeam+"|"+VS.history.map(function(e){
+    return e.hid+":"+(e.alive?1:0)+(e.paused?1:0)+(e.marked?1:0)+":"+e.name+":"+e.team;
+  }).join(",");
+  if(sig===histSig)return;
+  histSig=sig;
+  [["histStripList",false],["guestHistList",true],["soloHistList",true]].forEach(function(pair){
+    var box=document.getElementById(pair[0]); if(!box)return;
+    box.innerHTML="";
+    if(!VS.history.length){
+      box.innerHTML='<div class="hist-empty">還沒有召喚紀錄，召喚後會馬上出現在這裡。</div>';
+      return;
+    }
+    VS.history.forEach(function(e){
+      var d=document.createElement("div");
+      d.className="hist-item"+(e.team!=null?" t"+e.team:"")+(e.alive?"":" dead");
+      d.setAttribute("role","button"); d.tabIndex=0;
+      d.title="點一下定位場上物件；長按出選單";
+      d.innerHTML=histItemHtml(e);
+      attachHistItemEvents(d,e);
+      box.appendChild(d);
+    });
+  });
+  document.querySelectorAll(".hist-count").forEach(function(el){
+    el.textContent=VS.history.length?"（"+VS.history.length+"）":"";
+  });
+}
+function attachHistItemEvents(el,entry){
+  var del=el.querySelector(".hdel");
+  if(del){
+    del.addEventListener("pointerdown",function(ev){ev.stopPropagation();});
+    del.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      if(VS.mode==="guest"){
+        if(entry.team!==VS.guestTeam){vsGuestLog("⚠️ 只能刪除自己隊伍的召喚紀錄。");return;}
+        guestSendHist("deleteRecord",entry.hid);
+      }else deleteRecord(entry);
+    });
+  }
+  var timer=null,sx=0,sy=0,longPressed=false;
+  el.addEventListener("contextmenu",function(ev){ev.preventDefault();});
+  el.addEventListener("pointerdown",function(ev){
+    sx=ev.clientX; sy=ev.clientY; longPressed=false;
+    timer=setTimeout(function(){
+      longPressed=true;
+      openRadialForEntry(entry,sx,sy);
+    },520);
+  });
+  el.addEventListener("pointermove",function(ev){
+    if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>12&&timer){clearTimeout(timer);timer=null;}
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){
+    el.addEventListener(t,function(){if(timer){clearTimeout(timer);timer=null;}});
+  });
+  el.addEventListener("click",function(){
+    if(longPressed){longPressed=false;return;}
+    locateEntry(entry);
+  });
+}
+function histInitUI(){
+  var strip=document.createElement("div"); strip.id="histStrip";
+  strip.innerHTML='<div class="hist-head">📜 召喚紀錄<span class="hist-count"></span>'+
+    '<span style="font-weight:800;color:var(--muted);font-size:12px">點紀錄定位・長按物件或紀錄出選單</span>'+
+    '<span class="sp"></span><button type="button" class="hist-clear" data-clear="1">清除紀錄</button></div>'+
+    '<div class="hist-list" id="histStripList"></div>';
+  scene.parentNode.insertBefore(strip,scene.nextSibling);
+  var guest=document.createElement("div"); guest.id="guestHist";
+  guest.innerHTML='<div class="hist-head">📜 召喚紀錄<span class="hist-count"></span>'+
+    '<span style="font-weight:800;color:var(--muted);font-size:12px">點紀錄在對戰板定位・長按出選單</span>'+
+    '<span class="sp"></span><button type="button" class="hist-clear" data-clear="1">清除我的紀錄</button></div>'+
+    '<div class="hist-list vertical" id="guestHistList"></div>';
+  var rematch=$("guestRematchRow");
+  rematch.parentNode.insertBefore(guest,rematch);
+  var solo=document.createElement("div"); solo.id="soloHist";
+  solo.innerHTML='<div class="hist-head">📜 召喚紀錄<span class="hist-count"></span>'+
+    '<span class="sp"></span><button type="button" class="hist-clear" data-clear="1">清除紀錄</button></div>'+
+    '<div class="hist-list vertical" id="soloHistList"></div>';
+  var panel=document.querySelector(".panel");
+  panel.insertBefore(solo,panel.querySelector(".tabs"));
+  document.querySelectorAll("[data-clear]").forEach(function(b){
+    b.onclick=clearRecords;
+  });
+  histSig=""; renderHistory();
+}
+/* ---- 環狀選單 ---- */
+var radialOverlay=null;
+function closeRadial(){ if(radialOverlay)radialOverlay.classList.remove("on"); }
+function openRadial(cx,cy,centerIcon,items,note){
+  if(!radialOverlay){
+    radialOverlay=document.createElement("div"); radialOverlay.id="radialOverlay";
+    radialOverlay.addEventListener("pointerdown",function(e){
+      if(e.target===radialOverlay)closeRadial();
+    });
+    document.body.appendChild(radialOverlay);
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape"){closeRadial();closeDetail();closeConfirm();}
+    });
+  }
+  var margin=122;
+  cx=Math.max(margin,Math.min(window.innerWidth-margin,cx));
+  cy=Math.max(margin+18,Math.min(window.innerHeight-margin-34,cy));
+  radialOverlay.innerHTML="";
+  var center=document.createElement("div"); center.className="radial-center";
+  center.textContent=centerIcon;
+  center.style.left=cx+"px"; center.style.top=cy+"px";
+  radialOverlay.appendChild(center);
+  if(note){
+    var n=document.createElement("div"); n.className="radial-note";
+    n.textContent=note;
+    n.style.left=cx+"px"; n.style.top=(cy+112)+"px";
+    radialOverlay.appendChild(n);
+  }
+  var radius=96;
+  items.forEach(function(it,i){
+    var ang=-Math.PI/2+i*(Math.PI*2/items.length);
+    var b=document.createElement("button"); b.type="button";
+    b.className="radial-btn"+(it.danger?" danger":"");
+    b.innerHTML='<span class="ric">'+it.icon+'</span><span class="rlab">'+it.label+'</span>';
+    b.style.left=cx+"px"; b.style.top=cy+"px";
+    b.style.transform="translate(0,0) scale(.4)";
+    if(it.disabled){b.disabled=true; if(it.reason)b.title=it.reason;}
+    b.onclick=function(){closeRadial(); if(it.fn)it.fn();};
+    radialOverlay.appendChild(b);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      b.style.opacity=it.disabled?"":"1";
+      b.style.transform="translate("+Math.round(Math.cos(ang)*radius)+"px,"+
+        Math.round(Math.sin(ang)*radius)+"px) scale(1)";
+    });});
+  });
+  radialOverlay.classList.add("on");
+  tone(880,0.08,"sine",0.05);
+}
+function openRadialForObj(o,x,y){
+  if(o.dead)return;
+  select(o);
+  var perm=canControlObj(o);
+  var entry=histEntryOfObj(o);
+  openRadial(x,y,o.icon,[
+    {icon:"ℹ️",label:"詳細內容",fn:function(){showDetail(entry,o);}},
+    {icon:o.paused?"▶️":"⏸️",label:o.paused?"繼續移動":"暫停移動",
+      disabled:!perm.ok,reason:perm.reason,
+      fn:function(){setObjPaused(o,!o.paused);}},
+    {icon:"📌",label:o.marked?"取消標記":"標記追蹤",
+      fn:function(){setObjMarked(o,!o.marked);}},
+    {icon:"🗑️",label:"刪除物件",danger:true,
+      disabled:!perm.ok,reason:perm.reason,
+      fn:function(){confirmDeleteObj(o);}}
+  ],o.icon+" "+o.name+"・"+teamLabel(o.team)+(!perm.ok?"・"+perm.reason:""));
+}
+function openRadialForEntry(entry,x,y){
+  var o=histFindObj(entry);
+  var perm=canControlTeam(entry.team);
+  var guest=VS.mode==="guest";
+  var items=[
+    {icon:"ℹ️",label:"詳細內容",fn:function(){showDetail(entry,o);}},
+    {icon:"🎯",label:"定位物件",disabled:!entry.alive,
+      reason:"已經倒下了",fn:function(){locateEntry(entry);}}
+  ];
+  if(entry.alive){
+    items.push({icon:entry.paused?"▶️":"⏸️",label:entry.paused?"繼續移動":"暫停移動",
+      disabled:!perm.ok,reason:perm.reason,
+      fn:function(){
+        if(guest)guestSendHist("pause",entry.hid);
+        else if(o)setObjPaused(o,!o.paused);
+      }});
+    items.push({icon:"📌",label:entry.marked?"取消標記":"標記追蹤",
+      fn:function(){
+        if(guest)guestSendHist("mark",entry.hid);
+        else if(o)setObjMarked(o,!o.marked);
+      }});
+    items.push({icon:"🗑️",label:"刪除物件",danger:true,
+      disabled:!perm.ok,reason:perm.reason,
+      fn:function(){
+        if(guest){
+          showConfirm("🗑️ 刪除場上物件「"+entry.icon+" "+entry.name+"」？不退靈力，紀錄會保留。",
+            function(){guestSendHist("deleteObject",entry.hid);});
+        }else if(o)confirmDeleteObj(o);
+      }});
+  }
+  items.push({icon:"🧾",label:"刪除紀錄",
+    disabled:guest&&entry.team!==VS.guestTeam,
+    reason:"只能刪除自己隊伍的召喚紀錄",
+    fn:function(){
+      if(guest)guestSendHist("deleteRecord",entry.hid);
+      else deleteRecord(entry);
+    }});
+  openRadial(x,y,entry.icon,items,
+    entry.icon+" "+entry.name+"・"+teamLabel(entry.team)+
+    (entry.alive?"":"・已倒下")+(!perm.ok&&entry.alive?"・"+perm.reason:""));
+}
+/* ---- 詳細內容彈窗 + 確認彈窗 ---- */
+var detailOverlay=null,detailTimer=null,confirmOverlay=null;
+function closeDetail(){
+  if(detailOverlay)detailOverlay.classList.remove("on");
+  if(detailTimer){clearInterval(detailTimer);detailTimer=null;}
+}
+function closeConfirm(){ if(confirmOverlay)confirmOverlay.classList.remove("on"); }
+function showConfirm(text,onYes){
+  if(!confirmOverlay){
+    confirmOverlay=document.createElement("div"); confirmOverlay.id="confirmOverlay";
+    confirmOverlay.innerHTML='<div class="inner"><p id="confirmText" style="font-weight:900;line-height:1.7;margin:4px 0"></p>'+
+      '<div class="detail-actions"><button type="button" class="vs-btn ghost" id="confirmNo">取消</button>'+
+      '<button type="button" class="vs-btn" id="confirmYes">確定</button></div></div>';
+    document.body.appendChild(confirmOverlay);
+    confirmOverlay.addEventListener("pointerdown",function(e){
+      if(e.target===confirmOverlay)closeConfirm();
+    });
+  }
+  $("confirmText").textContent=text;
+  $("confirmNo").onclick=closeConfirm;
+  $("confirmYes").onclick=function(){closeConfirm(); onYes();};
+  confirmOverlay.classList.add("on");
+}
+function elemHint(elem){
+  if(!elem)return "";
+  var name=function(id){return ELEMS[ELEM_IDX[id]].name;};
+  var genBy=Object.keys(GENERATES).find(function(k){return GENERATES[k]===elem;});
+  var ctlBy=Object.keys(CONTROLS).find(function(k){return CONTROLS[k]===elem;});
+  return name(elem)+"生"+name(GENERATES[elem])+"、被"+name(genBy)+"生；"+
+    name(elem)+"剋"+name(CONTROLS[elem])+"、被"+name(ctlBy)+"剋";
+}
+function showDetail(entry,o){
+  if(!entry&&o)entry=histEntryOfObj(o);
+  if(!entry&&!o)return;
+  var d=entry||{name:o.name,icon:o.icon,team:o.team,elem:o.elem,parts:o.parts,
+    summoner:o.summoner,at:o.summonedAt,alive:true,paused:o.paused,marked:o.marked,
+    power:o.power,cost:null,fx:o.comboFx,desc:o.comboDesc,attrs:o.attrs};
+  if(!detailOverlay){
+    detailOverlay=document.createElement("div"); detailOverlay.id="detailOverlay";
+    detailOverlay.addEventListener("pointerdown",function(e){
+      if(e.target===detailOverlay)closeDetail();
+    });
+    document.body.appendChild(detailOverlay);
+  }
+  var perm=canControlTeam(d.team);
+  var guest=VS.mode==="guest";
+  var alive=o?!o.dead:d.alive;
+  var hpText=function(){
+    if(o&&o.maxObjHp)return Math.max(0,Math.ceil(o.objHp))+" / "+Math.ceil(o.maxObjHp);
+    if(d.hp!=null&&d.maxHp)return d.hp+" / "+d.maxHp+(alive?"":"（倒下時）");
+    return alive?"—（單人練習不扣血）":"已倒下";
+  };
+  var timeText=d.matchT!=null?("對戰開始後 "+Math.floor(d.matchT/60)+":"+
+      (d.matchT%60<10?"0":"")+(d.matchT%60)):
+    new Date(d.at||Date.now()).toLocaleTimeString("zh-TW",{hour12:false});
+  var rows=[
+    ["組合來源",d.parts?d.parts.join(" ＋ "):"單一召喚"],
+    ["五行屬性",(d.elem?ELEMS[ELEM_IDX[d.elem]].name+"屬性":"—")+
+      (d.elem?"（"+elemHint(d.elem)+"）":"")],
+    ["強度","⚔️ "+(d.power||"—")],
+    ["目前血量",'<span id="detailHp">'+hpText()+"</span>"],
+    ["召喚費用",d.cost?costText(d.cost):"—"],
+    ["特殊效果",(d.fx&&FX_NAME[d.fx]?FX_NAME[d.fx]:"無")+
+      (d.desc?"・"+escHtml(d.desc):"")],
+    ["召喚者",escHtml(d.summoner||teamLabel(d.team))+"・"+teamLabel(d.team)],
+    ["召喚時間",timeText],
+    ["目前狀態",!alive?"💀 已倒下":(o?o.paused:d.paused)?"⏸️ 暫停移動中":"🏃 移動中"+
+      ((o?o.marked:d.marked)?"・📌 已標記":"")]
+  ];
+  detailOverlay.innerHTML='<div class="inner">'+
+    '<div class="detail-head"><span class="dic">'+d.icon+'</span><div><h2>'+
+    escHtml(d.name)+'</h2><div style="color:var(--muted);font-weight:800">'+
+    teamLabel(d.team)+'</div></div></div>'+
+    '<div class="detail-rows">'+rows.map(function(r){
+      return '<div class="row"><span class="k">'+r[0]+'</span><span>'+r[1]+'</span></div>';
+    }).join("")+"</div>"+
+    (!perm.ok&&alive?'<p style="color:#d63a2f;font-weight:900">⚠️ '+perm.reason+"</p>":"")+
+    '<div class="detail-actions">'+
+    (alive?'<button type="button" class="vs-btn ghost" id="dLocate">🎯 定位</button>':"")+
+    (alive?'<button type="button" class="vs-btn ghost" id="dPause" '+(perm.ok?"":"disabled")+">"+
+      ((o?o.paused:d.paused)?"▶️ 繼續移動":"⏸️ 暫停移動")+"</button>":"")+
+    (alive?'<button type="button" class="vs-btn ghost" id="dMark">'+
+      ((o?o.marked:d.marked)?"📌 取消標記":"📌 標記追蹤")+"</button>":"")+
+    (alive?'<button type="button" class="vs-btn" id="dDelete" '+(perm.ok?"":"disabled")+
+      ' style="background:linear-gradient(135deg,#e8433f,#b91c1c)">🗑️ 刪除物件</button>':"")+
+    '<button type="button" class="vs-btn" id="dClose">關閉</button></div></div>';
+  detailOverlay.classList.add("on");
+  $("dClose").onclick=closeDetail;
+  var b;
+  if(b=$("dLocate"))b.onclick=function(){closeDetail(); if(entry)locateEntry(entry);};
+  if(b=$("dPause"))b.onclick=function(){
+    closeDetail();
+    if(guest)guestSendHist("pause",entry.hid);
+    else if(o)setObjPaused(o,!o.paused);
+  };
+  if(b=$("dMark"))b.onclick=function(){
+    closeDetail();
+    if(guest)guestSendHist("mark",entry.hid);
+    else if(o)setObjMarked(o,!o.marked);
+  };
+  if(b=$("dDelete"))b.onclick=function(){
+    closeDetail();
+    if(guest)showConfirm("🗑️ 刪除場上物件「"+d.icon+" "+d.name+"」？不退靈力，紀錄會保留。",
+      function(){guestSendHist("deleteObject",entry.hid);});
+    else if(o)confirmDeleteObj(o);
+  };
+  if(detailTimer)clearInterval(detailTimer);
+  if(o&&o.maxObjHp)detailTimer=setInterval(function(){
+    var el=$("detailHp"); if(el)el.textContent=hpText();
+  },300);
+}
+histInitUI();
+
 window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   start:vsStart,reset:vsResetMatch,tick:vsTick,aiAct:vsAiAct,
   damageBase:vsDamageBase,lookup:vsLookup,power:vsPower,cost:costOf,
@@ -3267,7 +3868,12 @@ window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   elemOf:elemOf,relation:elemRelation,counter:vsCounterMult,
   objects:function(){return objects;},vocab:VOCAB,vocabList:VOCAB_LIST,
   dexLoad:dexLoad,soloSpeech:soloSpeech,voiceBoxes:voiceBoxes,
-  feedVoice:function(id,text){if(voiceBoxes[id])voiceBoxes[id].feed(text);}};
+  feedVoice:function(id,text){if(voiceBoxes[id])voiceBoxes[id].feed(text);},
+  history:function(){return VS.history;},histAction:histGuestAction,
+  openRadialForObj:openRadialForObj,openRadialForEntry:openRadialForEntry,
+  showDetail:showDetail,canControlTeam:canControlTeam,speedScale:vsSpeedScale,
+  setPaused:setObjPaused,setMarked:setObjMarked,deleteRecord:deleteRecord,
+  renderHistory:renderHistory,closeRadial:closeRadial};
 vsInit();
 
 requestAnimationFrame(loop);
