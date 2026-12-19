@@ -576,6 +576,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
     </ul>
     <div class="elem-diagram">🔥火剋🌪️風剋⚡雷剋🪨土剋💧水剋🔥火<br>❄️冰剋🌪️風・💧水，怕🔥火｜✨光 ⇄ 🌑闇 互相相剋<br>屬性反應：風＋火＝火焰龍捲・雷＋水＝感電・冰＋風＝暴風雪・光＋闇＝湮滅爆發</div>
     <ul class="vs-rules">
+      <li><b>想像召喚</b>：名單外也可以！想召喚什麼就直接說，例如「召喚棒子」「火焰棒」「飛行掃把」，遊戲會依關鍵字自動推導屬性與跑道（棒子＝土屬性・陸地）。強力名字費用較高、強度有上限，不會無敵。</li>
       <li><b>想像組合</b>：一句話說兩個詞，會組合成一個新創造物。屬性反應會強化或爆發（風擴散火與冰、雷遇水感電、土加水變沼澤）。例如水＋樹＝開花巨樹。其他組合……自己想像，說說看就知道！發現的組合會記進上方「📖 圖鑑」。</li>
       <li><b>對戰</b>：平板開房間、兩支手機掃 QR 加入；創造物往對方基地推進，碰在一起自動複合（火燒衣服、狗吃骨頭…），衝進基地扣血，血量 100、一局 2 分鐘。</li>
       <li><b>陸海空三跑道</b>：✈️ 空中（鳥、飛機、雲、龍）、🌊 海上（魚、船、海浪）、🌱 陸地（狗、樹、石頭）各走各的，不同跑道擦身而過不打架；青蛙、烏龜、企鵝等兩棲能攔截海＋陸兩路，爆炸等範圍效果會波及相鄰跑道（傷害減半）。三路都能衝進基地，守方要顧好三路！</li>
@@ -721,7 +722,10 @@ var ALIASES={"汽車":"車","轎車":"車","自行車":"腳踏車","單車":"腳
  "冰塊":"冰","火焰":"火","水桶":"水桶","木材":"木頭","樹木":"樹","花朵":"花","蘋果樹":"樹",
  "電視機":"電視","行動電話":"手機","筆記型電腦":"電腦","飛機場":"車站","屋子":"房子","房屋":"房子",
  "小朋友":"小孩","嬰兒":"寶寶","爺爺":"老人","奶奶":"老人","警察叔叔":"警察","蛋糕店":"商店",
- "光":"太陽","闇":"月亮","暗":"月亮","土":"石頭","足球員":"人","籃球員":"人","吉他手":"歌手","鋼琴家":"歌手","廚房":"房子","浴室":"浴缸"};
+ "光":"太陽","闇":"月亮","暗":"月亮","土":"石頭","足球員":"人","籃球員":"人","吉他手":"歌手","鋼琴家":"歌手","廚房":"房子","浴室":"浴缸",
+ "雨傘":"傘","陽傘":"傘","鍋子":"平底鍋","炒鍋":"平底鍋","掃帚":"掃把","拖把":"掃把",
+ "沙發椅":"沙發","單人床":"床","雙人床":"床","抱枕":"枕頭","靠枕":"枕頭","木椅":"椅子",
+ "塑膠椅":"椅子","電鍋":"平底鍋","湯鍋":"平底鍋","水壺":"茶壺","熱水壺":"茶壺"};
 var VOCAB={}, VOCAB_LIST=[];
 CATS.forEach(function(cat,ci){
   var base=cat[1]?cat[1].split(" "):[];
@@ -961,7 +965,7 @@ function summon(item,x,y,quiet){
     fullUntil:0,wanderT:1.5+Math.random()*3,dir:Math.random()<0.5?-1:1,flag:{},team:null,power:0,objHp:0,maxObjHp:0,laneY:null,
     lane:laneInf.lane,lanes:laneInf.lanes.slice(),laneLabel:laneInf.label,laneIcon:laneInf.icon,
     laneJitter:(Math.random()-0.5)*0.05,
-    elem:elemId,comboFx:item.fx||null,parts:item.parts||null,comboDesc:item.desc||"",fxT2:0,paused:false,pauseUntil:0,marked:false,histId:0,summoner:"",summonedAt:Date.now()};
+    elem:elemId,imagined:!!item.imagined,comboFx:item.fx||null,parts:item.parts||null,comboDesc:item.desc||"",fxT2:0,paused:false,pauseUntil:0,marked:false,histId:0,summoner:"",summonedAt:Date.now()};
   if(has(o,"fire")){o.scale=1.05;}
   if(has(o,"heavy"))o.scale=1.25;
   if(item.combo)o.scale=1.28;
@@ -970,7 +974,7 @@ function summon(item,x,y,quiet){
   attachDrag(o);
   if(!quiet)spawnParticles(o.x,o.y,["✨","⭐","💫"],7,200,160);
   tone(620,0.16,"sine",0.1,990);
-  if(!quiet)say("✨ 召喚出「"+o.name+"」！"+(item.guessed?"（詞庫外新詞，屬性是猜的）":""));
+  if(!quiet)say(item.imagined?"✨想像召喚："+o.name+"（"+ELEMS[ELEM_IDX[elemId]].name+"屬性・"+laneInf.label+"）":"✨ 召喚出「"+o.name+"」！");
   if(objects.length>40){var first=objects.find(function(q){return q!==o&&!q.dragging;});
     if(first)removeObj(first,true);}
   return o;
@@ -2293,7 +2297,7 @@ renderTasks();
 function soloSpeech(text,box){
   var parsed=parseSpeech(text);
   if(!parsed.items.length){
-    var msg="聽不懂「"+text+"」，試試說："+parseSuggest(text);
+    var msg="聽不懂「"+text+"」，請說「召喚＋東西」，例如召喚棒子（名單外也可以想像召喚）";
     say("🎤 "+msg);
     if(box)box.setStatus(msg,true);
     return {ok:false,msg:msg};
@@ -2312,7 +2316,9 @@ function soloSpeech(text,box){
     floatText(o.x,o.y-40,"✨ "+item.name);
     spawnParticles(o.x,o.y,["✨","🌟","💫"],16,300,260);
   }
-  if(box)box.setStatus("✨ 已召喚「"+item.name+"」"+(item.combo?"（組合）":"")+
+  if(box)box.setStatus(item.imagined?
+    "✨想像召喚："+item.name+"（"+ELEMS[ELEM_IDX[elemOf(item)]].name+"屬性・"+laneOfItem(item).label+"）":
+    "✨ 已召喚「"+item.name+"」"+(item.combo?"（組合）":"")+
     "｜屬性 "+ELEMS[ELEM_IDX[elemOf(item)]].name+"｜費用 "+costText(costOf(item))+"（練習無限）");
   return {ok:true,item:item,discovery:isNew};
 }
@@ -2537,27 +2543,197 @@ function parseDict(){
   entries.sort(function(a,b){return b.key.length-a.key.length;});
   PARSE_DICT=entries; return entries;
 }
-function parseSpeech(text){
-  var raw=String(text||"");
-  var t=raw.replace(/[\s，。！？、,.!?;；:：「」『』（）()~～…·\-—]/g,"");
-  var dict=parseDict(), found=[], i=0;
-  while(i<t.length&&found.length<3){
+/* ---------- 開放詞彙「想像召喚」 ----------
+   用講的根本不可能先查名單：已知詞先最長匹配，找不到不拒絕，
+   依關鍵字推導八屬性/跑道/類別 emoji/強度/費用，強度封頂、費用 1~3。
+   推導結果記入本機自訂詞庫，下次說同一個詞結果一致；
+   對戰由主畫面解析並廣播紀錄，雙方看到的一致。 */
+var CUSTOM_KEY="textMagicCustomWordsV1";
+function customLoad(){
+  try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||"{}");}catch(e){return {};}
+}
+function customSave(name,item){
+  try{
+    var db=customLoad();
+    db[name]={elem:item.elem,lane:item.lane,lanes:item.lanes,icon:item.icon,
+      power:item.power,cost:item.cost,attrs:item.attrs};
+    localStorage.setItem(CUSTOM_KEY,JSON.stringify(db));
+  }catch(e){}
+}
+var STRONG_WORDS=["超級","無敵","毀滅","宇宙","究極","傳說","神級","魔王","巨大","核彈","核","炸彈","大砲","砲","炮","龍"];
+function imagineItem(name){
+  name=String(name||"").trim();
+  if(!name)return null;
+  var saved=customLoad()[name];
+  if(saved&&ELEM_IDX[saved.elem]!=null){
+    return {name:name,icon:saved.icon||"✨",cat:-3,attrs:(saved.attrs||[]).slice(),
+      elem:saved.elem,subElem:SUB_FALLBACK[saved.elem],lane:saved.lane,
+      lanes:(saved.lanes||[saved.lane]).slice(),power:saved.power,
+      cost:saved.cost,imagined:true,
+      desc:"想像召喚：名單外的東西，依關鍵字推導屬性與跑道"};
+  }
+  var n=name, attrs={}, icon="✨", power=10, lane="land", lanes=["land"];
+  function add(){for(var i=0;i<arguments.length;i++)attrs[arguments[i]]=1;}
+  /* 類別判定（先決定 emoji/基礎強度/跑道） */
+  var isWeapon=/棒|棍|錘|匕首|劍|刀|槍|砲|炮|斧|矛|弓|鞭|盾|拳套|武器|炸彈|手榴彈/.test(n)&&!/冰棒|棒棒糖/.test(n);
+  var isBroom=/掃把|掃帚/.test(n);
+  if(isBroom){icon="🧹";power=10;add("wood","flam");}
+  else if(/球棒/.test(n)){icon="🏏";power=13;add("weapon","wood");}
+  else if(/冰棒/.test(n)){icon="🍦";power=9;add("food","ice");}
+  else if(/棒|棍/.test(n)){icon="🪵";power=12;add("weapon","wood");}
+  else if(/錘/.test(n)){icon="🔨";power=14;add("weapon","metal","heavy");}
+  else if(/匕首|劍/.test(n)){icon="🗡️";power=14;add("weapon","metal");}
+  else if(/刀/.test(n)){icon="🔪";power=12;add("weapon","metal");}
+  else if(/槍/.test(n)){icon="🔫";power=15;add("weapon","metal");}
+  else if(/砲|炮|炸彈|手榴彈|核/.test(n)){icon="💣";power=16;add("weapon","explosive");}
+  else if(/斧/.test(n)){icon="🪓";power=13;add("weapon","metal");}
+  else if(/弓/.test(n)){icon="🏹";power=13;add("weapon","wood");}
+  else if(/盾/.test(n)){icon="🛡️";power=11;add("weapon","metal","heavy");}
+  else if(/遙控|電器|螢幕|鍵盤|滑鼠|充電|插座|喇叭|耳機|平板|手錶|鬧鐘/.test(n)){
+    icon="📺";power=10;add("electronic","metal");}
+  else if(/飛機|直升機|火箭|飛碟|熱氣球|氣球|風箏/.test(n)){
+    icon=/火箭/.test(n)?"🚀":/氣球/.test(n)?"🎈":"✈️";power=15;
+    add("vehicle","flyer","light");lane="air";lanes=["air"];}
+  else if(/船|艇|潛水|帆/.test(n)){icon="⛵";power=14;add("vehicle","swimmer");
+    lane="sea";lanes=["sea"];}
+  else if(/車|機車|腳踏車/.test(n)){icon="🚗";power=14;add("vehicle","metal","heavy");}
+  else if(/蛙|龜|蟹|鴨|鵝|企鵝|河馬|水獺|鱷/.test(n)){
+    icon=/蛙/.test(n)?"🐸":/龜/.test(n)?"🐢":/蟹/.test(n)?"🦀":/企鵝/.test(n)?"🐧":"🦆";
+    power=12;add("living","swimmer");lane="sea";lanes=["sea","land"];}
+  else if(/魚|鯨|鯊|章魚|海豚|蝦|貝|水母|海星/.test(n)){
+    icon="🐟";power=12;add("living","swimmer");lane="sea";lanes=["sea"];}
+  else if(/鳥|鷹|鴿|蝴蝶|蜜蜂|蝙蝠|蜻蜓/.test(n)){
+    icon="🐦";power=11;add("living","flyer","light");lane="air";lanes=["air"];}
+  else if(/龍/.test(n)&&!/恐龍/.test(n)){icon="🐉";power=17;
+    add("living","magic","flyer");lane="air";lanes=["air","land"];}
+  else if(/獸|犬|貓|熊|虎|獅|狼|兔|鼠|豬|牛|羊|馬|猴|象|鹿|狐|雞|鴨/.test(n)){
+    icon="🐾";power=12;add("living");}
+  else if(/花|草|樹|藤|葉|竹|菇|果樹|盆栽/.test(n)){
+    icon="🌿";power=9;add("plant","flam");}
+  else if(/糖|餅|飯|麵|蛋糕|巧克力|冰淇淋|冰棒|飲料|果汁|奶茶/.test(n)){
+    icon="🍬";power=8;add("food");}
+  else if(/椅|桌|床|櫃|沙發|枕頭|棉被|地毯|鍋|碗|盤|杯|瓶|傘|包|帽|衣|鞋/.test(n)){
+    icon=/鍋/.test(n)?"🍳":/傘/.test(n)?"☂️":/枕頭|床/.test(n)?"🛏️":"🪑";
+    power=9;add("wood","flam");}
+  else if(/書|紙|筆|信|卡片|地圖/.test(n)){icon="📚";power=8;add("paper","flam","light");}
+  else if(/石|岩|磚|山|鑽石|水晶|寶石/.test(n)){icon="🪨";power=12;add("stone","heavy");}
+  else if(/魔法|法杖|咒|精靈|仙/.test(n)){icon="🪄";power=14;add("magic");}
+  if(isWeapon)add("weapon");
+  /* 屬性推導：元素關鍵字優先，其次類別預設，推不出預設土 */
+  var elem=null;
+  if(/火焰|烈焰|燃燒|火(?!車|柴|箭)|炎|熔岩|炸彈|核|砲|炮/.test(n))elem="fire";
+  else if(/雷電|閃電|電擊|雷|電(?!風扇|梯|影|腦|話|視)/.test(n))elem="thunder";
+  else if(/冰霜|冰雪|冰|雪|寒|凍|霜/.test(n))elem="ice";
+  else if(/暗影|黑暗|闇|暗|影|幽冥|地獄|惡魔|幽靈|毒/.test(n))elem="dark";
+  else if(/聖光|光輝|光|聖|天使|神聖/.test(n))elem="light";
+  else if(/水|海|浪|雨|泉|瀑|湖|河(?!馬)|潮/.test(n))elem="water";
+  else if(/飛行|飛天|風|龍捲|旋風|翅膀|雲/.test(n))elem="wind";
+  else if(/岩|石|土|地|鋼|鐵|金屬|沙/.test(n))elem="earth";
+  if(!elem){
+    if(attrs.plant)elem="wind";
+    else if(attrs.electronic)elem="thunder";
+    else if(attrs.swimmer)elem="water";
+    else if(attrs.flyer)elem="wind";
+    else if(attrs.magic)elem="light";
+    else elem="earth";
+  }
+  /* 元素關鍵字加一點強度；飛行關鍵字上空中跑道 */
+  if(/火焰|雷電|冰霜|暗影|聖光|烈焰|閃電/.test(n))power+=2;
+  if(/飛行|飛天|翅膀/.test(n)){lane="air";lanes=["air"];add("flyer","light");}
+  if(/潛水|海底/.test(n)){lane="sea";lanes=["sea"];add("swimmer");}
+  if(elem==="fire")add("fire");
+  if(elem==="ice")add("ice");
+  if(elem==="thunder")add("electric");
+  if(elem==="water")add("water");
+  if(elem==="wind")add("wind");
+  if(elem==="light"||elem==="dark")add("magic");
+  /* 強力關鍵字：費用提高、強度封頂；名字長短本身不加成 */
+  var strong=0;
+  STRONG_WORDS.forEach(function(w){if(n.indexOf(w)>=0)strong++;});
+  if(strong>=1)power+=3;
+  if(strong>=2)power+=3;
+  power=Math.min(strong>=2?22:strong===1?18:14,power); /* 想像召喚強度封頂 */
+  var costN=strong>=2?3:strong===1?2:1;  /* 費用 1~3 顆對應屬性 */
+  var cost={}; cost[elem]=costN;
+  var item={name:name,icon:icon,cat:-3,attrs:Object.keys(attrs),
+    elem:elem,subElem:SUB_FALLBACK[elem],lane:lane,lanes:lanes,
+    power:power,cost:cost,imagined:true,
+    desc:"想像召喚：名單外的東西，依關鍵字推導為"+
+      ELEMS[ELEM_IDX[elem]].name+"屬性・"+LANE_NAME[lane]+"跑道"};
+  customSave(name,item);
+  return item;
+}
+var SUMMON_VERB=/召喚|我要|我想要|想要|給我|變出|來一個|來一隻|來個|叫出|派出|放出|使用|請給我|幫我召喚/;
+var SENTENCE_WORDS=/今天|天氣|真好|好棒|謝謝|你好|早安|晚安|怎麼|為什麼|什麼|可以嗎|好嗎|是不是|有沒有|謝謝你|再見|拜拜|我覺得|我喜歡|我愛|肚子餓|好累|好開心|真開心|真漂亮|好漂亮/;
+function cleanSegment(seg){
+  var t=seg.replace(/^(請|幫我|我要|我想要|想要|給我|召喚|變出|叫出|派出|放出|使用|來)+/,"");
+  t=t.replace(/^(一個|一隻|一條|一把|一顆|一台|一張|一瓶|一碗|一雙|一對|一些|個|隻|條|把|顆|台|張)+/,"");
+  t=t.replace(/(出來|吧|喔|哦|啊|呀|呢|啦|了)+$/,"");
+  return t;
+}
+function knownSegment(seg){
+  if(VOCAB[seg])return VOCAB[seg];
+  if(ALIASES[seg]&&VOCAB[ALIASES[seg]])return VOCAB[ALIASES[seg]];
+  return null;
+}
+/* 整段能否完全切成已知詞（水樹→水+樹）；武器複合詞（水槍）不切，當單一想像物 */
+function segmentKnownParts(seg){
+  if(/槍|砲|炮|劍|刀|棒|棍|錘|匕首|掃把/.test(seg))return null;
+  var dict=parseDict(), parts=[], i=0;
+  while(i<seg.length){
     var hit=null;
     for(var j=0;j<dict.length;j++){
       var k=dict[j].key;
-      if(k.length<=t.length-i&&t.substr(i,k.length)===k){hit=dict[j];break;}
+      if(k.length>=2&&k.length<=seg.length-i&&seg.substr(i,k.length)===k){hit=dict[j];break;}
     }
-    if(hit){found.push(hit.item);i+=hit.key.length;}
-    else i++;
+    if(!hit)return null;
+    parts.push(hit.item); i+=hit.key.length;
   }
-  return {raw:raw,items:found};
+  return parts.length>=2?parts:null;
+}
+function parseSpeech(text){
+  var raw=String(text||"");
+  var t=raw.replace(/[\s，。！？、,.!?;；:：「」『』（）()~～…·\-—]/g,"");
+  if(!t)return {raw:raw,items:[]};
+  var hadVerb=SUMMON_VERB.test(t);
+  var body=t.replace(/^(請|幫我)+/,"");
+  /* 「用水澆樹」：用X澆/淋Y → X和Y */
+  var pour=body.match(/^用(.+?)(?:澆|淋)(.+)$/);
+  if(pour)body=pour[1]+"和"+pour[2];
+  body=body.replace(/^(召喚|我要|我想要|想要|給我|變出|叫出|派出|放出|使用|來一個|來一隻|來個)+/,"");
+  var segs=body.split(/(?:還有|以及|和|跟|與|加|＋|\+|配上|配|澆|淋)/)
+    .map(cleanSegment).filter(function(x){return x.length;});
+  /* 防亂召喚：句子不是召喚；無動詞只接受約 6 字內短名詞或已知詞組合 */
+  var sentenceLike=SENTENCE_WORDS.test(t)||/(嗎|呢|吧|啊|了)$/.test(t);
+  var items=[];
+  for(var si=0;si<segs.length&&items.length<3;si++){
+    var seg=segs[si];
+    var known=knownSegment(seg);
+    if(known){items.push(known);continue;}
+    var parts=segmentKnownParts(seg);
+    if(parts){parts.forEach(function(p){if(items.length<3)items.push(p);});continue;}
+    if(sentenceLike)continue;
+    if(!hadVerb&&seg.length>6&&!(seg.length<=12&&/超級|無敵|毀滅|宇宙|巨大|砲|炮|劍|槍|龍/.test(seg)))continue;
+    if(hadVerb&&seg.length>14)seg=seg.slice(0,14);
+    if(seg.length<1)continue;
+    items.push(imagineItem(seg));
+  }
+  if(sentenceLike&&!hadVerb){
+    /* 純聊天句子（今天天氣真好）不召喚；但已知詞單獨說出仍可召喚 */
+    var onlyKnown=items.length&&items.every(function(it){return !it.imagined;})&&
+      segs.every(function(seg){return !!knownSegment(seg);});
+    if(!onlyKnown)items=[];
+  }
+  return {raw:raw,items:items,
+    imagined:items.filter(function(it){return it.imagined;})
+      .map(function(it){return it.name;})};
 }
 function parseSuggest(raw){
   var t=String(raw||"").replace(/[\s，。！？、,.!?]/g,"");
   var hits=VOCAB_LIST.filter(function(v){
     return t.indexOf(v.name)>=0||v.name.indexOf(t)>=0;}).slice(0,4);
   if(hits.length)return hits.map(function(v){return v.icon+v.name;}).join("、");
-  return "火、水、樹、狗、龍（說兩個詞可以組合！）";
+  return "「召喚＋東西」，例如召喚棒子、召喚龍；名單外也可以想像召喚，說兩個詞可以組合！";
 }
 
 /* ---------- 想像組合 ---------- */
@@ -2619,7 +2795,8 @@ function combineItems(a,b){
   var name, fx, desc;
   if(spec){name=spec.name;fx=spec.fx;desc=spec.desc;}
   else{
-    var head=vsPower(a)>=vsPower(b)?a:b, mod=head===a?b:a;
+    var head=(a.imagined&&!b.imagined)?a:(b.imagined&&!a.imagined)?b:
+      (vsPower(a)>=vsPower(b)?a:b), mod=head===a?b:a;
     var modElem=elemOf(mod);
     if(has2(mod,"food")&&has2(head,"living")){
       name="開心巨"+head.name; fx="grow";
@@ -2648,7 +2825,8 @@ function combineItems(a,b){
   if(fx==="slow"&&(ea==="water"||eb==="water"))attrs.water=1;
   if(fx==="chain"&&(has2(a,"electric")||has2(b,"electric")))attrs.electric=1;
   var bonus=rel==="react"?3:rel==="same"?2:2;
-  var power=Math.min(30,Math.round((vsPower(a)+vsPower(b))*0.72)+bonus);
+  var power=Math.min((a.imagined||b.imagined)?20:30,
+    Math.round((vsPower(a)+vsPower(b))*0.72)+bonus);
   var cost={}, ca=costOf(a), cb=costOf(b);
   ELEMS.forEach(function(e){cost[e.id]=(ca[e.id]||0)+(cb[e.id]||0);});
   /* 組合小折扣：鼓勵想像，扣掉最貴的那種 1 顆 */
@@ -2678,6 +2856,7 @@ function combineItems(a,b){
     elem:comboElem, subElem:eb===comboElem?subElemOf(a):eb, cost:cost, combo:true,
     parts:[a.name,b.name], fx:fx, desc:desc, power:power,
     relation:rel, lane:comboLane, lanes:comboLanes,
+    imagined:!!(a.imagined||b.imagined),
     laneLabel:comboLaneInfo.label, laneIcon:comboLaneInfo.icon
   };
 }
@@ -3022,8 +3201,16 @@ function vsSummonItem(team,item,quiet){
   spawnParticles(o.x,o.y,["✨","⭐"],item.combo?16:8,220,190);
   tone(team===0?660:550,0.16,"sine",0.09,990);
   var isNew=dexRecord(item);
-  if(!quiet)vsLog((team===0?"🔴 ":"🔵 ")+VS.names[team]+" 召喚了「"+item.name+"」"+
-    (item.combo?"（"+item.parts.join("＋")+"）":"")+" "+laneInf.icon+laneInf.label+"！");
+  if(!quiet){
+    var elemName=ELEMS[ELEM_IDX[elemOf(item)]].name;
+    if(item.imagined&&!item.combo)
+      vsLog((team===0?"🔴 ":"🔵 ")+"✨想像召喚："+item.name+"（"+elemName+"屬性・"+laneInf.label+"）");
+    else if(item.imagined&&item.combo)
+      vsLog((team===0?"🔴 ":"🔵 ")+"✨想像召喚："+item.name+"（"+item.parts.join("＋")+"・"+elemName+"屬性・"+laneInf.label+"）");
+    else
+      vsLog((team===0?"🔴 ":"🔵 ")+VS.names[team]+" 召喚了「"+item.name+"」"+
+        (item.combo?"（"+item.parts.join("＋")+"）":"")+" "+laneInf.icon+laneInf.label+"！");
+  }
   if(isNew){
     vsLog("✨ 新發現："+item.name+"！已記入圖鑑");
     floatText(o.x,o.y-52,"✨ 新發現："+item.name+"！");
@@ -3049,7 +3236,7 @@ function vsSpeech(team,text){
   if(VS.phase!=="playing")return {ok:false,msg:"對戰還沒開始。"};
   var parsed=parseSpeech(text);
   if(!parsed.items.length){
-    return {ok:false,msg:"聽不懂「"+text+"」，試試說："+parseSuggest(text)};
+    return {ok:false,msg:"聽不懂「"+text+"」，請說「召喚＋東西」，例如召喚棒子（名單外也可以想像召喚）"};
   }
   var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
   return vsSummonItem(team,item,false);
@@ -3760,6 +3947,7 @@ function histAdd(o,item,team,summoner){
     alive:true,paused:false,marked:false,
     power:o.power||vsPower(item),cost:costOf(item),
     fx:item.fx||null,desc:item.desc||"",attrs:(item.attrs||[]).slice(),
+    imagined:!!item.imagined,
     hp:o.maxObjHp?Math.ceil(o.objHp):null,maxHp:o.maxObjHp?Math.ceil(o.maxObjHp):null};
   o.histId=entry.hid;
   VS.history.unshift(entry);
@@ -3914,7 +4102,8 @@ function histItemHtml(e){
   var state=!e.alive?'<span class="hstate">已倒下</span>':
     e.paused?'<span class="hstate paused">⏸️ 暫停中</span>':
     '<span class="hstate">存活</span>';
-  var sub=(e.lanes?laneInfo(e.lane,e.lanes).icon+laneInfo(e.lane,e.lanes).label+"・":"")+
+  var sub=(e.imagined?"✨想像召喚・":"")+
+    (e.lanes?laneInfo(e.lane,e.lanes).icon+laneInfo(e.lane,e.lanes).label+"・":"")+
     (elem?elem.icon+elem.name+"屬性":"")+
     (e.parts?"・"+e.parts.join("＋"):"")+
     "・"+escHtml(e.summoner||teamLabel(e.team))+
@@ -4154,7 +4343,8 @@ function showDetail(entry,o){
   var d=entry||{name:o.name,icon:o.icon,team:o.team,elem:o.elem,
     lane:o.lane,lanes:o.lanes,parts:o.parts,
     summoner:o.summoner,at:o.summonedAt,alive:true,paused:o.paused,marked:o.marked,
-    power:o.power,cost:null,fx:o.comboFx,desc:o.comboDesc,attrs:o.attrs};
+    power:o.power,cost:null,fx:o.comboFx,desc:o.comboDesc,attrs:o.attrs,
+    imagined:!!o.imagined};
   if(!detailOverlay){
     detailOverlay=document.createElement("div"); detailOverlay.id="detailOverlay";
     detailOverlay.addEventListener("pointerdown",function(e){
@@ -4177,6 +4367,7 @@ function showDetail(entry,o){
     ["跑道",d.lanes?laneInfo(d.lane,d.lanes).text+
       (d.lanes.length>1?"（可攔截 "+d.lanes.map(function(l){return LANE_NAME[l];}).join("＋")+"）":
         "（只跟同跑道敵人交戰）"):"—"],
+    ["來源",d.imagined?"✨ 想像召喚（名單外，依關鍵字推導屬性與跑道）":"詞庫召喚"],
     ["組合來源",d.parts?d.parts.join(" ＋ "):"單一召喚"],
     ["屬性",(d.elem&&ELEM_IDX[d.elem]!=null?ELEMS[ELEM_IDX[d.elem]].icon+ELEMS[ELEM_IDX[d.elem]].name+"屬性":"—")+
       (d.elem?"（"+elemHint(d.elem)+"）":"")],
@@ -4248,7 +4439,7 @@ window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   showDetail:showDetail,canControlTeam:canControlTeam,speedScale:vsSpeedScale,
   setPaused:setObjPaused,setMarked:setObjMarked,deleteRecord:deleteRecord,
   renderHistory:renderHistory,closeRadial:closeRadial,
-  laneOf:laneOfItem,lanesIntersect:lanesIntersect,lanesAdjacent:lanesAdjacent,
+  laneOf:laneOfItem,imagine:imagineItem,customWords:customLoad,lanesIntersect:lanesIntersect,lanesAdjacent:lanesAdjacent,
   laneRangeFactor:laneRangeFactor,laneHomeFrac:laneHomeFrac,
   laneThreat:vsLaneThreat,aiDesiredLane:vsAiDesiredLane,
   hurtObject:vsHurtObject,combat:vsCombat,sceneSize:sceneSize};
