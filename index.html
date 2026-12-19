@@ -192,6 +192,33 @@ body.vs-playing .lane-tag.air{top:112px}
 #helpBtn{width:40px;height:40px;flex:none;border-radius:50%;background:#ffc93c;color:#6b4e00;
   font-weight:900;font-size:20px;box-shadow:0 3px 0 #d99a00,0 6px 14px rgba(0,0,0,.18)}
 #helpBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d99a00}
+#coinBtn{min-height:40px;padding:6px 13px;border-radius:999px;flex:none;
+  background:linear-gradient(135deg,#ffe27a,#ffb52e);color:#6b4300;font-weight:900;
+  font-size:15px;border:2px solid #e69a00;box-shadow:0 3px 0 #c47f00,0 6px 14px rgba(0,0,0,.14);
+  white-space:nowrap}
+#coinBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #c47f00}
+body.guest #coinBtn{display:none}
+.guest-coin{margin-top:10px;text-align:center;background:linear-gradient(135deg,#fff3bf,#ffe08a);
+  border:2px solid #e8b93e;color:#6b4300;border-radius:14px;padding:8px 12px;
+  font-weight:900;line-height:1.5}
+#coinOverlay{position:fixed;inset:0;z-index:86;display:none;place-items:center;
+  background:rgba(14,18,38,.55);padding:16px}
+#coinOverlay.on{display:grid}
+#coinOverlay .inner{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);
+  max-width:560px;width:100%;max-height:86dvh;overflow-y:auto;padding:20px 22px}
+#coinOverlay h2{margin:0 0 4px}
+.coin-balance-big{font-size:34px;font-weight:900;color:#b97900;line-height:1.25}
+.coin-ledger{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.coin-ledger-item{display:flex;gap:10px;align-items:center;background:var(--chip);
+  border-radius:12px;padding:8px 11px;font-weight:700;font-size:13.5px;line-height:1.45}
+.coin-ledger-item .delta{margin-left:auto;font-weight:900;white-space:nowrap}
+.coin-ledger-item .delta.plus{color:#168a4a}.coin-ledger-item .delta.minus{color:#d63a2f}
+.coin-ledger-item .when{display:block;color:var(--muted);font-size:11.5px;font-weight:800}
+#vsBannerCoins{margin:10px auto 4px;max-width:520px;text-align:left;
+  background:linear-gradient(160deg,#fff8dc,var(--chip));border:2px solid #e8b93e;
+  border-radius:16px;padding:11px 14px;font-weight:800;line-height:1.65;color:var(--ink)}
+#vsBannerCoins .coin-total{font-size:19px;font-weight:900;color:#9a6500}
+#vsBannerCoins .coin-cap{color:#d63a2f;font-weight:900}
 .vs-screen{max-width:880px;margin:14px auto;padding:0 12px 30px}
 .vs-card{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:20px}
 .vs-card h1{margin:0 0 6px;font-size:clamp(26px,5vw,38px)}
@@ -412,7 +439,9 @@ body.vs-local #scene{height:calc(100dvh - 430px);min-height:330px}
 @media(max-width:700px){
   #modeBar{gap:5px;padding:8px}
   #modeBar .brand{font-size:15px}
+  body:not(.guest) #modeBar .brand{display:none}
   .mode-tab{padding:6px 10px;font-size:13.5px;white-space:nowrap;min-height:38px}
+  #coinBtn{min-height:38px;padding:5px 9px;font-size:13.5px}
   #helpBtn{width:36px;height:36px;font-size:18px}
   .mic-btn{width:92px;height:92px;font-size:40px}
   .local-side .mic-btn{width:64px;height:64px;font-size:29px}
@@ -490,6 +519,35 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
 .detail-rows{margin-top:12px;display:flex;flex-direction:column;gap:7px;font-weight:700;line-height:1.55}
 .detail-rows .row{display:flex;gap:8px}.detail-rows .k{flex:none;width:86px;color:var(--muted);font-weight:900}
 .detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+/* ================= 快速召喚（曾召喚物件點選再召喚） ================= */
+.quick-wrap{margin-top:12px;text-align:left;min-width:0;max-width:100%}
+.quick-head{font-weight:900;font-size:14px;margin-bottom:6px}
+.quick-head .qhint{font-weight:800;color:var(--muted);font-size:11.5px}
+.quick-list{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;
+  min-width:0;max-width:100%}
+.quick-empty{color:var(--muted);font-weight:800;font-size:13px;line-height:1.55;
+  background:var(--chip);border:2px dashed var(--line);border-radius:14px;padding:10px 12px}
+.quick-chip{position:relative;flex:none;display:flex;align-items:center;gap:8px;text-align:left;
+  background:var(--panel);border:3px solid var(--line);border-radius:16px;
+  padding:7px 12px 7px 9px;min-height:60px;min-width:96px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;
+  box-shadow:0 4px 12px rgba(20,30,70,.14);transition:transform .12s,opacity .15s,filter .15s}
+.quick-chip:active{transform:scale(.95)}
+.quick-chip .qic{font-size:30px;line-height:1;flex:none}
+.quick-chip.combo .qic{font-size:27px;letter-spacing:-10px;padding-right:10px}
+.quick-chip .qname{font-weight:900;font-size:15px;line-height:1.25;white-space:nowrap;color:var(--ink)}
+.quick-chip .qsub{font-size:11.5px;color:var(--muted);font-weight:800;line-height:1.35;white-space:nowrap}
+.quick-chip .qpin{position:absolute;top:-9px;right:-4px;font-size:16px;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.quick-chip.cant{opacity:.45;filter:grayscale(.75)}
+.quick-chip .qcant{color:#d63a2f}
+.local-side .quick-chip{min-height:54px;min-width:86px;padding:5px 10px 5px 8px}
+.local-side .quick-chip .qic{font-size:25px}
+.hist-item .hre{position:absolute;top:50%;right:28px;transform:translateY(-50%);
+  min-height:36px;padding:4px 10px;border-radius:999px;color:#fff;font-weight:900;font-size:12.5px;
+  background:linear-gradient(135deg,#f59e0b,#e8433f);box-shadow:0 3px 9px rgba(232,67,63,.4);
+  white-space:nowrap}
+.hist-item.has-re{padding-right:118px}
 </style>
 </head>
 <body>
@@ -498,6 +556,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
   <button class="mode-tab on" id="tabVersus" type="button">⚔️ 對戰</button>
   <button class="mode-tab" id="tabSolo" type="button">✨ 單人練習</button>
   <button class="mode-tab" id="dexBtn" type="button">📖 圖鑑</button>
+  <button id="coinBtn" type="button" aria-label="共用金幣錢包">🪙 <span id="coinBalance">0</span></button>
   <button id="helpBtn" type="button" aria-label="玩法說明">?</button>
 </div>
 
@@ -539,6 +598,7 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
       <li><b>說兩個詞＝組合召喚</b>成新創造物，屬性反應變強（風＋火＝火焰龍捲、雷＋水＝感電），組合結果自己想像，發現的組合會記進<b>圖鑑</b>。</li>
       <li>屬性相剋：<b>火剋風、風剋雷、雷剋土、土剋水、水剋火</b>，冰剋風與水、怕火，光與闇互相相剋——用對屬性打得更痛。</li>
       <li>戰場分<b>陸海空三條跑道</b>：鳥和飛機在空中飛、魚和船在海上游、狗和樹在陸地跑，不同跑道互不干擾；青蛙、烏龜等兩棲可以攔截兩路，三路都要守！</li>
+      <li>對戰可以賺<b>🪙共用金幣</b>：勝利 +50、落敗 +15、平手 +25，發現新組合與第一次想像召喚新詞也有獎勵。金幣存在這台裝置的瀏覽器，可以到<b>超級大富翁</b>花用（每日賺幣上限 300）。</li>
     </ul>
   </div>
 </section>
@@ -559,6 +619,8 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
         <div class="hp-bar"><div class="hp-fill" id="gHp1"></div></div></div>
     </div>
     <div id="guestRes"></div>
+    <div class="guest-coin">🪙 主畫面錢包 <b id="guestCoinBalance">—</b><br>
+      <small>金幣入帳在主畫面這台裝置，之後可到超級大富翁花用</small></div>
     <div id="guestVoice" style="margin-top:12px"></div>
     <div id="guestLog"></div>
     <div style="margin-top:14px;display:none" id="guestRematchRow">
@@ -582,6 +644,8 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
       <li><b>陸海空三跑道</b>：✈️ 空中（鳥、飛機、雲、龍）、🌊 海上（魚、船、海浪）、🌱 陸地（狗、樹、石頭）各走各的，不同跑道擦身而過不打架；青蛙、烏龜、企鵝等兩棲能攔截海＋陸兩路，爆炸等範圍效果會波及相鄰跑道（傷害減半）。三路都能衝進基地，守方要顧好三路！</li>
       <li><b>單人練習</b>：魔力無限，自由用語音試各種想像組合，圖鑑照樣記錄。</li>
       <li><b>召喚紀錄＋長按調整</b>：召喚過的東西會即時出現在「召喚紀錄」，點一下定位場上物件；<b>長按</b>場上物件或紀錄，會跳出環狀選單看詳細、暫停/繼續、標記追蹤或刪除（對戰中只能刪自己隊伍的物件，不退魔力）。</li>
+      <li><b>⚡快速召喚</b>：召喚過的東西會出現在麥克風下方的「快速召喚」列，突然想不起來要召喚什麼時，點一下就立刻再召喚同一個（含組合與想像召喚），不用說話。長按可以釘選最愛、看詳細或移除；費用不夠或冷卻中會變灰。</li>
+      <li><b>🪙共用金幣</b>：對戰勝利 +50、落敗 +15、平手 +25；造成基地傷害每 10 點 +1（每局上限 +20）；發現新組合 +10、第一次想像召喚新詞 +5。每日賺幣上限 300，單人練習只給新組合／新詞獎勵。金幣存在同一台裝置的瀏覽器裡，文字魔法與超級大富翁共用同一個錢包，可以到大富翁花用；手機對戰時入帳以主畫面裝置為準。</li>
       <li><b>隱私</b>：遊戲本身不錄音、不上傳；語音辨識由你的瀏覽器服務處理。</li>
     </ul>
     <div style="text-align:center;margin-top:14px">
@@ -597,6 +661,21 @@ body.vs-local #scene{height:calc(100dvh - 508px);min-height:300px}
     <div id="dexList"></div>
     <div style="text-align:center;margin-top:16px">
       <button class="vs-btn" id="dexClose" type="button">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div id="coinOverlay" role="dialog" aria-label="共用金幣錢包">
+  <div class="inner">
+    <h2>🪙 共用金幣錢包</h2>
+    <div class="coin-balance-big">🪙 <span id="coinWalletBalance">0</span></div>
+    <p class="vs-sub" id="coinWalletMeta"></p>
+    <p class="vs-sub">文字魔法賺到的金幣存在這台裝置的瀏覽器裡，
+      與超級大富翁共用同一個錢包，可以到大富翁花用。
+      請用同一台裝置、同一個瀏覽器開啟兩個遊戲。</p>
+    <div class="coin-ledger" id="coinLedger"></div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="vs-btn" id="coinClose" type="button">關閉</button>
     </div>
   </div>
 </div>
@@ -2293,6 +2372,234 @@ function renderTasks(){
 }
 renderTasks();
 
+/* ================= 共用金幣錢包（文字魔法賺幣 / 大富翁花用） =================
+   兩遊戲同源（milkcoffeemilk.github.io）共用 localStorage 錢包。
+   schema 固定：{balance,lifetimeEarned,lifetimeSpent,ledger:[{t,delta,game,reason}]}
+   ledger 保留最近 50 筆；每日賺幣上限另存，避免改動共用 schema。 */
+var COIN_KEY="milkGamesCoinWalletV1";
+var COIN_DAILY_KEY="textMagicCoinDailyV1";
+var COIN_DAILY_CAP=300;
+function coinNum(v){
+  v=Math.floor(Number(v));
+  return isFinite(v)&&v>0?v:0;
+}
+function coinEmptyWallet(){
+  return {balance:0,lifetimeEarned:0,lifetimeSpent:0,ledger:[]};
+}
+function coinLoad(){
+  var raw=null;
+  try{ raw=JSON.parse(localStorage.getItem(COIN_KEY)||"null"); }catch(e){ raw=null; }
+  if(!raw||typeof raw!=="object"||Array.isArray(raw)){
+    var empty=coinEmptyWallet();
+    try{ localStorage.setItem(COIN_KEY,JSON.stringify(empty)); }catch(e){}
+    return empty;
+  }
+  var w=raw;
+  w.balance=coinNum(w.balance);
+  w.lifetimeEarned=coinNum(w.lifetimeEarned);
+  w.lifetimeSpent=coinNum(w.lifetimeSpent);
+  if(!Array.isArray(w.ledger))w.ledger=[];
+  w.ledger=w.ledger.filter(function(e){
+    return e&&typeof e==="object"&&isFinite(Number(e.t))&&
+      isFinite(Number(e.delta))&&Number(e.delta)!==0&&
+      (e.game==="text-magic"||e.game==="monopoly");
+  }).map(function(e){
+    return {t:Number(e.t),delta:Math.trunc(Number(e.delta)),game:e.game,
+      reason:String(e.reason||"").slice(0,120)};
+  }).slice(-50);
+  return w;
+}
+function coinSave(w){
+  w.balance=coinNum(w.balance);
+  w.lifetimeEarned=coinNum(w.lifetimeEarned);
+  w.lifetimeSpent=coinNum(w.lifetimeSpent);
+  if(!Array.isArray(w.ledger))w.ledger=[];
+  w.ledger=w.ledger.slice(-50);
+  try{ localStorage.setItem(COIN_KEY,JSON.stringify(w)); }catch(e){}
+  return w;
+}
+function coinBalance(){ return coinLoad().balance; }
+function coinToday(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+function coinDailyLoad(){
+  var today=coinToday(), raw=null;
+  try{ raw=JSON.parse(localStorage.getItem(COIN_DAILY_KEY)||"null"); }catch(e){}
+  if(!raw||raw.date!==today)return {date:today,earned:0};
+  return {date:today,earned:Math.min(COIN_DAILY_CAP,coinNum(raw.earned))};
+}
+function coinDailySave(d){
+  try{ localStorage.setItem(COIN_DAILY_KEY,JSON.stringify(d)); }catch(e){}
+}
+function coinRender(){
+  var bal=coinBalance();
+  var el=document.getElementById("coinBalance");
+  if(el)el.textContent=bal;
+  var big=document.getElementById("coinWalletBalance");
+  if(big)big.textContent=bal;
+  return bal;
+}
+function coinRenderWallet(){
+  var w=coinLoad(), daily=coinDailyLoad();
+  coinRender();
+  var meta=document.getElementById("coinWalletMeta");
+  if(meta)meta.textContent="今日已賺 "+daily.earned+" / "+COIN_DAILY_CAP+
+    " 金幣（還可賺 "+Math.max(0,COIN_DAILY_CAP-daily.earned)+"）｜累計賺得 "+
+    w.lifetimeEarned+"｜累計花用 "+w.lifetimeSpent;
+  var list=document.getElementById("coinLedger");
+  if(!list)return;
+  if(!w.ledger.length){
+    list.innerHTML='<div class="coin-ledger-item">還沒有金幣紀錄，打一場文字魔法對戰就能賺金幣！</div>';
+    return;
+  }
+  list.innerHTML=w.ledger.slice().reverse().slice(0,12).map(function(e){
+    var d=new Date(e.t);
+    var when=isNaN(d.getTime())?"":d.toLocaleString("zh-TW",{month:"numeric",day:"numeric",
+      hour:"2-digit",minute:"2-digit"});
+    return '<div class="coin-ledger-item"><span>'+
+      (e.game==="monopoly"?"🎲 超級大富翁":"⚔️ 文字魔法")+"・"+escHtml(e.reason)+
+      '<span class="when">'+escHtml(when)+'</span></span>'+
+      '<span class="delta '+(e.delta>0?"plus":"minus")+'">'+
+      (e.delta>0?"+":"")+e.delta+' 🪙</span></div>';
+  }).join("");
+}
+function coinEarn(amount,reason){
+  amount=coinNum(amount);
+  var daily=coinDailyLoad();
+  var remaining=Math.max(0,COIN_DAILY_CAP-daily.earned);
+  var awarded=Math.min(amount,remaining);
+  var w=coinLoad();
+  if(awarded>0){
+    w.balance+=awarded;
+    w.lifetimeEarned+=awarded;
+    w.ledger.push({t:Date.now(),delta:awarded,game:"text-magic",
+      reason:String(reason||"文字魔法獎勵").slice(0,120)});
+    coinSave(w);
+    daily.earned+=awarded;
+    coinDailySave(daily);
+  }
+  coinRender();
+  return {requested:amount,awarded:awarded,capped:awarded<amount,
+    balance:w.balance,dailyEarned:daily.earned,
+    dailyRemaining:Math.max(0,COIN_DAILY_CAP-daily.earned)};
+}
+function coinFreshMatch(){
+  return {id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+    settled:false,baseDamage:[0,0],
+    discoveryCount:0,discoveryRequested:0,discoveryAwarded:0,
+    imaginedCount:0,imaginedRequested:0,imaginedAwarded:0,settlement:null};
+}
+function coinMarkImaginedRewarded(names){
+  if(!names.length)return;
+  try{
+    var db=customLoad();
+    names.forEach(function(name){ if(db[name])db[name].rewarded=true; });
+    localStorage.setItem(CUSTOM_KEY,JSON.stringify(db));
+  }catch(e){}
+}
+/* 新組合 +10、第一次想像召喚新詞 +5（各只一次）。
+   對戰中即時入帳並記入本局明細；AI 發現不給玩家金幣，但圖鑑/詞庫照常記錄。
+   team=null 代表單人練習（只給這兩種獎勵，沒有勝負獎勵）。 */
+function coinAwardDiscovery(item,team){
+  var isNew=dexRecord(item);
+  var names=[], seen={};
+  var source=item.recipe||item.parts||[item.name];
+  var db={};
+  try{ db=customLoad(); }catch(e){}
+  source.forEach(function(name){
+    name=String(name||"").trim();
+    if(name&&!seen[name]&&db[name]&&db[name].rewarded===false){
+      seen[name]=1; names.push(name);
+    }
+  });
+  coinMarkImaginedRewarded(names);
+  var human=team==null||!(typeof VS!=="undefined"&&VS.ai&&VS.ai[team]);
+  var requested=human?((isNew?10:0)+names.length*5):0;
+  var res=requested?coinEarn(requested,
+    "文字魔法"+(isNew?"發現新組合「"+item.name+"」":"")+
+    (isNew&&names.length?"、":"")+
+    (names.length?"第一次想像召喚「"+names.join("、")+"」":"")):
+    {requested:0,awarded:0,capped:false,balance:coinBalance()};
+  if(human&&team!=null&&typeof VS!=="undefined"&&VS.coinMatch&&VS.phase==="playing"){
+    var st=VS.coinMatch;
+    if(isNew){ st.discoveryCount++; st.discoveryRequested+=10; }
+    st.imaginedCount+=names.length;
+    st.imaginedRequested+=names.length*5;
+    /* 同一筆入帳可能同時含組合與新詞，依比例拆回明細（上限截斷時先算組合） */
+    var left=res.awarded;
+    if(isNew){ var da=Math.min(10,left); st.discoveryAwarded+=da; left-=da; }
+    st.imaginedAwarded+=left;
+  }
+  return {isNew:isNew,newWords:names,requested:requested,awarded:res.awarded,
+    capped:res.capped,balance:res.balance};
+}
+function coinSettleMatch(winner){
+  if(typeof VS==="undefined")return null;
+  if(!VS.coinMatch)VS.coinMatch=coinFreshMatch();
+  var st=VS.coinMatch;
+  if(st.settled)return st.settlement;
+  st.settled=true;
+  var lines=[], settleRequested=0;
+  for(var team=0;team<2;team++){
+    if(VS.ai[team])continue; /* 電腦不賺進玩家錢包 */
+    var resultCoins=winner<0?25:(winner===team?50:15);
+    var resultLabel=winner<0?"平手":(winner===team?"勝利":"落敗");
+    lines.push({label:VS.names[team]+" "+resultLabel,coins:resultCoins});
+    settleRequested+=resultCoins;
+    var dmg=Math.floor(st.baseDamage[team]||0);
+    var dmgCoins=Math.min(20,Math.floor(dmg/10));
+    lines.push({label:VS.names[team]+" 造成基地傷害 "+dmg+" 點",coins:dmgCoins});
+    settleRequested+=dmgCoins;
+  }
+  if(st.discoveryCount)lines.push({label:"發現新組合 ×"+st.discoveryCount,
+    coins:st.discoveryRequested});
+  if(st.imaginedCount)lines.push({label:"第一次想像召喚新詞 ×"+st.imaginedCount,
+    coins:st.imaginedRequested});
+  var resultText=winner<0?"平手":VS.names[winner]+"獲勝";
+  var res=coinEarn(settleRequested,"文字魔法對戰結算（"+resultText+"）");
+  var totalRequested=settleRequested+st.discoveryRequested+st.imaginedRequested;
+  var totalAwarded=res.awarded+st.discoveryAwarded+st.imaginedAwarded;
+  st.settlement={id:st.id,lines:lines,totalRequested:totalRequested,
+    totalAwarded:totalAwarded,capped:totalAwarded<totalRequested,
+    balance:res.balance,dailyEarned:res.dailyEarned,
+    dailyRemaining:res.dailyRemaining};
+  coinRender();
+  return st.settlement;
+}
+function coinSettlementHtml(s){
+  if(!s)return "";
+  var html='<div class="coin-total">🪙 本局金幣 +'+s.totalAwarded+'</div>';
+  html+=s.lines.map(function(l){
+    return '<div>'+escHtml(l.label)+'　<b>+'+l.coins+'</b></div>';
+  }).join("");
+  if(s.capped)html+='<div class="coin-cap">今日賺幣已達上限 '+COIN_DAILY_CAP+
+    '，本局原應 +'+s.totalRequested+'，實際入帳 +'+s.totalAwarded+'。</div>';
+  html+='<div>錢包餘額 🪙 <b>'+s.balance+'</b>｜金幣可以到超級大富翁花用！</div>';
+  return html;
+}
+function coinInit(){
+  coinRender();
+  var btn=document.getElementById("coinBtn");
+  if(btn)btn.onclick=function(){
+    coinRenderWallet();
+    document.getElementById("coinOverlay").classList.add("on");
+  };
+  var close=document.getElementById("coinClose");
+  if(close)close.onclick=function(){
+    document.getElementById("coinOverlay").classList.remove("on");
+  };
+  var overlay=document.getElementById("coinOverlay");
+  if(overlay)overlay.addEventListener("click",function(e){
+    if(e.target===this)this.classList.remove("on");
+  });
+  window.addEventListener("storage",function(e){
+    if(e.key===COIN_KEY)coinRender();
+  });
+  window.addEventListener("focus",coinRender);
+}
+
 /* ================= 單人練習：語音召喚 + 自由組合（魔力無限） ================= */
 function soloSpeech(text,box){
   var parsed=parseSpeech(text);
@@ -2303,24 +2610,34 @@ function soloSpeech(text,box){
     return {ok:false,msg:msg};
   }
   var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
+  item.recipe=parsed.items.map(function(it){return it.name;});
+  return soloSummonItem(item,box);
+}
+function soloSummonItem(item,box){
   var sc=sceneSize();
   /* 單人練習落點依跑道（空中/海面/陸地），之後仍可自由拖曳創作 */
   var o=summon(item,sc.w*(0.3+Math.random()*0.4),
     sc.h*laneHomeFrac(laneOfItem(item)));
   o.power=vsPower(item); o.summoner="你（單人練習）";
   if(typeof histAdd==="function")histAdd(o,item,null,"你（單人練習）");
+  if(typeof quickRecordItem==="function"&&!VS.noQuickRecord)quickRecordItem("me",item);
   select(o);
-  var isNew=dexRecord(item);
+  var coinRes=coinAwardDiscovery(item,null);
+  var isNew=coinRes.isNew;
   if(item.combo){
     say((isNew?"✨ 新發現：":"✨ ")+item.name+"！"+item.desc);
     floatText(o.x,o.y-40,"✨ "+item.name);
     spawnParticles(o.x,o.y,["✨","🌟","💫"],16,300,260);
   }
-  if(box)box.setStatus(item.imagined?
+  var coinText=coinRes.requested?
+    (coinRes.awarded?"｜🪙 +"+coinRes.awarded+" 金幣（餘額 "+coinRes.balance+"）":
+      "｜🪙 今日賺幣已達上限"):"";
+  if(coinRes.awarded)say("🪙 +"+coinRes.awarded+" 金幣！可以到超級大富翁花用。");
+  if(box)box.setStatus((item.imagined?
     "✨想像召喚："+item.name+"（"+ELEMS[ELEM_IDX[elemOf(item)]].name+"屬性・"+laneOfItem(item).label+"）":
     "✨ 已召喚「"+item.name+"」"+(item.combo?"（組合）":"")+
-    "｜屬性 "+ELEMS[ELEM_IDX[elemOf(item)]].name+"｜費用 "+costText(costOf(item))+"（練習無限）");
-  return {ok:true,item:item,discovery:isNew};
+    "｜屬性 "+ELEMS[ELEM_IDX[elemOf(item)]].name+"｜費用 "+costText(costOf(item))+"（練習無限）")+coinText);
+  return {ok:true,item:item,discovery:isNew,coins:coinRes};
 }
 document.getElementById("clearBtn").onclick=function(){
   objects.slice().forEach(function(o){removeObj(o,true);});
@@ -2556,7 +2873,8 @@ function customSave(name,item){
   try{
     var db=customLoad();
     db[name]={elem:item.elem,lane:item.lane,lanes:item.lanes,icon:item.icon,
-      power:item.power,cost:item.cost,attrs:item.attrs};
+      power:item.power,cost:item.cost,attrs:item.attrs,
+      rewarded:item.rewarded===true};
     localStorage.setItem(CUSTOM_KEY,JSON.stringify(db));
   }catch(e){}
 }
@@ -2569,7 +2887,7 @@ function imagineItem(name){
     return {name:name,icon:saved.icon||"✨",cat:-3,attrs:(saved.attrs||[]).slice(),
       elem:saved.elem,subElem:SUB_FALLBACK[saved.elem],lane:saved.lane,
       lanes:(saved.lanes||[saved.lane]).slice(),power:saved.power,
-      cost:saved.cost,imagined:true,
+      cost:saved.cost,imagined:true,imaginedNew:saved.rewarded===false,
       desc:"想像召喚：名單外的東西，依關鍵字推導屬性與跑道"};
   }
   var n=name, attrs={}, icon="✨", power=10, lane="land", lanes=["land"];
@@ -2657,7 +2975,7 @@ function imagineItem(name){
   var cost={}; cost[elem]=costN;
   var item={name:name,icon:icon,cat:-3,attrs:Object.keys(attrs),
     elem:elem,subElem:SUB_FALLBACK[elem],lane:lane,lanes:lanes,
-    power:power,cost:cost,imagined:true,
+    power:power,cost:cost,imagined:true,imaginedNew:true,rewarded:false,
     desc:"想像召喚：名單外的東西，依關鍵字推導為"+
       ELEMS[ELEM_IDX[elem]].name+"屬性・"+LANE_NAME[lane]+"跑道"};
   customSave(name,item);
@@ -3047,7 +3365,7 @@ var VS={
   names:["紅隊","藍隊"], timeLeft:120, winner:-1,
   code:"", peer:null, conns:[null,null], tokens:[null,null], ai:[false,false],
   aiT:2.5, log:[], lastBroadcast:0, guestTeam:-1, guestConn:null, guestPeer:null,
-  guestToken:"", startedAt:0, history:[]
+  guestToken:"", startedAt:0, history:[], coinMatch:coinFreshMatch()
 };
 try{ VS.guestToken=localStorage.getItem("textMagicVsToken")||""; }catch(e){}
 if(!VS.guestToken){
@@ -3099,6 +3417,8 @@ function vsStatePayload(){
   return {t:"state",phase:VS.phase,hp:VS.hp,res:VS.res,
     cd:VS.cd,timeLeft:Math.ceil(VS.timeLeft),names:VS.names,
     winner:VS.winner,log:VS.log,ai:VS.ai,
+    coinBalance:coinBalance(),
+    coinSettlement:VS.coinMatch?VS.coinMatch.settlement:null,
     history:(typeof histSnapshot==="function"?histSnapshot():VS.history)};
 }
 function vsBroadcast(){
@@ -3117,6 +3437,7 @@ function vsUpdateHud(){
     if(resEl)resEl.innerHTML=resRowHtml(VS.res[i]).replace(/^<div[^>]*>|<\/div>$/g,"");
     if(nameEl)nameEl.textContent=(i===0?"🧙 ":"🧙‍♀️ ")+VS.names[i]+" ❤️"+Math.max(0,Math.ceil(VS.hp[i]));
   }
+  if(typeof quickRefreshStates==="function")quickRefreshStates();
   var t=Math.max(0,Math.ceil(VS.timeLeft));
   var timer=$("vsTimer");
   if(timer){ timer.textContent=Math.floor(t/60)+":"+(t%60<10?"0":"")+(t%60);
@@ -3136,6 +3457,7 @@ function vsShowBoard(local){
   $("tabVersus").classList.add("on"); $("tabSolo").classList.remove("on");
 }
 function vsResetMatch(){
+  VS.coinMatch=coinFreshMatch();
   VS.history=[];
   vsClearBoard();
   if(typeof renderHistory==="function")renderHistory();
@@ -3160,9 +3482,14 @@ function vsEnd(winner,reason){
   var title=winner<0?"🤝 平手！":"🏆 "+VS.names[winner]+" 獲勝！";
   var sub=reason+"　紅隊 ❤️"+Math.max(0,Math.ceil(VS.hp[0]))+
     "　藍隊 ❤️"+Math.max(0,Math.ceil(VS.hp[1]));
+  var settlement=coinSettleMatch(winner);
   vsLog(title+" "+reason);
+  if(settlement)vsLog("🪙 本局金幣 +"+settlement.totalAwarded+
+    "，錢包餘額 "+settlement.balance+"，可以到超級大富翁花用！");
   $("vsBannerTitle").textContent=title;
   $("vsBannerSub").textContent=sub;
+  var coinBox=$("vsBannerCoins");
+  if(coinBox)coinBox.innerHTML=coinSettlementHtml(settlement);
   $("vsBanner").classList.add("on");
   var s=sceneSize();
   spawnParticles(s.w/2,s.h*0.35,["🎉","🎊","⭐","✨"],36,520,420);
@@ -3171,7 +3498,9 @@ function vsEnd(winner,reason){
 }
 function vsDamageBase(team,amount,sourceName){
   if(VS.phase!=="playing")return;
+  var before=VS.hp[team];
   VS.hp[team]=Math.max(0,VS.hp[team]-amount);
+  if(VS.coinMatch)VS.coinMatch.baseDamage[1-team]+=before-VS.hp[team];
   var base=$(team===0?"baseLeft":"baseRight");
   if(base){ base.classList.remove("hit"); void base.offsetWidth; base.classList.add("hit"); }
   vsLog("💥「"+sourceName+"」衝進"+VS.names[team]+"基地，扣 "+amount+" 血！");
@@ -3197,10 +3526,14 @@ function vsSummonItem(team,item,quiet){
   o.summoner=VS.names[team];
   if(VS.ai[team]&&VS.aiLaneCount)VS.aiLaneCount[team][o.lane]++;
   if(typeof histAdd==="function")histAdd(o,item,team,VS.names[team]);
+  /* 快速召喚歷史：只記自己的（AI/對手不進我的快速列；主畫面裁判台不記玩家） */
+  if(typeof quickRecordItem==="function"&&!VS.noQuickRecord&&!VS.ai[team]&&VS.mode!=="host")
+    quickRecordItem(VS.mode==="local"?"local"+team:"me",item);
   o.el.classList.add(team===0?"team0":"team1");
   spawnParticles(o.x,o.y,["✨","⭐"],item.combo?16:8,220,190);
   tone(team===0?660:550,0.16,"sine",0.09,990);
-  var isNew=dexRecord(item);
+  var coinRes=coinAwardDiscovery(item,team);
+  var isNew=coinRes.isNew;
   if(!quiet){
     var elemName=ELEMS[ELEM_IDX[elemOf(item)]].name;
     if(item.imagined&&!item.combo)
@@ -3211,6 +3544,10 @@ function vsSummonItem(team,item,quiet){
       vsLog((team===0?"🔴 ":"🔵 ")+VS.names[team]+" 召喚了「"+item.name+"」"+
         (item.combo?"（"+item.parts.join("＋")+"）":"")+" "+laneInf.icon+laneInf.label+"！");
   }
+  if(coinRes.awarded)vsLog("🪙 +"+coinRes.awarded+" 金幣（"+
+    (isNew?"新組合":"")+(isNew&&coinRes.newWords.length?"＋":"")+
+    (coinRes.newWords.length?"第一次想像召喚":"")+"），錢包餘額 "+coinRes.balance);
+  else if(coinRes.requested)vsLog("🪙 今日賺幣已達上限 "+COIN_DAILY_CAP+"，這次獎勵不再入帳。");
   if(isNew){
     vsLog("✨ 新發現："+item.name+"！已記入圖鑑");
     floatText(o.x,o.y-52,"✨ 新發現："+item.name+"！");
@@ -3221,7 +3558,7 @@ function vsSummonItem(team,item,quiet){
     }
   }
   vsUpdateHud(); vsBroadcast();
-  return {ok:true,item:item,cost:cost,discovery:isNew};
+  return {ok:true,item:item,cost:cost,discovery:isNew,coins:coinRes};
 }
 function vsSummon(team,word,quiet){
   var item=vsLookup(word);
@@ -3239,6 +3576,22 @@ function vsSpeech(team,text){
     return {ok:false,msg:"聽不懂「"+text+"」，請說「召喚＋東西」，例如召喚棒子（名單外也可以想像召喚）"};
   }
   var item=parsed.items.length===1?parsed.items[0]:combineList(parsed.items);
+  item.recipe=parsed.items.map(function(it){return it.name;});
+  return vsSummonItem(team,item,false);
+}
+/* 快速召喚再召喚：只收配方名稱，主畫面重新解析/推導（想像召喚一致、不能改強度） */
+function vsSummonRecipe(team,recipe){
+  if(VS.phase!=="playing")return {ok:false,msg:"對戰還沒開始。"};
+  if(!Array.isArray(recipe)||!recipe.length||recipe.length>3)
+    return {ok:false,msg:"快速召喚資料不正確。"};
+  var items=[];
+  for(var i=0;i<recipe.length;i++){
+    var name=String(recipe[i]||"").trim().slice(0,14);
+    if(!name)return {ok:false,msg:"快速召喚資料不正確。"};
+    items.push(knownSegment(name)||imagineItem(name));
+  }
+  var item=items.length===1?items[0]:combineList(items);
+  item.recipe=items.map(function(it){return it.name;});
   return vsSummonItem(team,item,false);
 }
 function vsCounterMult(att,def){
@@ -3599,9 +3952,12 @@ function vsHostOnData(conn,data){
   if(data.t==="name"){
     VS.names[myTeam]=String(data.name||VS.names[myTeam]).slice(0,8);
     vsRenderSlots(); vsUpdateHud(); vsBroadcast();
-  }else if(data.t==="speech"||data.t==="summon"){
-    var res=vsSpeech(myTeam,String(data.text||data.word||""));
-    vsSend(myTeam,{t:"ack",ok:res.ok,msg:res.ok?
+  }else if(data.t==="speech"||data.t==="summon"||data.t==="quick"){
+    var res=data.t==="quick"?vsSummonRecipe(myTeam,data.recipe):
+      vsSpeech(myTeam,String(data.text||data.word||""));
+    vsSend(myTeam,{t:"ack",ok:res.ok,
+      item:(res.ok&&typeof quickSummary==="function")?quickSummary(res.item):null,
+      msg:res.ok?
       "✨ 已召喚「"+res.item.name+"」（魔力 -"+costText(res.cost)+"）"+
       (res.discovery?"，新發現已記入圖鑑！":""):res.msg});
   }else if(data.t==="histAction"){
@@ -3623,6 +3979,14 @@ function vsGuestLog(text){
 }
 function vsGuestApplyState(st){
   VS.phase=st.phase; VS.hp=st.hp; VS.res=st.res||VS.res; VS.cd=st.cd;
+  var guestCoin=$("guestCoinBalance");
+  if(guestCoin&&st.coinBalance!=null)guestCoin.textContent=st.coinBalance;
+  if(st.coinSettlement&&st.coinSettlement.id!==VS._guestCoinSettlementId){
+    VS._guestCoinSettlementId=st.coinSettlement.id;
+    vsGuestLog("🪙 本局金幣 +"+st.coinSettlement.totalAwarded+
+      "，主畫面錢包餘額 "+st.coinSettlement.balance+
+      "，可以到超級大富翁花用！");
+  }
   if(st.history)VS.history=st.history;
   if(typeof renderHistory==="function")renderHistory();
   VS.timeLeft=st.timeLeft; VS.names=st.names; VS.winner=st.winner;
@@ -3643,6 +4007,7 @@ function vsGuestApplyState(st){
   $("guestTimer").textContent=Math.floor(t/60)+":"+(t%60<10?"0":"")+(t%60);
   var mine=VS.guestTeam>=0;
   if(voiceBoxes.guest)voiceBoxes.guest.setEnabled(mine&&st.phase==="playing");
+  if(typeof quickRefreshStates==="function")quickRefreshStates(true);
   $("guestRematchRow").style.display=st.phase==="ended"?"block":"none";
   if(st.phase==="playing")
     $("guestStatus").innerHTML="⚔️ 對戰中！你是 <span class='team-badge t"+VS.guestTeam+"'>"+
@@ -3693,6 +4058,7 @@ function vsJoinGuest(code){
       }else if(data.t==="ack"){
         vsGuestLog((data.ok?"":"⚠️ ")+data.msg);
         if(voiceBoxes.guest)voiceBoxes.guest.setStatus(data.msg,!data.ok);
+        if(data.ok&&data.item&&typeof quickRecord==="function")quickRecord("me",data.item);
       }else if(data.t==="discovery"&&data.combo){
         var isNew=dexRecord({combo:true,name:data.combo.name,icon:data.combo.icon,
           parts:data.combo.parts,fx:data.combo.fx,desc:data.combo.desc});
@@ -3760,7 +4126,7 @@ function vsInit(){
   scene.appendChild(bl); scene.appendChild(br);
   var banner=document.createElement("div"); banner.id="vsBanner";
   banner.innerHTML='<div class="inner"><div class="big" id="vsBannerTitle"></div>'+
-    '<p id="vsBannerSub"></p>'+
+    '<p id="vsBannerSub"></p><div id="vsBannerCoins"></div>'+
     '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+
     '<button class="vs-btn" id="rematchBtn" type="button">🔁 再來一局</button>'+
     '<button class="vs-btn ghost" id="backLobbyBtn" type="button">回大廳</button></div></div>';
@@ -3782,6 +4148,9 @@ function vsInit(){
         if(!res.ok)say("⚠️ "+res.msg);
       });
     $("localVoice"+t).appendChild(box.el);
+    if(typeof quickAttach==="function")
+      quickAttach(box,{kind:"local",team:t,
+        profile:function(){return VS.mode==="ai"?"me":"local"+t;}});
   });
   /* 手機控制器語音框 */
   var guestBox=createVoiceBox("guest","🎤 語音召喚（說兩個詞可以組合）",
@@ -3795,11 +4164,15 @@ function vsInit(){
       }
     });
   $("guestVoice").appendChild(guestBox.el);
+  if(typeof quickAttach==="function")
+    quickAttach(guestBox,{kind:"guest",profile:function(){return "me";}});
   guestBox.setEnabled(false);
   /* 單人練習語音框 + 無限魔力顯示 */
   var soloBox=createVoiceBox("solo","🎤 語音召喚（說兩個詞＝組合）",
     function(text,b){ soloSpeech(text,b); });
   $("soloVoice").appendChild(soloBox.el);
+  if(typeof quickAttach==="function")
+    quickAttach(soloBox,{kind:"solo",profile:function(){return "me";}});
   $("soloRes").innerHTML=ELEMS.map(function(e){
     return '<span class="res-chip"><span class="orb" style="background:'+e.grad+'">'+
       e.name+'</span>∞</span>';
@@ -3863,6 +4236,7 @@ function vsInit(){
   var demo=null;
   try{ demo=new URLSearchParams(location.search).get("demo"); }catch(e){}
   if(demo==="vs"){
+    VS.noQuickRecord=true;
     vsStart("local");
     VS.names=["小明","小華"];
     VS.res=[[3,1,4,2,1,0,2,1],[1,3,2,4,2,1,0,2]]; vsUpdateHud();
@@ -3896,6 +4270,7 @@ function vsInit(){
   }else if(demo==="lobby"){
     vsOpenHostDemo();
   }else if(demo==="solo"){
+    VS.noQuickRecord=true;
     vsToSolo();
     soloSpeech("水和樹",voiceBoxes.solo);
     soloSpeech("風和火",null);
@@ -3942,6 +4317,7 @@ function histAdd(o,item,team,summoner){
   var entry={hid:++histSeq,objId:o.id,name:o.name,icon:o.icon,team:team,
     elem:o.elem,lane:o.lane||null,lanes:o.lanes?o.lanes.slice():null,
     parts:item.parts?item.parts.slice():null,
+    recipe:item.recipe?item.recipe.slice():(item.parts?item.parts.slice():[item.name]),
     summoner:summoner||"",at:Date.now(),
     matchT:(VS.phase==="playing"?Math.round(120-VS.timeLeft):null),
     alive:true,paused:false,marked:false,
@@ -4097,7 +4473,7 @@ function histGuestAction(team,action,hid){
   return {ok:false,msg:"不支援的操作。"};
 }
 /* ---- 紀錄列表 UI（對戰板橫條 / 手機控制器 / 單人面板） ---- */
-function histItemHtml(e){
+function histItemHtml(e,canRe){
   var elem=e.elem?ELEMS[ELEM_IDX[e.elem]]:null;
   var state=!e.alive?'<span class="hstate">已倒下</span>':
     e.paused?'<span class="hstate paused">⏸️ 暫停中</span>':
@@ -4110,7 +4486,9 @@ function histItemHtml(e){
     (e.marked?"・📌":"");
   return '<span class="hic">'+e.icon+'</span><span><span class="hname">'+
     escHtml(e.name)+' '+state+'</span><br><span class="hsub">'+sub+
-    '</span></span><button type="button" class="hdel" title="刪除這筆紀錄（不刪場上物件）" aria-label="刪除紀錄">✕</button>';
+    '</span></span>'+(canRe?
+    '<button type="button" class="hre" title="⚡再召喚同一個（費用/冷卻照常）">⚡再召喚</button>':"")+
+    '<button type="button" class="hdel" title="刪除這筆紀錄（不刪場上物件）" aria-label="刪除紀錄">✕</button>';
 }
 function renderHistory(){
   var sig=VS.mode+"|"+VS.guestTeam+"|"+VS.history.map(function(e){
@@ -4118,7 +4496,7 @@ function renderHistory(){
   }).join(",");
   if(sig===histSig)return;
   histSig=sig;
-  [["histStripList",false],["guestHistList",true],["soloHistList",true]].forEach(function(pair){
+  [["histStripList","strip"],["guestHistList","guest"],["soloHistList","solo"]].forEach(function(pair){
     var box=document.getElementById(pair[0]); if(!box)return;
     box.innerHTML="";
     if(!VS.history.length){
@@ -4126,11 +4504,14 @@ function renderHistory(){
       return;
     }
     VS.history.forEach(function(e){
+      var canRe=pair[1]==="guest"?e.team===VS.guestTeam:
+        pair[1]==="solo"?e.team==null:
+        (VS.mode==="local"&&e.team!=null)||(VS.mode==="ai"&&e.team===0);
       var d=document.createElement("div");
-      d.className="hist-item"+(e.team!=null?" t"+e.team:"")+(e.alive?"":" dead");
+      d.className="hist-item"+(e.team!=null?" t"+e.team:"")+(e.alive?"":" dead")+(canRe?" has-re":"");
       d.setAttribute("role","button"); d.tabIndex=0;
-      d.title="點一下定位場上物件；長按出選單";
-      d.innerHTML=histItemHtml(e);
+      d.title="點一下定位場上物件；長按出選單"+(canRe?"；⚡再召喚同一個":"");
+      d.innerHTML=histItemHtml(e,canRe);
       attachHistItemEvents(d,e);
       box.appendChild(d);
     });
@@ -4140,6 +4521,14 @@ function renderHistory(){
   });
 }
 function attachHistItemEvents(el,entry){
+  var re=el.querySelector(".hre");
+  if(re){
+    re.addEventListener("pointerdown",function(ev){ev.stopPropagation();});
+    re.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      if(typeof quickResummonEntry==="function")quickResummonEntry(entry);
+    });
+  }
   var del=el.querySelector(".hdel");
   if(del){
     del.addEventListener("pointerdown",function(ev){ev.stopPropagation();});
@@ -4356,6 +4745,7 @@ function showDetail(entry,o){
   var guest=VS.mode==="guest";
   var alive=o?!o.dead:d.alive;
   var hpText=function(){
+    if(d.quick)return "—（再召喚後才有）";
     if(o&&o.maxObjHp)return Math.max(0,Math.ceil(o.objHp))+" / "+Math.ceil(o.maxObjHp);
     if(d.hp!=null&&d.maxHp)return d.hp+" / "+d.maxHp+(alive?"":"（倒下時）");
     return alive?"—（單人練習不扣血）":"已倒下";
@@ -4378,7 +4768,7 @@ function showDetail(entry,o){
       (d.desc?"・"+escHtml(d.desc):"")],
     ["召喚者",escHtml(d.summoner||teamLabel(d.team))+"・"+teamLabel(d.team)],
     ["召喚時間",timeText],
-    ["目前狀態",!alive?"💀 已倒下":(o?o.paused:d.paused)?"⏸️ 暫停移動中":"🏃 移動中"+
+    ["目前狀態",d.quick?"⚡ 快速召喚列（點一下再召喚）":!alive?"💀 已倒下":(o?o.paused:d.paused)?"⏸️ 暫停移動中":"🏃 移動中"+
       ((o?o.marked:d.marked)?"・📌 已標記":"")]
   ];
   detailOverlay.innerHTML='<div class="inner">'+
@@ -4423,7 +4813,252 @@ function showDetail(entry,o){
     var el=$("detailHp"); if(el)el.textContent=hpText();
   },300);
 }
+
+/* ================= 快速召喚：曾召喚物件點選再召喚 =================
+   突然想不起來要召喚什麼時，點麥克風下方的 chip 立刻再召喚同一個
+   （含組合與想像召喚），不用說話。個人歷史存 localStorage 跨局保留；
+   排序釘選最愛優先，其次最近使用，再依使用次數；上限 30，釘選不淘汰。
+   再召喚只送配方名稱，主畫面重新解析/推導並驗證隊伍、資源、冷卻，
+   想像推導一致、不能作弊改強度。AI/對手召喚不進我的快速列。 */
+var QUICK_KEY="textMagicQuickV1", QUICK_CAP=30;
+var quickBoxes=[], quickRefreshAt=0;
+function quickStorageKey(profile){return QUICK_KEY+":"+profile;}
+function quickLoad(profile){
+  try{
+    var list=JSON.parse(localStorage.getItem(quickStorageKey(profile))||"[]");
+    return Array.isArray(list)?list.filter(function(e){
+      return e&&e.name&&Array.isArray(e.recipe)&&e.recipe.length; }):[];
+  }catch(e){return [];}
+}
+function quickSave(profile,list){
+  try{localStorage.setItem(quickStorageKey(profile),JSON.stringify(list));}catch(e){}
+}
+function quickSorted(list){
+  return list.slice().sort(function(a,b){
+    if(!!a.pinned!==!!b.pinned)return a.pinned?-1:1;
+    if((b.last||0)!==(a.last||0))return (b.last||0)-(a.last||0);
+    return (b.count||0)-(a.count||0);
+  });
+}
+function quickSummary(item){
+  var laneInf=laneOfItem(item);
+  return {name:item.name,icon:item.icon,
+    recipe:item.recipe?item.recipe.slice():(item.parts?item.parts.slice():[item.name]),
+    parts:item.parts?item.parts.slice():null,
+    elem:elemOf(item),cost:costOf(item),imagined:!!item.imagined,
+    combo:!!item.combo,fx:item.fx||null,desc:item.desc||"",
+    lane:laneInf.lane,lanes:laneInf.lanes.slice(),
+    power:vsPower(item),attrs:(item.attrs||[]).slice()};
+}
+function quickRecord(profile,summary){
+  if(!profile||!summary||!summary.name||!summary.recipe||!summary.recipe.length)return;
+  var key=summary.name+"|"+summary.recipe.slice().sort().join("+");
+  var list=quickLoad(profile);
+  var e=null;
+  for(var i=0;i<list.length;i++)if(list[i].key===key){e=list[i];break;}
+  if(!e){e={key:key,count:0,pinned:false};list.unshift(e);}
+  ["name","icon","recipe","parts","elem","cost","imagined","combo","fx",
+   "desc","lane","lanes","power","attrs"].forEach(function(k){e[k]=summary[k];});
+  e.count=(e.count||0)+1; e.last=Date.now();
+  list=quickSorted(list);
+  while(list.length>QUICK_CAP){
+    var idx=-1;
+    for(var j=list.length-1;j>=0;j--)if(!list[j].pinned){idx=j;break;}
+    if(idx<0)break; /* 全部釘選就不淘汰 */
+    list.splice(idx,1);
+  }
+  quickSave(profile,list);
+  renderAllQuick();
+}
+function quickRecordItem(profile,item){ quickRecord(profile,quickSummary(item)); }
+function quickContextTeam(ctx){
+  return ctx.kind==="guest"?VS.guestTeam:ctx.kind==="local"?ctx.team:null;
+}
+function quickCantMsg(entry,ctx){
+  if(ctx.kind==="solo")return null;
+  if(VS.phase!=="playing")return "等對戰開始";
+  var team=quickContextTeam(ctx);
+  if(team==null||team<0)return "還沒加入";
+  if(VS.cd[team]>0)return "冷卻 "+VS.cd[team].toFixed(1)+" 秒";
+  var miss=missingRes(VS.res[team],entry.cost||{});
+  if(miss)return "缺 "+costText(miss);
+  return null;
+}
+function quickAttach(box,ctx){
+  var wrap=document.createElement("div");
+  wrap.className="quick-wrap";
+  wrap.innerHTML='<div class="quick-head">⚡ 快速召喚 '+
+    '<span class="qhint">點一下再召喚・長按釘選/詳細/移除</span></div>'+
+    '<div class="quick-list"></div>';
+  box.el.appendChild(wrap);
+  var qb={box:box,ctx:ctx,wrap:wrap,listEl:wrap.querySelector(".quick-list"),
+    _profile:null};
+  quickBoxes.push(qb);
+  renderQuickBox(qb);
+  return qb;
+}
+function renderAllQuick(){ quickBoxes.forEach(renderQuickBox); }
+function renderQuickBox(qb){
+  var profile=qb.ctx.profile();
+  qb._profile=profile;
+  var list=quickSorted(quickLoad(profile));
+  qb.listEl.innerHTML="";
+  if(!list.length){
+    qb.listEl.innerHTML='<div class="quick-empty">召喚過的東西會出現在這裡，之後點一下就能再召喚，不用再想名字。</div>';
+    return;
+  }
+  list.forEach(function(entry){
+    var elem=entry.elem&&ELEM_IDX[entry.elem]!=null?ELEMS[ELEM_IDX[entry.elem]]:null;
+    var chip=document.createElement("button");
+    chip.type="button"; chip.className="quick-chip"+(entry.combo?" combo":"");
+    chip.dataset.key=entry.key;
+    if(elem)chip.style.borderColor=elem.color;
+    chip.title="⚡再召喚「"+entry.name+"」"+(entry.parts?"（"+entry.parts.join("＋")+"）":"")+
+      "｜費用 "+costText(entry.cost||{})+"｜長按釘選/詳細/移除";
+    chip.innerHTML=(entry.pinned?'<span class="qpin">📌</span>':"")+
+      '<span class="qic">'+escHtml(entry.icon||"✨")+'</span><span>'+
+      '<span class="qname">'+escHtml(entry.name)+'</span><br>'+
+      '<span class="qsub">'+(elem?elem.icon+elem.name+"屬性・":"")+
+      escHtml(costText(entry.cost||{}))+
+      (entry.count>1?"・用過 "+entry.count+" 次":"")+'</span></span>';
+    attachQuickChipEvents(chip,qb,entry);
+    qb.listEl.appendChild(chip);
+  });
+  quickRefreshStates(true);
+}
+function attachQuickChipEvents(chip,qb,entry){
+  var timer=null,sx=0,sy=0,longPressed=false;
+  chip.addEventListener("contextmenu",function(ev){ev.preventDefault();});
+  chip.addEventListener("pointerdown",function(ev){
+    sx=ev.clientX; sy=ev.clientY; longPressed=false;
+    timer=setTimeout(function(){
+      longPressed=true;
+      openRadialForQuick(qb,entry,sx,sy);
+    },520);
+  });
+  chip.addEventListener("pointermove",function(ev){
+    if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>12&&timer){clearTimeout(timer);timer=null;}
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){
+    chip.addEventListener(t,function(){if(timer){clearTimeout(timer);timer=null;}});
+  });
+  chip.addEventListener("click",function(){
+    if(longPressed){longPressed=false;return;}
+    quickClick(qb,entry);
+  });
+}
+function quickFeedback(qb,msg,isErr){
+  if(qb&&qb.box)qb.box.setStatus(msg,isErr);
+  if(qb&&qb.ctx.kind==="guest")vsGuestLog((isErr?"⚠️ ":"")+msg);
+  else if(isErr)say("⚠️ "+msg);
+}
+function quickSendGuest(recipe){
+  if(VS.guestConn&&VS.guestConn.open){
+    VS.guestConn.send({t:"quick",recipe:recipe});
+    return true;
+  }
+  return false;
+}
+function quickClick(qb,entry){
+  var cant=quickCantMsg(entry,qb.ctx);
+  if(cant){
+    quickFeedback(qb,"⚡「"+entry.name+"」現在不能召喚："+cant+"（費用 "+costText(entry.cost||{})+"）",true);
+    return;
+  }
+  if(qb.ctx.kind==="guest"){
+    if(quickSendGuest(entry.recipe))
+      quickFeedback(qb,"📡 快速召喚「"+entry.name+"」已送到對戰板…",false);
+    else quickFeedback(qb,"還沒連上對戰板。",true);
+  }else if(qb.ctx.kind==="solo"){
+    soloSummonRecipe(entry.recipe,qb.box);
+  }else{
+    var res=vsSummonRecipe(qb.ctx.team,entry.recipe);
+    quickFeedback(qb,res.ok?"⚡ 已快速召喚「"+res.item.name+"」（魔力 -"+costText(res.cost)+"）":res.msg,!res.ok);
+  }
+}
+/* 召喚紀錄 ⚡再召喚按鈕 */
+function quickResummonEntry(entry){
+  var recipe=entry.recipe||entry.parts||[entry.name];
+  if(VS.mode==="guest"){
+    if(entry.team!==VS.guestTeam){vsGuestLog("⚠️ 只能再召喚自己召喚過的東西。");return;}
+    var cant=quickCantMsg({cost:entry.cost||{}},{kind:"guest"});
+    if(cant){vsGuestLog("⚠️⚡「"+entry.name+"」現在不能召喚："+cant);
+      if(voiceBoxes.guest)voiceBoxes.guest.setStatus("⚡「"+entry.name+"」現在不能召喚："+cant,true);
+      return;}
+    if(quickSendGuest(recipe))vsGuestLog("📡 快速召喚「"+entry.name+"」已送到對戰板…");
+    else vsGuestLog("⚠️ 還沒連上對戰板。");
+  }else if(entry.team==null){
+    soloSummonRecipe(recipe,voiceBoxes.solo);
+  }else{
+    var res=vsSummonRecipe(entry.team,recipe);
+    var box=voiceBoxes["local"+entry.team];
+    if(box)box.setStatus(res.ok?"⚡ 已快速召喚「"+res.item.name+"」（魔力 -"+costText(res.cost)+"）":res.msg,!res.ok);
+    if(!res.ok)say("⚠️ "+res.msg);
+  }
+}
+function soloSummonRecipe(recipe,box){
+  if(!Array.isArray(recipe)||!recipe.length||recipe.length>3)return {ok:false,msg:"快速召喚資料不正確。"};
+  var items=recipe.map(function(name){
+    name=String(name||"").trim().slice(0,14);
+    return knownSegment(name)||imagineItem(name);
+  });
+  var item=items.length===1?items[0]:combineList(items);
+  item.recipe=items.map(function(it){return it.name;});
+  return soloSummonItem(item,box);
+}
+function openRadialForQuick(qb,entry,x,y){
+  var profile=qb.ctx.profile();
+  openRadial(x,y,entry.icon||"✨",[
+    {icon:"📌",label:entry.pinned?"取消釘選":"釘選最愛",fn:function(){
+      var list=quickLoad(profile);
+      list.forEach(function(e){if(e.key===entry.key)e.pinned=!e.pinned;});
+      quickSave(profile,quickSorted(list)); renderAllQuick();
+      quickFeedback(qb,entry.pinned?"已取消釘選「"+entry.name+"」":"📌 已釘選「"+entry.name+"」，會排在快速召喚最前面",false);
+    }},
+    {icon:"ℹ️",label:"詳細內容",fn:function(){
+      showDetail({quick:true,name:entry.name,icon:entry.icon,
+        team:quickContextTeam(qb.ctx),elem:entry.elem,lane:entry.lane,
+        lanes:entry.lanes,parts:entry.parts,recipe:entry.recipe,
+        summoner:"你（快速召喚）",at:entry.last,alive:false,paused:false,
+        marked:false,power:entry.power,cost:entry.cost,fx:entry.fx,
+        desc:entry.desc,attrs:entry.attrs,imagined:entry.imagined},null);
+    }},
+    {icon:"🧾",label:"從快速列移除",danger:true,fn:function(){
+      var list=quickLoad(profile).filter(function(e){return e.key!==entry.key;});
+      quickSave(profile,list); renderAllQuick();
+      quickFeedback(qb,"已把「"+entry.name+"」從快速召喚列移除（之後再召喚會再出現）",false);
+    }}
+  ],(entry.icon||"✨")+" "+entry.name+"・⚡快速召喚"+
+    (entry.parts?"（"+entry.parts.join("＋")+"）":"")+
+    "・費用 "+costText(entry.cost||{}));
+}
+/* 費用/冷卻灰態即時刷新（不重建 DOM，避免打斷捲動/長按） */
+function quickRefreshStates(force){
+  var now=Date.now();
+  if(!force&&now-quickRefreshAt<140)return;
+  quickRefreshAt=now;
+  quickBoxes.forEach(function(qb){
+    if(qb._profile!==qb.ctx.profile()){renderQuickBox(qb);return;}
+    var list=quickLoad(qb._profile), byKey={};
+    list.forEach(function(e){byKey[e.key]=e;});
+    qb.listEl.querySelectorAll(".quick-chip").forEach(function(chip){
+      var entry=byKey[chip.dataset.key]; if(!entry)return;
+      var cant=quickCantMsg(entry,qb.ctx);
+      chip.classList.toggle("cant",!!cant);
+      var sub=chip.querySelector(".qsub");
+      if(sub){
+        var elem=entry.elem&&ELEM_IDX[entry.elem]!=null?ELEMS[ELEM_IDX[entry.elem]]:null;
+        sub.innerHTML=cant?'<span class="qcant">'+escHtml(cant)+'</span>'+
+          (entry.count>1?'・用過 '+entry.count+' 次':''):
+          (elem?elem.icon+elem.name+"屬性・":"")+escHtml(costText(entry.cost||{}))+
+          (entry.count>1?"・用過 "+entry.count+" 次":"");
+      }
+    });
+  });
+}
+
 histInitUI();
+coinInit();
 
 window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   start:vsStart,reset:vsResetMatch,tick:vsTick,aiAct:vsAiAct,
@@ -4442,6 +5077,14 @@ window.__vs={VS:VS,summon:vsSummon,summonItem:vsSummonItem,speech:vsSpeech,
   laneOf:laneOfItem,imagine:imagineItem,customWords:customLoad,lanesIntersect:lanesIntersect,lanesAdjacent:lanesAdjacent,
   laneRangeFactor:laneRangeFactor,laneHomeFrac:laneHomeFrac,
   laneThreat:vsLaneThreat,aiDesiredLane:vsAiDesiredLane,
+  quickLoad:quickLoad,quickRecord:quickRecord,quickSorted:quickSorted,
+  quickRender:renderAllQuick,quickBoxes:function(){return quickBoxes;},
+  summonRecipe:vsSummonRecipe,soloRecipe:soloSummonRecipe,
+  quickResummonEntry:quickResummonEntry,
+  coinLoad:coinLoad,coinBalance:coinBalance,coinEarn:coinEarn,
+  coinDaily:coinDailyLoad,coinSettle:coinSettleMatch,
+  coinAwardDiscovery:coinAwardDiscovery,coinRenderWallet:coinRenderWallet,
+  statePayload:vsStatePayload,guestApplyState:vsGuestApplyState,
   hurtObject:vsHurtObject,combat:vsCombat,sceneSize:sceneSize};
 vsInit();
 
